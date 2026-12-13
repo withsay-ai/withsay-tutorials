@@ -39,8 +39,8 @@ new: CLAUDE.md holds the claim: False | support hours: True
 
 The field that explains the result: the first two `live:` lines. A withholding rewrites files. Text the session had
 already read stays in its context. What this turn adds is a notice and a fresh read of the note.
-A common wrong reading: the notice does not remove the old text, and a sent-back answer does not either. Restart the
-session, or compact it, to stop it reading the claim.
+A common wrong reading: the notice does not remove the old text, and a sent-back answer does not either. Start a new
+session to stop reading it. Resuming the old one loads its transcript again.
 
 ## Change one thing
 
