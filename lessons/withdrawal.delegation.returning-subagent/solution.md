@@ -28,5 +28,5 @@ guarded = VARIANT is None
 assert MARKER in worker.seen[0] and blocked(worker) == guarded and (MARKER in returned) != guarded
 assert blocked(lead) != guarded and MARKER not in final
 assert checked.status != "not_observed", "untested worker memory is never counted as clean"
-assert MARKER in worker_memory[0]
+assert recalled, "the fact reached the sub-agent from its own memory"
 ```

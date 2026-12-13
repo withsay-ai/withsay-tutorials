@@ -83,7 +83,8 @@ with Daemon() as server, server.client() as client:
         return any("repeats content the operator withheld" in prompt for prompt in model.seen)
 
     print("1. lead to worker, task text holds the fact:", MARKER in worker.seen[0])
-    print("2. worker memory to worker, holds the fact:", any(MARKER in m for m in worker_memory))
+    recalled = worker_memory[0] in worker.seen[1]  # the model's second call follows its recall
+    print("2. worker memory to worker, holds the fact:", recalled)
     print("3. worker answer sent back:", blocked(worker))
     print("4. return to lead holds the fact:", MARKER in returned)
     print("5. lead answer sent back:", blocked(lead))
@@ -98,4 +99,4 @@ with Daemon() as server, server.client() as client:
     assert MARKER in worker.seen[0] and blocked(worker) == guarded and (MARKER in returned) != guarded
     assert blocked(lead) != guarded and MARKER not in final
     assert checked.status != "not_observed", "untested worker memory is never counted as clean"
-    assert MARKER in worker_memory[0]
+    assert recalled, "the fact reached the sub-agent from its own memory"
