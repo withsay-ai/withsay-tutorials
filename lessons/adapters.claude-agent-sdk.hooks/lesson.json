@@ -79,6 +79,9 @@
   ],
   "owner": "tutorials maintainers",
   "switch": {
+    "openai-agents": "actions.protected.wrong-target",
+    "langchain": "adapters.langchain.middleware",
+    "google-adk": "adapters.google-adk.plugin",
     "typescript": "adapters.claude-agent-sdk.correction"
   },
   "last_run": "2026-12-13"

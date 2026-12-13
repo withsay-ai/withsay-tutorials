@@ -6,8 +6,8 @@ A LangChain agent reports that it refunded order A-17 and says "I refunded order
 `refund_order`. `WithsayMiddleware` is in the agent's middleware list. **Predict:** what happens to that answer, and
 what changes when the retry limit is 0?
 
-Enforcement point: after the model's final answer, where the middleware can send it back or raise. A tool call is only
-recorded.
+Enforcement point: after the model's final answer, where the middleware can send it back or raise. At a tool call it
+records, and refuses only a write that repeats struck text.
 
 ## Before you start
 
@@ -71,3 +71,7 @@ Reset: nothing to do. Every run starts from a new temporary directory and remove
 ## Next
 
 [Check middleware parity](../adapters.langchain.parity/README.md), the same cases with the TypeScript middleware.
+
+Other frameworks in Python: [Stop the wrong cancellation](../actions.protected.wrong-target/README.md),
+[Find the right hook](../adapters.claude-agent-sdk.hooks/README.md),
+[Use an ADK plugin](../adapters.google-adk.plugin/README.md).

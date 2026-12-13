@@ -16,7 +16,7 @@
   ],
   "framework": "langchain",
   "language": "typescript",
-  "enforcement": "After the model's final answer, where it can be sent back or raised; a tool call is only recorded.",
+  "enforcement": "After the model's final answer, where it can be sent back or raised; a tool call is refused only when a write repeats struck text.",
   "example": "langchain-typescript",
   "source": [
     {
@@ -91,6 +91,8 @@
   ],
   "owner": "tutorials maintainers",
   "switch": {
+    "openai-agents": "actions.protected.wrong-target-typescript",
+    "claude-agent-sdk": "adapters.claude-agent-sdk.correction",
     "python": "adapters.langchain.middleware"
   },
   "last_run": "2026-12-13"

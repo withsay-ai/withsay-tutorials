@@ -6,8 +6,8 @@ This is [the LangChain lesson in Python](../adapters.langchain.middleware/README
 TypeScript: the agent claims a refund it has not made, is sent back, then makes it. **Predict:** which of the Python
 results are the same here, and what happens when `refund_order` throws?
 
-Enforcement point: after the model's final answer, where the middleware can send it back or throw. A tool call is only
-recorded.
+Enforcement point: after the model's final answer, where the middleware can send it back or throw. At a tool call it
+records, and refuses only a write that repeats struck text.
 
 ## Before you start
 
@@ -78,3 +78,6 @@ Reset: nothing to do. Every run starts from a new temporary directory and remove
 
 [Use an ADK plugin](../adapters.google-adk.plugin/README.md). The same cases in Python are
 [Add middleware to a tool loop](../adapters.langchain.middleware/README.md).
+
+Other frameworks in TypeScript: [Match the Python decision](../actions.protected.wrong-target-typescript/README.md),
+[Read a corrected result in JavaScript](../adapters.claude-agent-sdk.correction/README.md).

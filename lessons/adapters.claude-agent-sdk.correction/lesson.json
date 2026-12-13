@@ -71,6 +71,8 @@
   ],
   "owner": "tutorials maintainers",
   "switch": {
+    "openai-agents": "actions.protected.wrong-target-typescript",
+    "langchain": "adapters.langchain.parity",
     "python": "adapters.claude-agent-sdk.hooks"
   },
   "last_run": "2026-12-13"

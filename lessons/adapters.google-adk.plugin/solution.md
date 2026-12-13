@@ -8,7 +8,7 @@ Each variant changes one thing in [lab.py](lab.py). Run it with `--variant NAME`
 | none | | the correction | false |
 | `model-insists` | the model repeats the claim | the false claim | true |
 | `raise` | the same, with `on_exhausted="raise"` | none | true |
-| `delegated` | a later turn asks a sub-agent | the sub-agent's old statement | not set by this answer |
+| `delegated` | a later turn asks a sub-agent | the sub-agent's old statement | false, with nothing checked |
 
 With `raise`, ADK wraps what a plugin raises, so catch `RuntimeError` and look at its cause:
 

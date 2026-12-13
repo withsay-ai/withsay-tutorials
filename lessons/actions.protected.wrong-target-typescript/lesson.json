@@ -84,6 +84,8 @@
   ],
   "owner": "tutorials maintainers",
   "switch": {
+    "claude-agent-sdk": "adapters.claude-agent-sdk.correction",
+    "langchain": "adapters.langchain.parity",
     "python": "actions.protected.wrong-target"
   },
   "last_run": "2026-12-13"

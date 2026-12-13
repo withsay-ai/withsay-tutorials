@@ -74,3 +74,7 @@ Reset: nothing to do. Every run starts from a new temporary directory and remove
 
 [Withdraw and restore a local note](../withdrawal.local-note/README.md). The same kind of gate on LangChain is
 [Add middleware to a tool loop](../adapters.langchain.middleware/README.md).
+
+Other frameworks in Python: [Stop the wrong cancellation](../actions.protected.wrong-target/README.md),
+[Find the right hook](../adapters.claude-agent-sdk.hooks/README.md),
+[Add middleware to a tool loop](../adapters.langchain.middleware/README.md).

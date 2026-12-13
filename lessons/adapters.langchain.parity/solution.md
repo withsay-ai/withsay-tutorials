@@ -17,13 +17,14 @@ Catch the error like this:
 try {
   await agent.invoke({ messages }, config);
 } catch (error) {
-  if (!(error instanceof WithsayContradicted)) throw error;
+  const raised = error instanceof WithsayContradicted ? error : (error as Error).cause;
+  if (!(raised instanceof WithsayContradicted)) throw error;
   // show your own message
 }
 ```
 
-At the pinned core the thrown value is `WithsayContradicted` itself. A comment in the adapter's source says to look for
-it at `error.cause`; that is not what this run does, so check the error itself.
+At the pinned core the thrown value is `WithsayContradicted` itself, which is what the lab asserts. A comment in the
+adapter's source says to look at `error.cause`, and the client's own test accepts either, so check both.
 
 To compare the two languages yourself, look at this lesson's [expected output](expected.json) beside
 [the Python one](../adapters.langchain.middleware/expected.json). Only `tool-throws` differs.

@@ -50,4 +50,5 @@ turn 2: the parent asks a sub-agent about A-17
   parent saw the erratum:    True
   sub-agent saw the erratum: False
   claims checked in turn 2:  0
+  state     withsay_contradicted False
   not observed: where the sub-agent got its statement

@@ -71,3 +71,6 @@ Reset: nothing to do. Every run starts from a new temporary directory and remove
 
 [Add middleware to a tool loop](../adapters.langchain.middleware/README.md). The hooks of this adapter, one by one, are
 in the Python lesson [Find the right hook](../adapters.claude-agent-sdk.hooks/README.md).
+
+Other frameworks in TypeScript: [Match the Python decision](../actions.protected.wrong-target-typescript/README.md),
+[Check middleware parity](../adapters.langchain.parity/README.md).

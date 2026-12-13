@@ -68,3 +68,7 @@ Reset: nothing to do. Every run starts from a new temporary directory and remove
 
 [Find the right hook](../adapters.claude-agent-sdk.hooks/README.md), on the Claude Agent SDK, where no protected mode
 exists. The same lesson in Python is [Stop the wrong cancellation](../actions.protected.wrong-target/README.md).
+
+Other frameworks in TypeScript:
+[Read a corrected result in JavaScript](../adapters.claude-agent-sdk.correction/README.md),
+[Check middleware parity](../adapters.langchain.parity/README.md).

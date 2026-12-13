@@ -16,7 +16,7 @@
   ],
   "framework": "langchain",
   "language": "python",
-  "enforcement": "After the model's final answer, where it can be sent back or raised; a tool call is only recorded.",
+  "enforcement": "After the model's final answer, where it can be sent back or raised; a tool call is refused only when a write repeats struck text.",
   "example": "langchain-python",
   "source": [
     {
@@ -90,6 +90,9 @@
   ],
   "owner": "tutorials maintainers",
   "switch": {
+    "openai-agents": "actions.protected.wrong-target",
+    "claude-agent-sdk": "adapters.claude-agent-sdk.hooks",
+    "google-adk": "adapters.google-adk.plugin",
     "typescript": "adapters.langchain.parity"
   },
   "last_run": "2026-12-13"

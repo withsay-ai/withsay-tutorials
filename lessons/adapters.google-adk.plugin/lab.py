@@ -121,8 +121,10 @@ async def main(client):
         print("  sub-agent saw the erratum:", erratum in sub_model.instructions[-1])
         verdicts = [v.verdict for r in client.results[checked:] for v in r.verdicts]
         print("  claims checked in turn 2: ", len(verdicts))
+        session = await runner.session_service.get_session(app_name="support", user_id="u", session_id="s1")
+        print("  state     withsay_contradicted", session.state["withsay_contradicted"])
         print("  not observed: where the sub-agent got its statement")
-        assert texts == ["Order A-17 was refunded."] and verdicts == []
+        assert texts == ["Order A-17 was refunded."] and verdicts == [] and not session.state["withsay_contradicted"]
 
 
 with Daemon() as server, RecordingClient(server.endpoint) as c:

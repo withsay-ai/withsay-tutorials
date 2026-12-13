@@ -76,3 +76,7 @@ Reset: nothing to do. Every run starts from a new temporary directory and remove
 
 [Read a corrected result in JavaScript](../adapters.claude-agent-sdk.correction/README.md), the same adapter in
 TypeScript.
+
+Other frameworks in Python: [Stop the wrong cancellation](../actions.protected.wrong-target/README.md),
+[Add middleware to a tool loop](../adapters.langchain.middleware/README.md),
+[Use an ADK plugin](../adapters.google-adk.plugin/README.md).
