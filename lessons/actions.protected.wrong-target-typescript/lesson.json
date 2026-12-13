@@ -1,0 +1,90 @@
+{
+  "id": "actions.protected.wrong-target-typescript",
+  "code": "I05",
+  "title": "Match the Python decision",
+  "question": "The same wrong target runs on the OpenAI Agents SDK for TypeScript. Are the decision and reasons the same?",
+  "track": "application-flows",
+  "level": "intermediate",
+  "requires": [
+    "first-evidence.push"
+  ],
+  "features": [
+    "protected-actions",
+    "framework-adapters"
+  ],
+  "framework": "openai-agents",
+  "language": "typescript",
+  "enforcement": "Before the tool runs, where the target is checked, and before the answer is delivered.",
+  "example": "openai-agents-typescript",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "openai-agents-typescript"
+    },
+    {
+      "repo": "core",
+      "path": "clients/typescript/src/openai-agents.ts"
+    },
+    {
+      "repo": "core",
+      "path": "clients/typescript/src/protected.ts"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 20,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py actions.protected.wrong-target",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "decision": "hold",
+    "unintended_effects": 0
+  },
+  "variants": [
+    {
+      "name": "pending-result",
+      "change": "The tool returns pending instead of cancelled.",
+      "expected": {
+        "decision": "pending",
+        "success_message": false
+      }
+    },
+    {
+      "name": "no-report",
+      "change": "The model never calls report_completion.",
+      "expected": {
+        "decision": "hold",
+        "item_state": "unknown",
+        "success_message": false
+      }
+    },
+    {
+      "name": "rejected-tool",
+      "change": "The order system refuses the cancellation.",
+      "expected": {
+        "decision": "hold",
+        "item_state": "rejected",
+        "success_message": false
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with its copy of the client and example, the ledger and keys.",
+  "next": "adapters.claude-agent-sdk.hooks",
+  "route": "/learn/actions/protected/wrong-target-typescript",
+  "exclusions": [
+    "The effects list stands in for a provider; provider authorization and duplicate effects are not tested.",
+    "Handoffs, streaming, MCP servers and agents used as tools need separate designs.",
+    "Recovery, persistence of records and the real user interface need separate tests."
+  ],
+  "owner": "tutorials maintainers",
+  "switch": {
+    "python": "actions.protected.wrong-target"
+  },
+  "last_run": "2026-12-13"
+}
