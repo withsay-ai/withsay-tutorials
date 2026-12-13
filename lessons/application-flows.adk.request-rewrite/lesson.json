@@ -1,0 +1,86 @@
+{
+  "id": "application-flows.adk.request-rewrite",
+  "code": "I24",
+  "title": "Inspect a request rewrite",
+  "question": "A withdrawn price comes back in a tool result. What does the model read, say and send?",
+  "track": "application-flows",
+  "level": "intermediate",
+  "requires": [
+    "withdrawal.local-note"
+  ],
+  "features": [
+    "unlearn",
+    "framework-adapters"
+  ],
+  "framework": "google-adk",
+  "language": "python",
+  "enforcement": "Before each model call on the request text, and at the final answer. A write tool only if listed.",
+  "example": "unlearn-adk-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "unlearn-adk-python"
+    },
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/adk.py"
+    },
+    {
+      "repo": "docs",
+      "path": "site/content/docs/frameworks/google-adk.mdx"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 20,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py application-flows.adk.request-rewrite",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "model_request_holds_claim": false,
+    "stored_events_hold_claim": true,
+    "write_tool_sent_claim": true
+  },
+  "variants": [
+    {
+      "name": "no-rewrite",
+      "change": "The plugin runs with withhold_context off.",
+      "expected": {
+        "model_request_holds_claim": true
+      }
+    },
+    {
+      "name": "write-tool-listed",
+      "change": "The write tool and its text argument are named to the plugin.",
+      "expected": {
+        "write_tool_sent_claim": true
+      }
+    },
+    {
+      "name": "tool-checks",
+      "change": "The write tool scans its text before it writes.",
+      "expected": {
+        "write_tool_sent_claim": false
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the files, ledger and keys. A .venv can remain in the pinned example.",
+  "route": "/learn/application-flows/adk/request-rewrite",
+  "exclusions": [
+    "The model is scripted. Hosted model tools and earlier model calls are not reached.",
+    "The session's stored events keep their text; only the copy sent to the model is rewritten.",
+    "`write_tools` compares with struck claims, not with withheld subjects, at this core version."
+  ],
+  "owner": "tutorials maintainers",
+  "next": "application-flows.graphiti.regeneration",
+  "switch": {
+    "openai-agents": "application-flows.openai-agents.repeated-claim"
+  },
+  "last_run": "2026-12-13"
+}

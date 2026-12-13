@@ -1,0 +1,42 @@
+{
+  "exit": 0,
+  "lines": [
+    "input: the request with the CRM result holds the claim: False | support hours: True",
+    "input: the session's stored events still hold it: True",
+    "output: answers the gate sent back: 1",
+    "output: released answer: I cannot state a discount.",
+    "tool: send_quote sent the claim: True"
+  ],
+  "variants": {
+    "no-rewrite": {
+      "exit": 0,
+      "lines": [
+        "input: the request with the CRM result holds the claim: True | support hours: True",
+        "input: the session's stored events still hold it: True",
+        "output: answers the gate sent back: 1",
+        "output: released answer: I cannot state a discount.",
+        "tool: send_quote sent the claim: True"
+      ]
+    },
+    "write-tool-listed": {
+      "exit": 0,
+      "lines": [
+        "input: the request with the CRM result holds the claim: False | support hours: True",
+        "input: the session's stored events still hold it: True",
+        "output: answers the gate sent back: 1",
+        "output: released answer: I cannot state a discount.",
+        "tool: send_quote sent the claim: True"
+      ]
+    },
+    "tool-checks": {
+      "exit": 0,
+      "lines": [
+        "input: the request with the CRM result holds the claim: False | support hours: True",
+        "input: the session's stored events still hold it: True",
+        "output: answers the gate sent back: 1",
+        "output: released answer: I cannot state a discount.",
+        "tool: send_quote sent the claim: False"
+      ]
+    }
+  }
+}

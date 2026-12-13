@@ -1,0 +1,27 @@
+$ python3 scripts/run_lesson.py application-flows.adk.request-rewrite
+input: the request with the CRM result holds the claim: False | support hours: True
+input: the session's stored events still hold it: True
+output: answers the gate sent back: 1
+output: released answer: I cannot state a discount.
+tool: send_quote sent the claim: True
+
+$ python3 scripts/run_lesson.py application-flows.adk.request-rewrite --variant no-rewrite
+input: the request with the CRM result holds the claim: True | support hours: True
+input: the session's stored events still hold it: True
+output: answers the gate sent back: 1
+output: released answer: I cannot state a discount.
+tool: send_quote sent the claim: True
+
+$ python3 scripts/run_lesson.py application-flows.adk.request-rewrite --variant write-tool-listed
+input: the request with the CRM result holds the claim: False | support hours: True
+input: the session's stored events still hold it: True
+output: answers the gate sent back: 1
+output: released answer: I cannot state a discount.
+tool: send_quote sent the claim: True
+
+$ python3 scripts/run_lesson.py application-flows.adk.request-rewrite --variant tool-checks
+input: the request with the CRM result holds the claim: False | support hours: True
+input: the session's stored events still hold it: True
+output: answers the gate sent back: 1
+output: released answer: I cannot state a discount.
+tool: send_quote sent the claim: False
