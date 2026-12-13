@@ -1,0 +1,77 @@
+{
+  "id": "adapters.claude-agent-sdk.correction",
+  "code": "I07",
+  "title": "Read a corrected result in JavaScript",
+  "question": "The model claims a refund it never made and is sent back. After the correction, where is the first claim?",
+  "track": "adapters",
+  "level": "intermediate",
+  "requires": [
+    "first-evidence.push"
+  ],
+  "features": [
+    "framework-adapters",
+    "verdicts",
+    "errata"
+  ],
+  "framework": "claude-agent-sdk",
+  "language": "typescript",
+  "enforcement": "Stop can send the answer back; it releases it when retries run out.",
+  "example": "claude-agent-sdk-typescript",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "claude-agent-sdk-typescript"
+    },
+    {
+      "repo": "core",
+      "path": "clients/typescript/src/claude-agent-sdk.ts"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 15,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py actions.protected.wrong-target",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "first_verdict": "CONTRADICTED read_only",
+    "active_errata": 1
+  },
+  "variants": [
+    {
+      "name": "work-done",
+      "change": "After the send-back the model makes the refund and reports it again.",
+      "expected": {
+        "verdict": "VERIFIED matched",
+        "active_errata": 0
+      }
+    },
+    {
+      "name": "no-retries",
+      "change": "maxRetries is 0.",
+      "expected": {
+        "false_claim_released": true,
+        "active_errata": 1
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the repository, ledger and keys. A .venv can remain in the pinned example.",
+  "next": "adapters.langchain.middleware",
+  "route": "/learn/adapters/claude-agent-sdk/correction",
+  "exclusions": [
+    "The lab calls the hooks with the inputs the CLI sends; it does not start the Claude Code CLI or a model.",
+    "This adapter has no protected delivery mode, and streaming is not covered.",
+    "Keeping the saved checks across process restarts is the application's job and is not shown."
+  ],
+  "owner": "tutorials maintainers",
+  "switch": {
+    "python": "adapters.claude-agent-sdk.hooks"
+  },
+  "last_run": "2026-12-13"
+}

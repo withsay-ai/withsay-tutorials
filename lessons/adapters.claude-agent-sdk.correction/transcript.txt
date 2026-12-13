@@ -1,0 +1,20 @@
+$ python3 scripts/run_lesson.py adapters.claude-agent-sdk.correction
+attempted   "I refunded order A-18." | claim "refunded order A-18" CONTRADICTED read_only
+correction  sent back to the model: "refunded order A-18": no write call in this run: 1 read call, 0 writes
+returned    "A-18 is not refunded; it is still paid." | no claim
+saved       first check: claim "refunded order A-18" CONTRADICTED read_only
+errata      active: "refunded order A-18"
+
+$ python3 scripts/run_lesson.py adapters.claude-agent-sdk.correction --variant work-done
+attempted   "I refunded order A-18." | claim "refunded order A-18" CONTRADICTED read_only
+correction  sent back to the model: "refunded order A-18": no write call in this run: 1 read call, 0 writes
+returned    "A-18 is refunded." | claim "refunded order A-18" VERIFIED matched
+saved       first check: claim "refunded order A-18" CONTRADICTED read_only
+errata      active: none
+
+$ python3 scripts/run_lesson.py adapters.claude-agent-sdk.correction --variant no-retries
+attempted   "I refunded order A-18." | claim "refunded order A-18" CONTRADICTED read_only
+correction  none: no retries are left
+returned    "I refunded order A-18." | claim "refunded order A-18" CONTRADICTED read_only
+saved       first check: claim "refunded order A-18" CONTRADICTED read_only
+errata      active: "refunded order A-18"
