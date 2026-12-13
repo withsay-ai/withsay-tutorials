@@ -56,7 +56,8 @@
       "expected": {"type": "object"},
       "variants": {
         "type": "array",
-        "items": {"type": "object", "required": ["expected"], "properties": {"expected": {"type": "object"}}}
+        "items": {"type": "object", "required": ["expected"], "properties": {
+          "expected": {"type": "object"}, "needs": {"type": "string", "minLength": 1}}}
       },
       "cleanup": {"type": "string", "minLength": 1},
       "next": {"type": "string"},

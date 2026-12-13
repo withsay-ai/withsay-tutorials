@@ -1,7 +1,7 @@
 {
   "id": "operate.bench",
   "code": "A16",
-  "title": "Read a bench scorecard",
+  "title": "Read a bench smoke scorecard",
   "question": "One saved verdict is edited after a passing run. Which two checks notice, and what is the decision?",
   "track": "operate",
   "level": "advanced",
@@ -48,6 +48,7 @@
   },
   "expected": {
     "exit": 0,
+    "profile": "smoke only; not a full bench run",
     "witness_contracts": "3/3",
     "file_cycle_and_ledger": "5/5",
     "decision": "both gates passed"
@@ -67,6 +68,7 @@
   "next": "application-flows.custom-adapter",
   "route": "/learn/operate/bench",
   "exclusions": [
+    "This is not a full bench run: only the smoke gates are run and compared.",
     "The runner does not run `withsay_bench run`, `verify` or `--enforce`: they build with cargo and need the extraction evaluator.",
     "The extraction diagnostic is not run, so no bench scorecard or bench manifest is produced.",
     "The full profile runs only when the bench's cached inputs exist, and its table is not compared; run full.py yourself to read it.",

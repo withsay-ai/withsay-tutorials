@@ -11,10 +11,5 @@ python3 -m unittest discover -s tests
 for check in check_catalog check_pins check_features check_links check_text; do
   python3 "checks/$check.py"
 done
-# The catalog stays empty while lessons are being written (see CONTRIBUTING.md).
-if [ "$(tr -d '[:space:]' <catalog/lessons.json)" = "[]" ]; then
-  echo "build_catalog: skipped (the catalog is not generated yet)"
-else
-  python3 scripts/build_catalog.py --check
-fi
+python3 scripts/build_catalog.py --check
 python3 scripts/run_lesson.py --all

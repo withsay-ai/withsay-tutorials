@@ -90,6 +90,39 @@ class Runner(unittest.TestCase):
                 self.assertNotIn(path, out)
             self.assertFalse((lesson / "transcript.txt").exists())
 
+    def test_a_variant_is_skipped_only_when_it_declares_a_missing_command(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, core = Path(tmp, "repo"), Path(tmp, "core")
+            (core / ".git").mkdir(parents=True)
+            (core / ".git/HEAD").write_text(PIN + "\n")
+            lesson = root / "lessons/x.skip"
+            lesson.mkdir(parents=True)
+            (root / "versions").mkdir()
+            (root / "versions/pins.json").write_text(json.dumps({PIN: {"python": "3.12"}}))
+            record = {"id": "x.skip", "core": PIN, "language": "shell", "example": None, "run": {},
+                      "variants": [{"name": "declared", "needs": "no-such-command"}, {"name": "silent"}]}
+            (lesson / "lesson.json").write_text(json.dumps(record))
+            case = {"exit": 0, "lines": ["checked"]}
+            (lesson / "expected.json").write_text(json.dumps(case | {"variants": {"declared": case, "silent": case}}))
+            (lesson / "run.sh").write_text('if [ -z "${LAB_VARIANT:-}" ]; then echo checked; else echo skipped; fi\n')
+            env = {"WITHSAY_CORE": str(core), "WITHSAY_BIN": "withsay", "UV_CACHE_DIR": tmp,
+                   "UV_PYTHON_INSTALL_DIR": tmp}
+            with mock.patch.dict(os.environ, env):
+                code, out = quiet(runner.main, ["x.skip", "--variant", "declared"], root)
+                self.assertEqual(code, 77)
+                self.assertIn("SKIP x.skip (declared): no-such-command is not on PATH", out)
+                self.assertNotIn("PASS", out)
+                self.assertEqual(quiet(runner.main, ["x.skip", "--variant", "silent"], root)[0], 1)
+                code, out = quiet(runner.main, ["--all", "x.skip"], root)
+                self.assertEqual(code, 1)
+                self.assertIn("0 of 1 lessons passed; cases skipped: x.skip (declared)", out)
+                record["variants"].pop()
+                (lesson / "lesson.json").write_text(json.dumps(record))
+                code, out = quiet(runner.main, ["x.skip", "--record"], root)
+                self.assertEqual(code, 0)
+                self.assertIn("not recorded", out)
+                self.assertFalse((lesson / "transcript.txt").exists())
+
     def test_committed_lessons_keep_the_conventions(self):
         for name, lesson in read_lessons(ROOT):
             with self.subTest(name):

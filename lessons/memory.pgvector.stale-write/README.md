@@ -58,9 +58,8 @@ PostgreSQL compares two `jsonb` values by content.
 python3 scripts/run_lesson.py memory.pgvector.stale-write --variant real-postgres
 ```
 
-Both edits are kept and the row is reported `changed`. Without `initdb` the lab prints
-`PostgreSQL part skipped: initdb is not on PATH`, and the runner reports that variant as failed because nothing was
-checked. The [full solution](solution.md) lists what this still does not show.
+Both edits are kept and the row is reported `changed`. Without `initdb` the runner prints `SKIP` for that variant,
+which is not a pass: nothing was checked. The [full solution](solution.md) lists what this still does not show.
 
 </details>
 

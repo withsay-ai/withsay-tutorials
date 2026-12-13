@@ -223,8 +223,14 @@ def bundle(name, command, failure, lesson, binary):
           f"next step: {failure.next_step}\noutput (paths removed):{output}")
 
 
-def run_lesson(directory, lesson, variants, core, binary, pins, record):
-    """Run the named cases (None is the lesson without a change). True when all of them pass."""
+def run_lesson(directory, lesson, variants, core, binary, pins, record, skipped):
+    """Run the named cases (None is the lesson without a change). True when none of them fails.
+
+    A variant whose lesson.json row names a command in `needs` is skipped when that command is not on PATH: it is
+    added to `skipped`, not passed, and nothing is recorded.
+    """
+    needs = {row["name"]: row.get("needs") for row in lesson.get("variants", [])}
+    before = len(skipped)
     name = directory.name
     command = f"python3 scripts/run_lesson.py {name}"
     transcript = []
@@ -241,6 +247,11 @@ def run_lesson(directory, lesson, variants, core, binary, pins, record):
             if want is None:
                 known = ", ".join(expected.get("variants", {})) or "none"
                 raise Failure(f"no variant {variant}", f"use one of: {known}")
+            tool = needs.get(variant)
+            if tool and not shutil.which(tool):
+                print(f"SKIP {name} ({variant}): {tool} is not on PATH")
+                skipped.append(f"{name} ({variant})")
+                continue
             raw, got = run_case(directory, lesson, want, variant, core, binary, pin)
         except Failure as failure:
             bundle(name, shown, failure, lesson, binary)
@@ -249,7 +260,9 @@ def run_lesson(directory, lesson, variants, core, binary, pins, record):
         print(raw, end="")
         print(f"PASS {name}" + (f" ({variant})" if variant else ""))
         transcript.append(f"$ {shown}\n{got}\n")
-    if record and passed:
+    if record and passed and len(skipped) > before:
+        print(f"not recorded: {name} has a skipped case")
+    elif record and passed:
         (directory / "transcript.txt").write_text("\n".join(transcript), encoding="utf-8", newline="\n")
         lesson["last_run"] = datetime.date.today().isoformat()
         (directory / "lesson.json").write_text(json.dumps(lesson, indent=2, ensure_ascii=False) + "\n",
@@ -259,31 +272,32 @@ def run_lesson(directory, lesson, variants, core, binary, pins, record):
 
 def main(argv=None, root=ROOT):
     parser = argparse.ArgumentParser(prog="run_lesson.py", description="Run a lesson in a throwaway directory.")
-    parser.add_argument("lesson", nargs="?")
-    parser.add_argument("--all", action="store_true", help="every runnable lesson and every variant")
+    parser.add_argument("lesson", nargs="*")
+    parser.add_argument("--all", action="store_true", help="every variant too, of the lessons named or of all of them")
     parser.add_argument("--variant", help="one of the lesson's variants")
     parser.add_argument("--record", action="store_true", help="run every case, then write transcript.txt and last_run")
     args = parser.parse_args(argv)
-    if bool(args.lesson) == args.all or (args.variant and (args.all or args.record)):
-        parser.error("give a lesson id or --all; --variant goes with a lesson id alone")
+    if (not args.all and len(args.lesson) != 1) or (args.variant and (args.all or args.record)):
+        parser.error("give one lesson id, or --all with any ids; --variant goes with one lesson id alone")
     missing = [name for name in ("WITHSAY_CORE", "WITHSAY_BIN") if not os.environ.get(name)]
     if missing:
         parser.error(f"set {' and '.join(missing)}: see versions/HISTORY.md")
     core, binary = (Path(os.path.abspath(os.environ[name])) for name in ("WITHSAY_CORE", "WITHSAY_BIN"))
     lessons = dict(read_lessons(root))
-    if args.all:
-        chosen = {name: lesson for name, lesson in lessons.items() if "run" in lesson}
-    elif args.lesson in lessons and "run" in lessons[args.lesson]:
-        chosen = {args.lesson: lessons[args.lesson]}
-    else:
-        parser.error(f"no runnable lesson {args.lesson}; lessons: {', '.join(lessons) or 'none'}")
+    runnable = {name: lesson for name, lesson in lessons.items() if "run" in lesson}
+    if unknown := [name for name in args.lesson if name not in runnable]:
+        parser.error(f"no runnable lesson {', '.join(unknown)}; lessons: {', '.join(lessons) or 'none'}")
+    chosen = {name: runnable[name] for name in args.lesson} or runnable
     pins = read_json(root / "versions/pins.json")
-    results = []
+    results, skipped = [], []
     for name, lesson in chosen.items():
         variants = [args.variant]
         if args.all or args.record:
             variants += [variant["name"] for variant in lesson["variants"]]
-        results.append(run_lesson(root / "lessons" / name, lesson, variants, core, binary, pins, args.record))
+        results.append(run_lesson(root / "lessons" / name, lesson, variants, core, binary, pins, args.record, skipped))
     if args.all:
-        print(f"{sum(results)} of {len(results)} lessons passed")
-    return 0 if all(results) else 1
+        note = f"; cases skipped: {', '.join(skipped)}" if skipped else ""
+        print(f"{sum(results)} of {len(results)} lessons passed{note}")
+    if not all(results):
+        return 1
+    return 77 if args.variant and skipped else 0  # 77: the one case asked for was skipped, not passed

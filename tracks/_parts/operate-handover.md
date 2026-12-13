@@ -2,7 +2,7 @@
 
 Lessons: [Check a ledger somewhere else](../../lessons/operate.independent-verification/README.md),
 [Hand a ledger to a new operator](../../lessons/operate.handover/README.md),
-[Read a bench scorecard](../../lessons/operate.bench/README.md) and
+[Read a bench smoke scorecard](../../lessons/operate.bench/README.md) and
 [Write an adapter for your own store](../../lessons/application-flows.custom-adapter/README.md).
 
 A colleague sends you a copy of a log, its public key in the same archive, and says "it verifies, the hold is applied

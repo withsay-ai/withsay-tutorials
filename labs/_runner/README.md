@@ -22,6 +22,9 @@ python3 scripts/run_lesson.py first-evidence.push
 python3 scripts/run_lesson.py first-evidence.push --variant remote-unavailable
 ```
 
+`python3 scripts/run_lesson.py --all` runs every case of every lesson; add lesson ids to run every case of those only.
+A variant that needs a command you do not have, such as PostgreSQL's `initdb`, is printed as `SKIP`, not as a pass.
+
 Every run uses a new temporary directory as its home, with its own keys and ledger, and removes it at the end.
 Your settings and agent configuration are not touched. The first run of a lesson may download packages.
 

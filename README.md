@@ -13,10 +13,10 @@ thing. You need no account, nothing is sent home, and a lesson is complete when 
 | Check what my agent did | [Did the push happen?](lessons/first-evidence.push/README.md), a failed Git claim | [A-17 or A-170?](lessons/first-evidence.wrong-target/README.md), a scripted order |
 | Connect my framework | Choose Python or TypeScript in [the table below](#connect-my-framework) | [The adapter review question](tracks/_parts/framework-adapters.md) |
 | Withdraw a fact | Choose where the record lives in [the table below](#withdraw-a-fact) | [The withdrawal review question](tracks/_parts/withdrawal-verification.md) |
-| Evaluate Withsay | [The public scorecard][scorecard] | [Read a bench scorecard](lessons/operate.bench/README.md) |
+| Evaluate Withsay | [The public scorecard][scorecard] | [Read a bench smoke scorecard](lessons/operate.bench/README.md) |
 
-"Read a bench scorecard" reproduces the bench's smoke gates only: three claims and one file. It is not a full bench
-run. The [bench's own instructions][bench] say how to do one.
+"Read a bench smoke scorecard" reproduces the bench's smoke gates only: three claims and one file. It is not a full
+bench run. The [bench's own instructions][bench] say how to do one.
 
 [scorecard]: https://github.com/withsay-ai/withsay-bench/blob/9033e8054005a18c72ac5de3a579bd1d747241c0/docs/RESULTS.md
 [bench]: https://github.com/withsay-ai/withsay-bench/blob/9033e8054005a18c72ac5de3a579bd1d747241c0/README.md

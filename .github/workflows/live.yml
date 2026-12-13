@@ -1,0 +1,17 @@
+name: live
+
+# Manual only, and its job is switched off: no lesson needs a live provider. Before switching it on, write here:
+#   budget:  the most one run may cost, who pays it, and what stops a run that passes it
+#   cleanup: what a run creates at the provider, how it is removed when the run fails, and who checks
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    if: false
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo "there is no live lesson"

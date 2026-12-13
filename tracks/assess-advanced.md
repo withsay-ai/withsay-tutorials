@@ -10,7 +10,7 @@ For someone who owns an integration, a data store or a release process.
 3. Restore after an interruption:
    [Recover after a lost reply](../lessons/withdrawal.recovery.lost-reply-and-overlap/README.md)
 4. Verify independent evidence: [Check a ledger somewhere else](../lessons/operate.independent-verification/README.md)
-5. Evaluate a candidate: [Read a bench scorecard](../lessons/operate.bench/README.md)
+5. Evaluate a candidate: [Read a bench smoke scorecard](../lessons/operate.bench/README.md)
 
 ## The test
 

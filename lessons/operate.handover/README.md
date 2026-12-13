@@ -73,5 +73,5 @@ Reset: nothing to do. Every run starts from a new temporary directory and remove
 
 ## Next
 
-[Read a bench scorecard](../operate.bench/README.md). These are command line operations, so there is no other
+[Read a bench smoke scorecard](../operate.bench/README.md). These are command line operations, so there is no other
 framework to switch to.

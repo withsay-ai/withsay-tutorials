@@ -1,4 +1,8 @@
-# Read a bench scorecard
+# Read a bench smoke scorecard
+
+**This lesson is not a full bench run.** It runs and compares the smoke profile only. When the bench's cached inputs
+exist, it also runs the raw and protected SDK workloads, which is one part of the full profile, and compares nothing
+from them.
 
 ## The situation
 

@@ -47,6 +47,7 @@
     {
       "name": "real-postgres",
       "change": "Run the same edits against a scratch PostgreSQL server; needs initdb on PATH.",
+      "needs": "initdb",
       "expected": {
         "text_edit_kept": true,
         "metadata_edit_kept": true

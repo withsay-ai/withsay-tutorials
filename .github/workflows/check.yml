@@ -1,24 +1,78 @@
 name: check
 
+# A pull request runs the changed lessons and the lessons that require them; main and a manual run take all of them.
 on:
-  push:
   pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+        working-directory: tutorials
+    env:
+      WITHSAY_CORE: ${{ github.workspace }}/core
+      WITHSAY_BIN: ${{ github.workspace }}/core/target/debug/withsay
+      PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@v7
+        with:
+          path: tutorials
+          fetch-depth: 0
+          persist-credentials: false
+      - id: pin
+        run: python3 -c 'import json; [core] = json.load(open("versions/pins.json")); print("core=" + core)' >> "$GITHUB_OUTPUT"
+      # Outside the tutorials checkout, so that the checks do not read it. Detached, with submodules at their pins.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: withsay-ai/withsay
+          ref: ${{ steps.pin.outputs.core }}
+          path: core
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - run: python3 -m unittest discover -s tests
-      - run: python3 checks/check_catalog.py
-      - run: python3 checks/check_pins.py
-      - run: python3 checks/check_features.py
-      - run: python3 checks/check_links.py
-      - run: python3 checks/check_text.py
-      - run: python3 scripts/build_catalog.py --check
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: PostgreSQL on PATH
+        run: |
+          ls -d /usr/lib/postgresql/*/bin | sort -V | tail -n 1 >> "$GITHUB_PATH"
+      - run: command -v initdb
+      - id: binary
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: core/target/debug/withsay
+          key: withsay-${{ runner.os }}-${{ runner.arch }}-rust1.95-${{ steps.pin.outputs.core }}
+      - name: Build the pinned withsay
+        if: steps.binary.outputs.cache-hit != 'true'
+        working-directory: core
+        run: |
+          rustup toolchain install 1.95 --profile minimal --no-self-update
+          cargo +1.95 build --locked -p withsay-cli
+      - name: Tests and checks
+        run: |
+          python3 -m unittest discover -s tests
+          for check in check_catalog check_pins check_features check_links check_text; do
+            python3 "checks/$check.py"
+          done
+          python3 scripts/build_catalog.py --check
+      - name: Changed lessons and their dependents
+        if: github.event_name == 'pull_request'
+        run: |
+          git diff --name-only --no-renames "origin/$GITHUB_BASE_REF...HEAD" \
+            | python3 scripts/changed.py \
+            | xargs -r python3 scripts/run_lesson.py --all
+      - name: Every lesson
+        if: github.event_name != 'pull_request'
+        run: python3 scripts/run_lesson.py --all

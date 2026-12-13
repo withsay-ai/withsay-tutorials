@@ -1,4 +1,5 @@
 import copy
+import json
 import sys
 import tempfile
 import unittest
@@ -221,6 +222,20 @@ class Skeleton(Temporary):
     def test_committed_features(self):
         features = check_catalog.read_json(ROOT / "catalog/features.json")
         self.assertEqual(check_features.feature_errors(features), [])
+
+
+class TrackPages(Temporary):
+    def test_pages_resolve_links_and_move_part_links_up_one_level(self):
+        record = lesson(requires=[], next=..., track="operate",
+                        variants=[{"name": "live", "needs": "initdb", "expected": {}}])
+        write(self.tmp, "lessons/a.b/lesson.json", json.dumps(record | {"id": "a.b"}))
+        write(self.tmp, "tracks/_parts/operate-recovery.md", "# Recovery\n\n[one](../../lessons/a.b/README.md)\n")
+        write(self.tmp, "tracks/_parts/operate-handover.md", "[x]: ../../lessons/a.b/README.md\n")
+        page = build_catalog.outputs(self.tmp)[self.tmp / "tracks/operate.md"]
+        for wanted in ("## Recovery", "[one](../lessons/a.b/README.md)", "[x]: ../lessons/a.b/README.md",
+                       "the live variant is skipped without initdb"):
+            self.assertIn(wanted, page)
+        self.assertNotIn("](../../", page)
 
 
 if __name__ == "__main__":

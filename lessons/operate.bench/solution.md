@@ -1,4 +1,4 @@
-# Solution: Read a bench scorecard
+# Solution: Read a bench smoke scorecard
 
 The variant in [lab.py](lab.py) changes one cell of `smoke.csv` after the digests were recorded.
 
