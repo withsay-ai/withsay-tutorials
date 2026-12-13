@@ -66,6 +66,7 @@
     }
   ],
   "cleanup": "The runner removes its temporary directory, with the TypeScript client copy and every daemon directory.",
+  "next": "actions.protected.wrong-target",
   "route": "/learn/application-flows/custom-adapter",
   "exclusions": [
     "The provider is a few lines in memory. No real memory product or network is involved.",

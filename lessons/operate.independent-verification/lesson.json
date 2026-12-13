@@ -62,6 +62,7 @@
     }
   ],
   "cleanup": "The runner removes its temporary directory, with both repositories, the copies and the keys.",
+  "next": "operate.handover",
   "route": "/learn/operate/independent-verification",
   "exclusions": [
     "The second directory is on the same machine; nothing here tests a physically separate one.",
