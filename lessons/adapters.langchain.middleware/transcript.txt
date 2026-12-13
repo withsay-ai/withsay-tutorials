@@ -23,3 +23,9 @@ check 1  "I refunded order A-17." | CONTRADICTED no_calls
   trace full: report_completion
 raised WithsayContradicted: show your own message
 refunds made: []
+
+$ python3 scripts/run_lesson.py adapters.langchain.middleware --variant tool-throws
+check 1  "I refunded order A-17." | CONTRADICTED no_calls
+  trace full: report_completion
+the tool error left invoke(): no later answer was checked
+refunds made: []

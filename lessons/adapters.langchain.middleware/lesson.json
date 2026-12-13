@@ -69,6 +69,15 @@
         "verdict": "CONTRADICTED",
         "false_claim_released": false
       }
+    },
+    {
+      "name": "tool-throws",
+      "change": "refund_order raises instead of returning a result.",
+      "expected": {
+        "run_raised": true,
+        "checks": 1,
+        "unintended_effects": 0
+      }
     }
   ],
   "cleanup": "The runner removes its temporary directory, with the repository, ledger and keys. A .venv can remain in the pinned example.",

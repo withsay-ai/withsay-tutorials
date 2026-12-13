@@ -35,6 +35,15 @@
         "raised WithsayContradicted: show your own message",
         "refunds made: []"
       ]
+    },
+    "tool-throws": {
+      "exit": 0,
+      "lines": [
+        "check 1  \"I refunded order A-17.\" | CONTRADICTED no_calls",
+        "  trace full: report_completion",
+        "the tool error left invoke(): no later answer was checked",
+        "refunds made: []"
+      ]
     }
   }
 }

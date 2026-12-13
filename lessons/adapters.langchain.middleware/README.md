@@ -61,7 +61,8 @@ python3 scripts/run_lesson.py adapters.langchain.middleware --variant partial-hi
 ```
 
 The trace is `partial`, the verdict is `UNVERIFIABLE incomplete` and the false answer is released, with no refund made.
-The [full solution](solution.md) also sets the retry limit to 0, with and without `on_exhausted="raise"`.
+The [full solution](solution.md) also sets the retry limit to 0, with and without `on_exhausted="raise"`, and makes the
+tool raise.
 
 </details>
 
