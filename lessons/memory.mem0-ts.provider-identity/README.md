@@ -13,7 +13,8 @@ is struck. A second memory, a pricing clause, is deleted by a hold and later res
 - Runtime: under a minute, longer the first time
 - Model cost: none
 - Network: package installs during setup only
-- Versions: core `ddb6a9a88d37903374d2346796aa3167f09b12cc`, Node 22
+- Versions: core `ddb6a9a88d37903374d2346796aa3167f09b12cc`, Node 22.18 or later; the transcript
+  was recorded with Node 26
 - Setup: [set up once](../../labs/_runner/README.md)
 - Known defects at this version: if the reply to an apply or restore is lost, the action is recorded as failed although
   the store may have changed, so read the item before you act again. Restoring one of two holds on the same text can
