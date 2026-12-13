@@ -1,0 +1,83 @@
+{
+  "id": "withdrawal.approved-plan",
+  "code": "A07",
+  "title": "Bind an approval to a plan",
+  "question": "A draft grows after its review and the old approval is used. What changes in the two stores?",
+  "track": "withdrawal",
+  "level": "advanced",
+  "requires": [
+    "withdrawal.local-note"
+  ],
+  "features": [
+    "unlearn",
+    "memory-connectors",
+    "receipts"
+  ],
+  "framework": "library",
+  "language": "python",
+  "enforcement": "In the daemon, before any write: a bound apply with a changed digest or a past expiry is refused.",
+  "example": "approved-plan-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "approved-plan-python"
+    },
+    {
+      "repo": "docs",
+      "path": "site/content/docs/concepts/unlearn.mdx"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "fixture",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 25,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py withdrawal.approved-plan",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "writes_after_refusal": 0,
+    "writes_after_apply": 2,
+    "writes_after_retry": 2,
+    "approver": "declared, not authenticated"
+  },
+  "variants": [
+    {
+      "name": "made-up-approver",
+      "change": "The approval names a person who does not exist.",
+      "expected": {
+        "applied": true,
+        "writes": 2
+      }
+    },
+    {
+      "name": "expired-approval",
+      "change": "The approval expired in the past.",
+      "expected": {
+        "applied": false,
+        "writes": 0
+      }
+    },
+    {
+      "name": "new-operation-id",
+      "change": "The retry uses a new operation id.",
+      "expected": {
+        "writes": 2
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory. A .venv can remain in the pinned example.",
+  "next": "withdrawal.partial-apply",
+  "route": "/learn/withdrawal/approved-plan",
+  "exclusions": [
+    "The approver is a caller's declaration. Withsay runs as the same user and authenticates nobody.",
+    "The stores are an in-memory fake of mem0.Memory; nothing ran against a real Mem0 store.",
+    "The digest covers the draft, not the current contents of a store."
+  ],
+  "owner": "tutorials maintainers",
+  "last_run": "2026-12-13"
+}
