@@ -1,0 +1,68 @@
+{
+  "exit": 0,
+  "lines": [
+    "after apply: partly_applied",
+    "  file:notes/initech.md: applied",
+    "  store:mem0:support: applied",
+    "  store:mem0:sales: failed",
+    "stores hold the placeholder: support true, sales true",
+    "same operation again: replayed true, writes to sales 0",
+    "references to keep: withholding W-0000, operation lab-op-1",
+    "verify support: not_observed, control control_found",
+    "verify sales: not_observed, control control_found",
+    "restore answered: restored",
+    "after restore: restored",
+    "  file:notes/initech.md: restored",
+    "  store:mem0:support: restored",
+    "  store:mem0:sales: failed",
+    "note back: true",
+    "price back: support true, sales false",
+    "sales still holds the placeholder: true"
+  ],
+  "variants": {
+    "lost-before-write": {
+      "exit": 0,
+      "lines": [
+        "after apply: partly_applied",
+        "  file:notes/initech.md: applied",
+        "  store:mem0:support: applied",
+        "  store:mem0:sales: failed",
+        "stores hold the placeholder: support true, sales false",
+        "same operation again: replayed true, writes to sales 0",
+        "references to keep: withholding W-0000, operation lab-op-1",
+        "verify support: not_observed, control control_found",
+        "verify sales: leak_marker, control control_found",
+        "restore answered: restored",
+        "after restore: restored",
+        "  file:notes/initech.md: restored",
+        "  store:mem0:support: restored",
+        "  store:mem0:sales: failed",
+        "note back: true",
+        "price back: support true, sales true",
+        "sales still holds the placeholder: false"
+      ]
+    },
+    "no-interruption": {
+      "exit": 0,
+      "lines": [
+        "after apply: applied",
+        "  file:notes/initech.md: applied",
+        "  store:mem0:support: applied",
+        "  store:mem0:sales: applied",
+        "stores hold the placeholder: support true, sales true",
+        "same operation again: replayed true, writes to sales 0",
+        "references to keep: withholding W-0000, operation lab-op-1",
+        "verify support: not_observed, control control_found",
+        "verify sales: not_observed, control control_found",
+        "restore answered: restored",
+        "after restore: restored",
+        "  file:notes/initech.md: restored",
+        "  store:mem0:support: restored",
+        "  store:mem0:sales: restored",
+        "note back: true",
+        "price back: support true, sales true",
+        "sales still holds the placeholder: false"
+      ]
+    }
+  }
+}
