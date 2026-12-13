@@ -1,0 +1,75 @@
+{
+  "id": "operate.probes.observed-state",
+  "code": "I25",
+  "title": "Check claims against observed state",
+  "question": "An agent says five things are done. Which of them can a probe observe, and what does each observation not cover?",
+  "track": "operate",
+  "level": "intermediate",
+  "requires": [
+    "first-evidence.push"
+  ],
+  "features": [
+    "probes",
+    "claims",
+    "verdicts",
+    "receipts"
+  ],
+  "framework": "cli",
+  "language": "shell",
+  "enforcement": "After the answer. The Stop hook can send a false claim back; check only records a receipt.",
+  "example": "cli",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "cli"
+    },
+    {
+      "repo": "core",
+      "path": "crates/withsay-probe/src"
+    },
+    {
+      "repo": "docs",
+      "path": "site/content/docs/concepts/verdicts.mdx"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "none",
+  "model_cost": "none",
+  "runtime": "seconds",
+  "duration_min": 20,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py operate.probes.observed-state",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "file": "VERIFIED",
+    "git_push": "VERIFIED",
+    "tests": "VERIFIED",
+    "provider": "CONTRADICTED",
+    "no_probe": "UNVERIFIABLE"
+  },
+  "variants": [
+    {
+      "name": "provider-down",
+      "change": "The simulated provider cannot be read.",
+      "expected": {
+        "provider": "UNVERIFIABLE",
+        "errata": 0
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the repository, ledger and keys.",
+  "next": "operate.probes.stale-fact",
+  "route": "/learn/operate/probes/observed-state",
+  "exclusions": [
+    "The provider is a local file that the lab writes. No real provider or network service is asked.",
+    "A file probe shows that the file changed, not that the change is right.",
+    "A test re-run covers the committed code and the tests the command ran, nothing else.",
+    "The test probe needs sandbox-exec on macOS or bwrap on Linux."
+  ],
+  "owner": "tutorials maintainers",
+  "last_run": "2026-12-13"
+}

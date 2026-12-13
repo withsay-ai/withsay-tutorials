@@ -1,0 +1,75 @@
+{
+  "id": "withdrawal.recovery.lost-reply-and-overlap",
+  "code": "A13",
+  "title": "Recover after a lost reply and overlapping withdrawals",
+  "question": "A store write succeeds but its reply is lost. Later two withdrawals cover one text. What can restore do?",
+  "track": "withdrawal",
+  "level": "advanced",
+  "requires": [
+    "withdrawal.local-note"
+  ],
+  "features": [
+    "unlearn",
+    "memory-connectors"
+  ],
+  "framework": "langgraph",
+  "language": "python",
+  "enforcement": "At the store connector's write. A direct store write or read passes the guard.",
+  "example": "unlearn-agent-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "unlearn-agent-python"
+    },
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/unlearn.py"
+    },
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/langgraph_store.py"
+    },
+    {
+      "repo": "docs",
+      "path": "site/content/docs/concepts/unlearn.mdx"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "seconds",
+  "duration_min": 30,
+  "status": "known-defect",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py withdrawal.recovery.lost-reply-and-overlap",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "lost_reply": "placeholder left, restore refused",
+    "overlap": "readable under an open withdrawal"
+  },
+  "variants": [
+    {
+      "name": "reverse-order",
+      "change": "Restore the second withdrawal first.",
+      "expected": {
+        "overlap": "readable under an open withdrawal"
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the repository, ledger and keys. A .venv can remain in the pinned example.",
+  "next": "operate.probes.stale-fact",
+  "route": "/learn/withdrawal/recovery/lost-reply-and-overlap",
+  "exclusions": [
+    "Reproduced with the Python client and the LangGraph Store connector only.",
+    "The lost reply is simulated: the connector raises after its write.",
+    "The store is InMemoryStore. No database, model or network service is involved.",
+    "Store history, backups and copies outside the given namespace are not reached."
+  ],
+  "owner": "tutorials maintainers",
+  "affected_versions": "core ddb6a9a88d37903374d2346796aa3167f09b12cc (withsay 0.1.0) with the withsay.unlearn connectors",
+  "safe_alternative": "Keep your own copy of each original before apply. After a partly_applied result, read the item; if it holds that withdrawal's placeholder, write your copy back with the store itself. Do not restore while another applied withdrawal covers the same text.",
+  "last_run": "2026-12-13"
+}

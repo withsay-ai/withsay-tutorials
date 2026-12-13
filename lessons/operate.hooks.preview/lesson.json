@@ -1,0 +1,74 @@
+{
+  "id": "operate.hooks.preview",
+  "code": "B07",
+  "title": "Preview a hook install before it happens",
+  "question": "You already have your own hooks and settings. Which files would withsay init write for each harness?",
+  "track": "operate",
+  "level": "beginner",
+  "requires": [],
+  "features": [
+    "harness-hooks"
+  ],
+  "framework": "cli",
+  "language": "shell",
+  "enforcement": "Nothing is enforced here. A preview writes no file, so no hook runs until a real init.",
+  "example": null,
+  "source": [
+    {
+      "repo": "examples",
+      "path": "cli"
+    },
+    {
+      "repo": "core",
+      "path": "crates/withsay-cli/src/install.rs"
+    },
+    {
+      "repo": "core",
+      "path": "plugins/opencode/withsay.ts"
+    },
+    {
+      "repo": "docs",
+      "path": "site/content/docs/limitations.mdx"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "none",
+  "model_cost": "none",
+  "runtime": "seconds",
+  "duration_min": 10,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py operate.hooks.preview",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "files_changed": 0,
+    "hook_files_previewed": [
+      ".claude/settings.json",
+      ".codex/hooks.json"
+    ],
+    "opencode": "no hook file"
+  },
+  "variants": [
+    {
+      "name": "user-scope",
+      "change": "The previews use --scope user instead of the project.",
+      "expected": {
+        "hook_files_previewed": "both in the disposable home"
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the repository, ledger and keys.",
+  "next": "operate.probes.observed-state",
+  "route": "/learn/operate/hooks/preview",
+  "exclusions": [
+    "Every call is a dry run. Removing installed hooks is not shown here.",
+    "OpenCode has no install or uninstall command; its plugin file is copied and removed by hand.",
+    "The Codex and OpenCode event shapes are not confirmed against the vendors.",
+    "A preview does not show that a harness will run the hooks."
+  ],
+  "owner": "tutorials maintainers",
+  "last_run": "2026-12-13"
+}
