@@ -1,0 +1,74 @@
+{
+  "id": "withdrawal.route-coverage-js",
+  "code": "I20",
+  "title": "Compare route coverage in JS",
+  "question": "The same withdrawal and checkpoint are checked from TypeScript. Which states can your application show?",
+  "track": "withdrawal",
+  "level": "intermediate",
+  "requires": [
+    "withdrawal.retrieval-route"
+  ],
+  "features": [
+    "revocation",
+    "verdicts",
+    "receipts"
+  ],
+  "framework": "library",
+  "language": "typescript",
+  "enforcement": "Nowhere. The application decides what to do with the result; the check stops and changes nothing.",
+  "example": "revocation-typescript",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "revocation-typescript"
+    },
+    {
+      "repo": "docs",
+      "path": "site/content/docs/concepts/revocation.mdx"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 15,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py withdrawal.route-coverage-js",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "same_version_as_python": true,
+    "states": [
+      "leak",
+      "not observed",
+      "untested"
+    ],
+    "status": "incomplete"
+  },
+  "variants": [
+    {
+      "name": "unvouched-search",
+      "change": "The application does not vouch that its search is complete.",
+      "expected": {
+        "store_after_fix": "incomplete",
+        "rule": "truncated"
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the copied client and example.",
+  "next": "withdrawal.approved-plan",
+  "switch": {
+    "python": "withdrawal.retrieval-route"
+  },
+  "route": "/learn/withdrawal/route-coverage-js",
+  "exclusions": [
+    "The store is an array and the archive is a function that throws; no real store is called.",
+    "complete is the application's own vouch; Withsay cannot tell that a search was cut.",
+    "Equal digests show that both languages declared the same withdrawal, not that they read the same records."
+  ],
+  "owner": "tutorials maintainers",
+  "last_run": "2026-12-13"
+}

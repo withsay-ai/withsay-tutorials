@@ -1,0 +1,70 @@
+{
+  "id": "withdrawal.partial-apply",
+  "code": "A08",
+  "title": "Coordinate two stores and a file",
+  "question": "A connector stops after the first store changes. What does a retry send, and may you report it done?",
+  "track": "withdrawal",
+  "level": "advanced",
+  "requires": [
+    "withdrawal.approved-plan"
+  ],
+  "features": [
+    "unlearn",
+    "memory-connectors",
+    "receipts"
+  ],
+  "framework": "library",
+  "language": "python",
+  "enforcement": "At each destination. A write that did not happen leaves the text readable there; nothing rolls back.",
+  "example": "unlearn-agent-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "unlearn-agent-python"
+    },
+    {
+      "repo": "docs",
+      "path": "site/content/docs/concepts/unlearn.mdx"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "fixture",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 30,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py withdrawal.partial-apply",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "apply": "partly_applied",
+    "retry_store_writes": 0,
+    "open_destination": "store:langgraph:ops.u1",
+    "follow_up": "applied"
+  },
+  "variants": [
+    {
+      "name": "lost-reply",
+      "change": "The second store writes, then its reply is lost.",
+      "expected": {
+        "reported": "failed",
+        "store_holds": "placeholder",
+        "restore": "restored",
+        "store_after_restore": "placeholder"
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory. A .venv can remain in the pinned example.",
+  "next": "withdrawal.late-copy",
+  "route": "/learn/withdrawal/partial-apply",
+  "exclusions": [
+    "The stores are in-memory fakes; nothing ran against a real Mem0 or LangGraph store.",
+    "The pinned core has no state for an unknown outcome and a retry does not send unfinished writes.",
+    "The owner of a recovery is your own record. Withsay stores no owner and raises no ticket."
+  ],
+  "owner": "tutorials maintainers",
+  "last_run": "2026-12-13"
+}

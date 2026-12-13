@@ -1,0 +1,77 @@
+{
+  "id": "withdrawal.late-copy",
+  "code": "A09",
+  "title": "Find a stale source across agents",
+  "question": "A third store turns up after the approved withdrawal. Does sending the old approval again reach it?",
+  "track": "withdrawal",
+  "level": "advanced",
+  "requires": [
+    "withdrawal.partial-apply"
+  ],
+  "features": [
+    "unlearn",
+    "revocation",
+    "memory-connectors",
+    "receipts"
+  ],
+  "framework": "library",
+  "language": "python",
+  "enforcement": "At the destinations an approved plan lists. A store that was never given stays as it is.",
+  "example": "source-withdrawal-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "source-withdrawal-python"
+    },
+    {
+      "repo": "docs",
+      "path": "site/content/docs/concepts/unlearn.mdx"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "fixture",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 30,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py withdrawal.late-copy",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "late_copy": "leak_marker",
+    "old_approval_writes_to_desk": 0,
+    "round_two": "applied",
+    "resolved": false
+  },
+  "variants": [
+    {
+      "name": "skip-round-two",
+      "change": "The late copy is found and no second plan is applied.",
+      "expected": {
+        "desk": "leak_marker"
+      }
+    },
+    {
+      "name": "paraphrased-copy",
+      "change": "The late copy words the discount differently.",
+      "expected": {
+        "desk": "not_observed",
+        "desk_still_states_the_discount": true
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory. A .venv can remain in the pinned example.",
+  "next": "actions.protected.wrong-target",
+  "route": "/learn/withdrawal/late-copy",
+  "exclusions": [
+    "The stores are in-memory fakes and no model or agent framework runs in the lab.",
+    "A route check matches markers and tags. A paraphrase with neither is not found.",
+    "The timeline is the lab's own list. Withsay keeps receipts and withholding records, not a case file.",
+    "Restoring either withholding is not covered."
+  ],
+  "owner": "tutorials maintainers",
+  "last_run": "2026-12-13"
+}

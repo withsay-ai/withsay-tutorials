@@ -1,0 +1,54 @@
+$ python3 scripts/run_lesson.py withdrawal.approved-plan
+reviewed: 1 occurrence in one store
+changed: a second store was added to the same draft after the review
+refused: invalid_state: the plan changed since it was approved: expected <hash>…, the draft is now <hash>…
+store writes: 0
+reviewed again: 2 occurrences, a new digest
+applied: applied, mode bound, store writes: 2
+recorded: approver finance-lead, policy retention-7
+approval (declared by the caller; not authenticated): approver finance-lead, policy version retention-7, expires <time>
+retry as chg-412: replayed True, same withholding, store writes: 2
+mem0:sales: not_observed, control control_found
+mem0:support: not_observed, control control_found
+untested: crm-export; status: needs_attention
+ledger verifies: exit 0
+
+$ python3 scripts/run_lesson.py withdrawal.approved-plan --variant made-up-approver
+reviewed: 1 occurrence in one store
+changed: a second store was added to the same draft after the review
+refused: invalid_state: the plan changed since it was approved: expected <hash>…, the draft is now <hash>…
+store writes: 0
+reviewed again: 2 occurrences, a new digest
+applied: applied, mode bound, store writes: 2
+recorded: approver nobody-by-this-name, policy retention-7
+approval (declared by the caller; not authenticated): approver nobody-by-this-name, policy version retention-7, expires <time>
+retry as chg-412: replayed True, same withholding, store writes: 2
+mem0:sales: not_observed, control control_found
+mem0:support: not_observed, control control_found
+untested: crm-export; status: needs_attention
+ledger verifies: exit 0
+
+$ python3 scripts/run_lesson.py withdrawal.approved-plan --variant expired-approval
+reviewed: 1 occurrence in one store
+changed: a second store was added to the same draft after the review
+refused: invalid_state: the plan changed since it was approved: expected <hash>…, the draft is now <hash>…
+store writes: 0
+reviewed again: 2 occurrences, a new digest
+refused: invalid_state: the approval declared by the caller expired at <time>; nothing was applied
+store writes: 0
+ledger verifies: exit 0
+
+$ python3 scripts/run_lesson.py withdrawal.approved-plan --variant new-operation-id
+reviewed: 1 occurrence in one store
+changed: a second store was added to the same draft after the review
+refused: invalid_state: the plan changed since it was approved: expected <hash>…, the draft is now <hash>…
+store writes: 0
+reviewed again: 2 occurrences, a new digest
+applied: applied, mode bound, store writes: 2
+recorded: approver finance-lead, policy retention-7
+approval (declared by the caller; not authenticated): approver finance-lead, policy version retention-7, expires <time>
+retry as chg-412-retry: refused: invalid_state: draft P-<hash> is already applied as W-0000: restore it first (withsay unlearn restore W-0000) to apply this plan again, or plan a different subject (change the text, the markers or --label); an ap…; store writes: 2
+mem0:sales: not_observed, control control_found
+mem0:support: not_observed, control control_found
+untested: crm-export; status: needs_attention
+ledger verifies: exit 0
