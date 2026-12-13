@@ -1,0 +1,71 @@
+{
+  "id": "operate.handover",
+  "code": "A15",
+  "title": "Hand a ledger to a new operator",
+  "question": "A key was rotated and one withholding is half applied. Which key does the next person need to verify?",
+  "track": "operate",
+  "level": "advanced",
+  "requires": [
+    "first-evidence.push",
+    "withdrawal.local-note"
+  ],
+  "features": [
+    "managed",
+    "ledger",
+    "unlearn",
+    "independent-verification"
+  ],
+  "framework": "cli",
+  "language": "shell",
+  "enforcement": "At the operator's commands. Nothing assigns, repairs or finishes work unless a person runs one.",
+  "example": null,
+  "source": [
+    {
+      "repo": "core",
+      "path": "crates/withsay-cli/src/managed"
+    },
+    {
+      "repo": "docs",
+      "path": "site/content/docs/managed.mdx"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "none",
+  "model_cost": "none",
+  "runtime": "seconds",
+  "duration_min": 25,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py operate.handover",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "incomplete_before_operator": 3,
+    "incomplete_after_operator": 0,
+    "verify_with_first_key": 0,
+    "verify_with_newest_key": 4
+  },
+  "variants": [
+    {
+      "name": "wrong-operation-id",
+      "change": "The operator is named for an operation id that does not exist.",
+      "expected": {
+        "operator_command": 0,
+        "incomplete_after_operator": 3
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with both scopes, their keys and vaults.",
+  "next": "operate.bench",
+  "route": "/learn/operate/handover",
+  "exclusions": [
+    "No backup is restored: the restore-backup drill is not in the pinned core. The truncated-tail drill only uses a copy it made itself.",
+    "Active holds are not replayed.",
+    "No managed service exists. Both scopes are directories on one machine with key files; no hardware or external signer.",
+    "The unfinished withholding stays half applied: naming an operator records who is responsible and does nothing else."
+  ],
+  "owner": "tutorials maintainers",
+  "last_run": "2026-12-13"
+}

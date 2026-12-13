@@ -1,0 +1,75 @@
+{
+  "id": "operate.independent-verification",
+  "code": "A14",
+  "title": "Check a ledger somewhere else",
+  "question": "You receive a log with its two newest entries left out. Will a signature and inclusion check notice?",
+  "track": "operate",
+  "level": "advanced",
+  "requires": [
+    "first-evidence.push"
+  ],
+  "features": [
+    "independent-verification",
+    "anchoring",
+    "ledger",
+    "receipts"
+  ],
+  "framework": "cli",
+  "language": "shell",
+  "enforcement": "After the fact. A second reader reports what it checked; it blocks nothing and cannot undo an action.",
+  "example": null,
+  "source": [
+    {
+      "repo": "core",
+      "path": "spec/verifier/verify.mjs"
+    },
+    {
+      "repo": "core",
+      "path": "spec/verifier/README.md"
+    },
+    {
+      "repo": "docs",
+      "path": "site/content/docs/ledger.mdx"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "none",
+  "model_cost": "none",
+  "runtime": "seconds",
+  "duration_min": 20,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py operate.independent-verification",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "without_key": "failed",
+    "with_key": "holds",
+    "heads": "same",
+    "verify_against_anchor": 0
+  },
+  "variants": [
+    {
+      "name": "missing-entries",
+      "change": "The copy that is handed over stops at the first checkpoint.",
+      "expected": {
+        "with_key": "holds",
+        "heads": "different",
+        "verify_against_anchor": 4
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with both repositories, the copies and the keys.",
+  "next": "operate.handover",
+  "route": "/learn/operate/independent-verification",
+  "exclusions": [
+    "The second directory is on the same machine; nothing here tests a physically separate one.",
+    "The second reader is by the same project and authors. It is not an independent audit.",
+    "The second reader checks a log directory or an evidence bundle, not the redacted export file.",
+    "The anchor is a local bare repository standing in for a remote someone else controls. Rekor is not used."
+  ],
+  "owner": "tutorials maintainers",
+  "last_run": "2026-12-13"
+}

@@ -1,0 +1,123 @@
+$ python3 scripts/run_lesson.py operate.handover
+== the first operator: two scopes
+acme
+beta
+== unfinished work in acme
+status: partly_applied
+withheld: replaced by a placeholder in file:notes/a.md
+skipped: file:notes/b.md
+action 1 skipped: changed since the plan
+exit 3
+== rotate acme's key, then keep working
+rotated ed25519:<hash> to ed25519:<hash>; the old key file is under keys/retired/
+exit 0
+== custody
+-- acme
+key
+key.pub
+origin.pub
+retired/ed25519-<hash>.key
+retired/ed25519-<hash>.pub
+withheld.salt
+-- beta
+key
+key.pub
+origin.pub
+custody key-file
+  signs a short message: held
+  signs an empty message: held
+  signs a 1 MiB message: held
+  signs the same message twice: held
+this shows that signatures verify under the pinned public key; it shows nothing about how the key is held
+exit 0
+== the next operator finds the unfinished work
+W-0001  partly_applied  declared <time>  age 0d 0h 0m  operator NONE
+1 incomplete, 1 without an operator
+exit 3
+0 incomplete, 0 without an operator
+exit 0
+W-0001: operator sam
+exit 0
+W-0001  partly_applied  declared <time>  age 0d 0h 0m  operator sam
+1 incomplete, 0 without an operator
+exit 0
+== the next operator reproduces the verification
+ok, 6 entries, 4 checkpoints, 0 entries after the last checkpoint
+exit 0
+-- with the first key (rotations are followed)
+exit 0
+-- with only the newest key
+exit 4
+== rehearsals in throwaway scopes, on synthetic receipts
+recovered: signing continued under key B and the older entries still verify from key A
+not recovered: nothing was lost in this run; the old key file stays on disk under keys/retired/ until the owner decides what to do with it
+not established: other file systems, machine classes and load; recovery from real backups; any other fault
+result: every step behaved as the runbook says
+exit 0
+recovered: entry 5 and the checkpoint over 6 entries, from the operator's copy (the copy was made before the fault)
+not recovered: entry 5, when no copy exists: its bytes are in recovered/entries.tail only as a partial line, and the signed checkpoint over 6 entries cannot be checked until the entry is back
+not established: other file systems, machine classes and load; recovery from real backups; any other fault
+result: every step behaved as the runbook says
+exit 0
+
+$ python3 scripts/run_lesson.py operate.handover --variant wrong-operation-id
+== the first operator: two scopes
+acme
+beta
+== unfinished work in acme
+status: partly_applied
+withheld: replaced by a placeholder in file:notes/a.md
+skipped: file:notes/b.md
+action 1 skipped: changed since the plan
+exit 3
+== rotate acme's key, then keep working
+rotated ed25519:<hash> to ed25519:<hash>; the old key file is under keys/retired/
+exit 0
+== custody
+-- acme
+key
+key.pub
+origin.pub
+retired/ed25519-<hash>.key
+retired/ed25519-<hash>.pub
+withheld.salt
+-- beta
+key
+key.pub
+origin.pub
+custody key-file
+  signs a short message: held
+  signs an empty message: held
+  signs a 1 MiB message: held
+  signs the same message twice: held
+this shows that signatures verify under the pinned public key; it shows nothing about how the key is held
+exit 0
+== the next operator finds the unfinished work
+W-0001  partly_applied  declared <time>  age 0d 0h 0m  operator NONE
+1 incomplete, 1 without an operator
+exit 3
+0 incomplete, 0 without an operator
+exit 0
+W-0010: operator sam
+exit 0
+W-0001  partly_applied  declared <time>  age 0d 0h 0m  operator NONE
+1 incomplete, 1 without an operator
+exit 3
+== the next operator reproduces the verification
+ok, 6 entries, 4 checkpoints, 0 entries after the last checkpoint
+exit 0
+-- with the first key (rotations are followed)
+exit 0
+-- with only the newest key
+exit 4
+== rehearsals in throwaway scopes, on synthetic receipts
+recovered: signing continued under key B and the older entries still verify from key A
+not recovered: nothing was lost in this run; the old key file stays on disk under keys/retired/ until the owner decides what to do with it
+not established: other file systems, machine classes and load; recovery from real backups; any other fault
+result: every step behaved as the runbook says
+exit 0
+recovered: entry 5 and the checkpoint over 6 entries, from the operator's copy (the copy was made before the fault)
+not recovered: entry 5, when no copy exists: its bytes are in recovered/entries.tail only as a partial line, and the signed checkpoint over 6 entries cannot be checked until the entry is back
+not established: other file systems, machine classes and load; recovery from real backups; any other fault
+result: every step behaved as the runbook says
+exit 0

@@ -1,0 +1,79 @@
+{
+  "id": "application-flows.custom-adapter",
+  "code": "A17",
+  "title": "Write an adapter for your own store",
+  "question": "Your provider answers 202 Accepted and your adapter reports the removal as done. Will the hold say applied?",
+  "track": "application-flows",
+  "level": "advanced",
+  "requires": [
+    "withdrawal.local-note"
+  ],
+  "features": [
+    "memory-connectors",
+    "unlearn",
+    "protected-actions",
+    "framework-adapters"
+  ],
+  "framework": "custom",
+  "language": "python",
+  "enforcement": "At your own boundary: the adapter decides what it reports, and your code decides what it shows.",
+  "example": null,
+  "source": [
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/unlearn.py"
+    },
+    {
+      "repo": "core",
+      "path": "clients/typescript/src/unlearn.ts"
+    },
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/protected.py"
+    },
+    {
+      "repo": "docs",
+      "path": "site/content/docs/memory/index.mdx"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "fixture",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 40,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py application-flows.custom-adapter",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "accepted_apply": "partly_applied",
+    "lost_reply_apply": "partly_applied",
+    "daemon_down": "hold",
+    "languages": "identical"
+  },
+  "variants": [
+    {
+      "name": "no-readback",
+      "change": "The adapter reports a 202 Accepted as applied without reading the item back.",
+      "expected": {
+        "accepted_apply": "applied",
+        "accepted_provider_still_holds": "2/2",
+        "verify": "found"
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the TypeScript client copy and every daemon directory.",
+  "next": "actions.protected.wrong-target",
+  "route": "/learn/application-flows/custom-adapter",
+  "exclusions": [
+    "The provider is a few lines in memory. No real memory product or network is involved.",
+    "The pinned core has no unknown state and no reconcile: after a lost reply the hold stays partly applied.",
+    "The adapter cannot delete, has no vector column and never marks a search route complete.",
+    "The daemon records what the adapter reports. It does not read the provider."
+  ],
+  "owner": "tutorials maintainers",
+  "last_run": "2026-12-13"
+}
