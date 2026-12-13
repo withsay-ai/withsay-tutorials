@@ -1,0 +1,73 @@
+{
+  "id": "withdrawal.tool-output.export-copy",
+  "code": "A01",
+  "title": "Find a copy in a tool output",
+  "question": "An offer is withheld after a telemetry export quoted it. Which copies change?",
+  "track": "withdrawal",
+  "level": "advanced",
+  "requires": [
+    "withdrawal.local-note",
+    "orchestration.mcp.report-gap"
+  ],
+  "features": [
+    "unlearn",
+    "mcp-proxy",
+    "opentelemetry"
+  ],
+  "framework": "mcp",
+  "language": "python",
+  "enforcement": "At the MCP proxy, on the tool results of sessions run with --withhold. Exports, logs and the system of record are not changed.",
+  "example": "unlearn-mcp-otel-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "unlearn-mcp-otel-python"
+    },
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/unlearn.py"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 30,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py withdrawal.tool-output.export-copy",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "note_changed": true,
+    "export_changed": false,
+    "tool_result_holds_offer": false
+  },
+  "variants": [
+    {
+      "name": "no-withhold",
+      "change": "The proxy runs without --withhold.",
+      "expected": {
+        "tool_result_holds_offer": true
+      }
+    },
+    {
+      "name": "export-unlisted",
+      "change": "The daemon is not told about the export file.",
+      "expected": {
+        "export_listed": false
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+  "route": "/learn/withdrawal/tool-output/export-copy",
+  "exclusions": [
+    "No model weights change, and no copy outside the lab's directory is looked for.",
+    "Withsay does not assign an owner for the copies it cannot change."
+  ],
+  "owner": "tutorials maintainers",
+  "next": "withdrawal.loop.between-iterations",
+  "last_run": "2026-12-13"
+}

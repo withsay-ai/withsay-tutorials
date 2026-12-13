@@ -1,0 +1,61 @@
+{
+  "id": "orchestration.mcp.report-gap",
+  "code": "I12",
+  "title": "Compare reports at the MCP proxy",
+  "question": "A refund fails behind the MCP proxy and the agent never calls report_completion. What does the ledger say?",
+  "track": "orchestration",
+  "level": "intermediate",
+  "requires": [
+    "first-evidence.push"
+  ],
+  "features": [
+    "mcp-proxy",
+    "coverage",
+    "ledger"
+  ],
+  "framework": "mcp",
+  "language": "python",
+  "enforcement": "At report_completion, after the tool ran. Nothing is stopped before a call, and a session that never reports is not checked. A framework adapter, which sees every call, is the nearest stronger option.",
+  "example": "mcp",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "mcp"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 20,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py orchestration.mcp.report-gap",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "silent_ledger_entries": 0,
+    "reported_verdict": "CONTRADICTED"
+  },
+  "variants": [
+    {
+      "name": "call-not-made",
+      "change": "The agent reports the refund without ever calling the tool.",
+      "expected": {
+        "reported_verdict": "UNVERIFIABLE",
+        "sent_back": false
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the project, ledger and keys.",
+  "route": "/learn/orchestration/mcp/report-gap",
+  "exclusions": [
+    "The lab's client is scripted; no real MCP host is tested.",
+    "The final text of an agent does not pass through the proxy and is never checked there."
+  ],
+  "owner": "tutorials maintainers",
+  "next": "orchestration.otel.missing-span",
+  "last_run": "2026-12-13"
+}

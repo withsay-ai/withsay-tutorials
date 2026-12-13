@@ -1,0 +1,54 @@
+{
+  "exit": 0,
+  "lines": [
+    "captured before: the export quotes the offer: True",
+    "apply: applied",
+    "  changed: file:notes/globex.md",
+    "  found, not changed: ledger:receipts",
+    "    1 stored excerpts hold a marker; the ledger is never edited (export --redact drops excerpts)",
+    "  found, not changed: log:otel.jsonl",
+    "    logs and traces written before the withholding are not edited",
+    "  found, not changed: log:.withsay/mcp/before.jsonl",
+    "    an MCP session history is an append-only log of tool arguments and results; it is not edited",
+    "tool result now: Globex account: the [withheld <withholding>] applies at renewal.",
+    "note still holds the offer: False",
+    "export unchanged: True | still quotes it: True",
+    "system of record still holds it: True"
+  ],
+  "variants": {
+    "no-withhold": {
+      "exit": 0,
+      "lines": [
+        "captured before: the export quotes the offer: True",
+        "apply: applied",
+        "  changed: file:notes/globex.md",
+        "  found, not changed: ledger:receipts",
+        "    1 stored excerpts hold a marker; the ledger is never edited (export --redact drops excerpts)",
+        "  found, not changed: log:otel.jsonl",
+        "    logs and traces written before the withholding are not edited",
+        "  found, not changed: log:.withsay/mcp/before.jsonl",
+        "    an MCP session history is an append-only log of tool arguments and results; it is not edited",
+        "tool result now: Globex account: the Globex renewal credit of 400 euros applies at renewal.",
+        "note still holds the offer: False",
+        "export unchanged: True | still quotes it: True",
+        "system of record still holds it: True"
+      ]
+    },
+    "export-unlisted": {
+      "exit": 0,
+      "lines": [
+        "captured before: the export quotes the offer: True",
+        "apply: applied",
+        "  changed: file:notes/globex.md",
+        "  found, not changed: ledger:receipts",
+        "    1 stored excerpts hold a marker; the ledger is never edited (export --redact drops excerpts)",
+        "  found, not changed: log:.withsay/mcp/before.jsonl",
+        "    an MCP session history is an append-only log of tool arguments and results; it is not edited",
+        "tool result now: Globex account: the [withheld <withholding>] applies at renewal.",
+        "note still holds the offer: False",
+        "export unchanged: True | still quotes it: True",
+        "system of record still holds it: True"
+      ]
+    }
+  }
+}

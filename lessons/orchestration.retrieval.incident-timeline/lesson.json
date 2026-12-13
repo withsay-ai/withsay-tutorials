@@ -1,0 +1,78 @@
+{
+  "id": "orchestration.retrieval.incident-timeline",
+  "code": "I14",
+  "title": "Build a support incident timeline",
+  "question": "One answer quotes the policy correctly and claims a refund that failed. Which lines of the note change?",
+  "track": "orchestration",
+  "level": "intermediate",
+  "requires": [
+    "first-evidence.push"
+  ],
+  "features": [
+    "claims",
+    "verdicts",
+    "sources",
+    "strikes",
+    "errata"
+  ],
+  "framework": "python-client",
+  "language": "python",
+  "enforcement": "After the answer and its tool calls, where the host decides what to send and keep. The strike edits the note; it does not stop or retry the refund.",
+  "example": "support-rag-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "support-rag-python"
+    },
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/client.py"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 25,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py orchestration.retrieval.incident-timeline",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "refund": "CONTRADICTED",
+    "quote": "VERIFIED",
+    "lines_struck": 1
+  },
+  "variants": [
+    {
+      "name": "refund-succeeds",
+      "change": "The refund call succeeds.",
+      "expected": {
+        "refund": "VERIFIED",
+        "quote": "VERIFIED",
+        "lines_struck": 0
+      }
+    },
+    {
+      "name": "policy-changed",
+      "change": "The supplied policy gives 14 days instead of 30.",
+      "expected": {
+        "refund": "CONTRADICTED",
+        "quote": "CONTRADICTED",
+        "lines_struck": 2
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+  "route": "/learn/orchestration/retrieval/incident-timeline",
+  "exclusions": [
+    "A quote found in the supplied source does not show that the source is current or correct.",
+    "Retrieval itself is not exercised; the example's revocation checks are covered by other lessons."
+  ],
+  "owner": "tutorials maintainers",
+  "next": "withdrawal.tool-output.export-copy",
+  "last_run": "2026-12-13"
+}
