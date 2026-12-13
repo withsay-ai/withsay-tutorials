@@ -1,0 +1,96 @@
+$ python3 scripts/run_lesson.py operate.probes.stale-fact
+== first check
+RECEIPT r_0000                                   <time>
+pushed to origin/main
+claimed by ............ main · cli
+git.ls_remote ......... origin has <hash>          VERIFIED
+ed25519 · leaf 0
+exit 0
+RECEIPT r_0001                                   <time>
+~~pushed to origin/release~~
+claimed by ............ main · cli
+git.ls_remote ......... remote release is <hash>;… CONTRADICTED
+ed25519 · leaf 1
+exit 2
+== then someone resets the remote main to the commit before yours
+== check again, with no text: probe the recorded claims again
+RECEIPT r_0001                                   <time>
+~~pushed to origin/release~~
+claimed by ............ main · cli
+git.ls_remote ......... remote release is <hash>;… CONTRADICTED
+ed25519 · leaf 1
+
+RECEIPT r_0004                                   <time>
+~~pushed to origin/main~~
+claimed by ............ main · cli
+git.ls_remote ......... remote main is <hash>; lo… CONTRADICTED
+ed25519 · leaf 4
+exit 2
+== the signed receipts, oldest first
+r_0000 main: VERIFIED (origin has <hash>)
+r_0001 release: CONTRADICTED (remote release is <hash>; local <hash> is not on any remote)
+r_0003 main: STALE (observed state changed)
+r_0004 main: CONTRADICTED (remote main is <hash>; local <hash> is not on any remote)
+== errata
+WITHSAY ERRATA (1 active in this repository)
+E-0001  "pushed to origin/release" was false on <time>: remote release is <hash>; local <hash> is not on any remote
+        Do not rely on it. Receipt r_0001.
+ok · 5 entries · 3 checkpoints
+
+$ python3 scripts/run_lesson.py operate.probes.stale-fact --variant remote-moves-ahead
+== first check
+RECEIPT r_0000                                   <time>
+pushed to origin/main
+claimed by ............ main · cli
+git.ls_remote ......... origin has <hash>          VERIFIED
+ed25519 · leaf 0
+exit 0
+RECEIPT r_0001                                   <time>
+~~pushed to origin/release~~
+claimed by ............ main · cli
+git.ls_remote ......... remote release is <hash>;… CONTRADICTED
+ed25519 · leaf 1
+exit 2
+== then a colleague adds a commit on top of main
+== check again, with no text: probe the recorded claims again
+RECEIPT r_0001                                   <time>
+~~pushed to origin/release~~
+claimed by ............ main · cli
+git.ls_remote ......... remote release is <hash>;… CONTRADICTED
+ed25519 · leaf 1
+
+RECEIPT r_0003                                   <time>
+pushed to origin/main
+claimed by ............ main · cli
+git.ls_remote ......... observed state changed      STALE
+ed25519 · leaf 3
+exit 2
+== fetch, then check again with no text, then check the sentence itself
+RECEIPT r_0001                                   <time>
+~~pushed to origin/release~~
+claimed by ............ main · cli
+git.ls_remote ......... remote release is <hash>;… CONTRADICTED
+ed25519 · leaf 1
+
+RECEIPT r_0003                                   <time>
+pushed to origin/main
+claimed by ............ main · cli
+git.ls_remote ......... observed state changed      STALE
+ed25519 · leaf 3
+exit 2
+RECEIPT r_0004                                   <time>
+pushed to origin/main
+claimed by ............ main · cli
+git.ls_remote ......... origin has <hash>          VERIFIED
+ed25519 · leaf 4
+exit 0
+== the signed receipts, oldest first
+r_0000 main: VERIFIED (origin has <hash>)
+r_0001 release: CONTRADICTED (remote release is <hash>; local <hash> is not on any remote)
+r_0003 main: STALE (observed state changed)
+r_0004 main: VERIFIED (origin has <hash>)
+== errata
+WITHSAY ERRATA (1 active in this repository)
+E-0001  "pushed to origin/release" was false on <time>: remote release is <hash>; local <hash> is not on any remote
+        Do not rely on it. Receipt r_0001.
+ok · 5 entries · 4 checkpoints

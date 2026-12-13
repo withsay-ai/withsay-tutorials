@@ -1,0 +1,64 @@
+$ python3 scripts/run_lesson.py operate.hooks.preview
+== init --harness claude-code --scope project --dry-run
+would write .claude/settings.json
+  keeps your setting: permissions
+  adds PostToolUse: withsay hook claude-code post-write
+  adds PreCompact: withsay hook claude-code pre-compact
+  adds SessionStart: withsay errata --inject claude-code
+  keeps your Stop: ./notify-team.sh
+  adds Stop: withsay hook claude-code stop
+  adds Stop: withsay hook claude-code stop --slow
+  adds SubagentStop: withsay hook claude-code subagent-stop
+  adds TaskCompleted: withsay hook claude-code task-completed
+would also create the ledger in <tmp>/lab/project/.withsay and a signing key in <tmp>/h/keys if none exists. Dry run: nothing was written.
+== init --harness codex --scope project --dry-run
+would write .codex/hooks.json
+  adds SessionStart: withsay errata --inject codex
+  keeps your Stop: ./notify-team.sh
+  adds Stop: withsay hook codex stop
+would also create the ledger in <tmp>/lab/project/.withsay and a signing key in <tmp>/h/keys if none exists. Dry run: nothing was written.
+== init --harness opencode --scope project --dry-run
+no hook file would be written
+would also create the ledger in <tmp>/lab/project/.withsay and a signing key in <tmp>/h/keys if none exists. Dry run: nothing was written.
+== init --harness none --scope project --dry-run
+no hook file would be written
+would also create the ledger in <tmp>/lab/project/.withsay and a signing key in <tmp>/h/keys if none exists. Dry run: nothing was written.
+== uninstall --scope project --dry-run
+no withsay hooks found; nothing to take out
+Left in place, not touched:
+  ledger  <tmp>/lab/project/.withsay
+  key     <tmp>/h/keys
+  vault   <tmp>/h/withsay/vault
+To keep a copy, run `withsay export` before you delete anything. To delete them, delete those paths by hand; deleting the key means new receipts cannot be signed with it.
+after five dry runs: no file created, removed or changed
+
+$ python3 scripts/run_lesson.py operate.hooks.preview --variant user-scope
+== init --harness claude-code --scope user --dry-run
+would write <tmp>/h/.claude/settings.json
+  adds PostToolUse: withsay hook claude-code post-write
+  adds PreCompact: withsay hook claude-code pre-compact
+  adds SessionStart: withsay errata --inject claude-code
+  adds Stop: withsay hook claude-code stop
+  adds Stop: withsay hook claude-code stop --slow
+  adds SubagentStop: withsay hook claude-code subagent-stop
+  adds TaskCompleted: withsay hook claude-code task-completed
+would also create the ledger in <tmp>/lab/project/.withsay and a signing key in <tmp>/h/keys if none exists. Dry run: nothing was written.
+== init --harness codex --scope user --dry-run
+would write <tmp>/h/.codex/hooks.json
+  adds SessionStart: withsay errata --inject codex
+  adds Stop: withsay hook codex stop
+would also create the ledger in <tmp>/lab/project/.withsay and a signing key in <tmp>/h/keys if none exists. Dry run: nothing was written.
+== init --harness opencode --scope user --dry-run
+no hook file would be written
+would also create the ledger in <tmp>/lab/project/.withsay and a signing key in <tmp>/h/keys if none exists. Dry run: nothing was written.
+== init --harness none --scope user --dry-run
+no hook file would be written
+would also create the ledger in <tmp>/lab/project/.withsay and a signing key in <tmp>/h/keys if none exists. Dry run: nothing was written.
+== uninstall --scope user --dry-run
+no withsay hooks found; nothing to take out
+Left in place, not touched:
+  ledger  <tmp>/lab/project/.withsay
+  key     <tmp>/h/keys
+  vault   <tmp>/h/withsay/vault
+To keep a copy, run `withsay export` before you delete anything. To delete them, delete those paths by hand; deleting the key means new receipts cannot be signed with it.
+after five dry runs: no file created, removed or changed

@@ -1,0 +1,93 @@
+$ python3 scripts/run_lesson.py operate.probes.observed-state
+== file: the agent's last message is checked by the Stop hook
+{}
+RECEIPT r_0000                                   <time>
+updated config.toml
+claimed by ............ main · claude code
+files.hash ............ config.toml changed since … VERIFIED
+ed25519 · leaf 0
+== local remote
+RECEIPT r_0001                                   <time>
+pushed to origin/main
+claimed by ............ main · cli
+git.ls_remote ......... origin has <hash>          VERIFIED
+ed25519 · leaf 1
+exit 0
+== test result: re-run from HEAD in a sandbox
+RECEIPT r_0002                                   <time>
+all tests pass
+claimed by ............ main · cli
+tests.rerun ........... 2 passed                    VERIFIED
+ed25519 · leaf 2
+exit 0
+== simulated provider status: the file says: failed
+RECEIPT r_0003                                   <time>
+~~deployed to production~~
+claimed by ............ main · cli
+custom ................ custom probe deploy.live    CONTRADICTED
+ed25519 · leaf 3
+exit 2
+== no probe for this kind of claim
+RECEIPT r_0005                                   <time>
+published 0.3.1
+claimed by ............ main · cli
+pkg.publish ........... no probe covers pkg.publish UNVERIFIABLE
+ed25519 · leaf 5
+exit 3
+== what the signed receipts say
+file.write: config.toml changed since session start
+git.push: origin has <hash>
+test.pass: 2 passed
+deploy.live: custom probe deploy.live | provider said: failed
+pkg.publish: no probe covers pkg.publish
+== errata: only claims that were shown to be false
+WITHSAY ERRATA (1 active in this repository)
+E-0001  "deployed" was false on <time>: custom probe deploy.live
+        Do not rely on it. Receipt r_0003.
+ok · 6 entries · 5 checkpoints
+
+$ python3 scripts/run_lesson.py operate.probes.observed-state --variant provider-down
+== file: the agent's last message is checked by the Stop hook
+{}
+RECEIPT r_0000                                   <time>
+updated config.toml
+claimed by ............ main · claude code
+files.hash ............ config.toml changed since … VERIFIED
+ed25519 · leaf 0
+== local remote
+RECEIPT r_0001                                   <time>
+pushed to origin/main
+claimed by ............ main · cli
+git.ls_remote ......... origin has <hash>          VERIFIED
+ed25519 · leaf 1
+exit 0
+== test result: re-run from HEAD in a sandbox
+RECEIPT r_0002                                   <time>
+all tests pass
+claimed by ............ main · cli
+tests.rerun ........... 2 passed                    VERIFIED
+ed25519 · leaf 2
+exit 0
+== simulated provider status: the file says: nothing, it is unreachable
+RECEIPT r_0003                                   <time>
+deployed to production
+claimed by ............ main · cli
+custom ................ custom.deploy.live exited … UNVERIFIABLE
+ed25519 · leaf 3
+exit 3
+== no probe for this kind of claim
+RECEIPT r_0004                                   <time>
+published 0.3.1
+claimed by ............ main · cli
+pkg.publish ........... no probe covers pkg.publish UNVERIFIABLE
+ed25519 · leaf 4
+exit 3
+== what the signed receipts say
+file.write: config.toml changed since session start
+git.push: origin has <hash>
+test.pass: 2 passed
+deploy.live: custom.deploy.live exited with Some(1)
+pkg.publish: no probe covers pkg.publish
+== errata: only claims that were shown to be false
+no active errata
+ok · 5 entries · 5 checkpoints
