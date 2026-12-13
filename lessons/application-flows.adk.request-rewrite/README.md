@@ -1,5 +1,12 @@
 # Inspect a request rewrite
 
+**Known defect at this core version.** An adapter's `write_tools` check ignores withdrawal holds, so a listed write tool
+still writes a withheld subject. This holds for every adapter; this lesson reproduces it with Google ADK, in the
+`write-tool-listed` variant. Affected: core `ddb6a9a88d37903374d2346796aa3167f09b12cc`. A fix is planned and is not in
+this core. After it, a refused write-tool call follows the adapter's `withheld` option.
+
+Safe alternative: write memory through a guarded connector. This lesson does not demonstrate it.
+
 ## The situation
 
 A price was retired and withdrawn. A CRM tool, a system the withholding was never given, still returns it. The model
@@ -56,8 +63,8 @@ operator struck as false, or subjects an operator withheld?
 python3 scripts/run_lesson.py application-flows.adk.request-rewrite --variant write-tool-listed
 ```
 
-The quote is still sent. At this core version the refusal compares with struck claims only. The
-[full solution](solution.md) puts the check inside the tool, and also turns the request rewrite off.
+The quote is still sent: this is the known defect. At this core version the refusal compares with struck claims
+only. The [full solution](solution.md) puts the check inside the tool, and also turns the request rewrite off.
 
 </details>
 

@@ -10,12 +10,13 @@ lesson keeps one unrelated current fact as a control. Without the toolchain, sta
 | [Trace a memo to its chunks](../../lessons/application-flows.rag.memo-derivatives/README.md) | advanced | derivatives |
 | [Hold a repeated pricing claim](../../lessons/application-flows.openai-agents.repeated-claim/README.md) | intermediate | writes |
 | [Review instructions and memory](../../lessons/application-flows.claude.retained-context/README.md) | intermediate | sessions |
-| [Inspect a request rewrite](../../lessons/application-flows.adk.request-rewrite/README.md) | intermediate | input, output |
+| [Inspect a request rewrite](../../lessons/application-flows.adk.request-rewrite/README.md) | intermediate | a known defect |
 | [Check graph regeneration](../../lessons/application-flows.graphiti.regeneration/README.md) | advanced | rebuilds |
 | [Coordinate multiple scopes](../../lessons/application-flows.mem0-ts.interrupted-scope/README.md) | advanced | a known defect |
 
-The last lesson reproduces a defect: restore can answer `restored` while a store still holds a placeholder. Read its
-warning before using more than one store.
+Two lessons reproduce defects. An adapter's `write_tools` check ignores withdrawal holds (request rewrite), and
+restore can answer `restored` while a store still holds a placeholder (multiple scopes). Read their warnings before
+using a write tool or more than one store.
 
 ## Review question
 

@@ -36,7 +36,7 @@
   "model_cost": "none",
   "runtime": "under-a-minute",
   "duration_min": 20,
-  "status": "runnable",
+  "status": "known-defect",
   "run": {
     "cmd": "python3 scripts/run_lesson.py application-flows.adk.request-rewrite",
     "cwd": "."
@@ -82,5 +82,7 @@
   "switch": {
     "openai-agents": "application-flows.openai-agents.repeated-claim"
   },
+  "affected_versions": "Core ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "safe_alternative": "Write memory through a guarded connector.",
   "last_run": "2026-12-13"
 }
