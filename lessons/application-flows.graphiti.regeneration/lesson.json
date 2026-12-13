@@ -58,7 +58,7 @@
     },
     {
       "name": "reworded-episode",
-      "change": "The surviving episode states the discount in other words.",
+      "change": "The rebuild writes through the connector, and the episode states the discount in other words.",
       "expected": {
         "rebuild": "written",
         "retrieval_states_the_discount_in_other_words": true

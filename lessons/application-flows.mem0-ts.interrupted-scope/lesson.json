@@ -47,7 +47,7 @@
   },
   "expected": {
     "exit": 0,
-    "apply": "partial",
+    "apply": "partly_applied",
     "interrupted_scope_state": "failed",
     "store_holds_placeholder_after_restore": true
   },
@@ -78,6 +78,6 @@
   ],
   "owner": "tutorials maintainers",
   "affected_versions": "Core ddb6a9a88d37903374d2346796aa3167f09b12cc (F01, lost reply). Other commits not run.",
-  "safe_alternative": "Keep your own copy of each value before apply. If the record lists a failed store action, read that item yourself, whatever restore answers; if it holds a placeholder, put your copy back.",
+  "safe_alternative": "Keep your own copy of each value before apply. If the record lists a failed store action, read that item yourself, whatever restore answers; if it holds a placeholder, put your copy back when you restore.",
   "last_run": "2026-12-13"
 }

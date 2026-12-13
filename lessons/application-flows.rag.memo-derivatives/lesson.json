@@ -10,10 +10,9 @@
   ],
   "features": [
     "unlearn",
-    "revocation",
-    "lineage"
+    "revocation"
   ],
-  "framework": "withsay",
+  "framework": "library",
   "language": "python",
   "enforcement": "At the files the plan is given, before the next retrieval. Copies it is not given stay.",
   "example": "unlearn-rag-python",

@@ -3,7 +3,8 @@
 **Known defect at this core version (F01, lost reply).** A store write that lands but loses its reply is reported
 `failed`. Restore then answers `restored` and leaves the placeholder in the store. This lesson passes by reproducing
 that. Affected: core `ddb6a9a88d37903374d2346796aa3167f09b12cc`. Safe alternative: keep your own copy of each value
-before apply, and after any failed store action read that item yourself and put your copy back.
+before apply, and after any failed store action read that item yourself. If it holds a placeholder, put your copy back
+when you restore, not while the value is meant to stay withdrawn.
 
 ## The situation
 

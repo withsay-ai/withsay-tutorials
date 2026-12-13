@@ -12,7 +12,7 @@
     "unlearn",
     "revocation"
   ],
-  "framework": "withsay",
+  "framework": "library",
   "language": "python",
   "enforcement": "At the template file, before the next render; and at the guard, if the host asks it before sending.",
   "example": "unlearn-prompt-python",
