@@ -34,7 +34,7 @@
   "model_cost": "none",
   "runtime": "under-a-minute",
   "duration_min": 25,
-  "status": "runnable",
+  "status": "known-defect",
   "run": {
     "cmd": "python3 scripts/run_lesson.py orchestration.delegation.failed-subtask",
     "cwd": "."
@@ -82,5 +82,7 @@
   ],
   "owner": "tutorials maintainers",
   "next": "orchestration.mcp.report-gap",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-13",
+  "affected_versions": "core ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "safe_alternative": "Recommended, not demonstrated here: give the sub-agent its own WithsayMiddleware and send a success message only through protected delivery, decided on your own record of the refund call. The Deep Agents adapter has no protected delivery call at this core, and the sub-agent's middleware alone does not stop the false answer."
 }

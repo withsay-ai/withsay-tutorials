@@ -23,6 +23,11 @@ user -> lead agent -> task -> billing sub-agent -> refund_order -> payment API (
 1.3.2
 - Setup: [set up once](../../labs/_runner/README.md)
 
+> **Known defect at this core.** In the LangChain and Deep Agents adapters, a `task` call is recorded as complete and
+> the trace is sent as `full`, so a lead agent's claim about delegated work can be `VERIFIED` although that work
+> failed. A fix is planned and is not in this core. With it, claims about delegated work become `UNVERIFIABLE`
+> (`incomplete`). In the default mode the message is still released, so the fix does not by itself stop the answer.
+
 ## Run it
 
 ```sh
@@ -44,8 +49,14 @@ sub-agent's `refund_order`.
 
 A common wrong reading: `VERIFIED matched` does not say that the refund happened. It says that a successful
 call in the lead's own trace matches the claim, and that call is `task`, which mentions A-19.
-A claim about work a sub-agent did is not proof of that work. Keep a write that matters in the agent whose
-answer the user reads, or have your application confirm it with the provider before it says so.
+A claim about work a sub-agent did is not proof of that work.
+
+**Safe alternative (recommended, not demonstrated here):** give the sub-agent its own `WithsayMiddleware`, and send a
+success message only through protected delivery, decided on your own record of the refund call. The Deep Agents adapter
+has no protected delivery call at this core. [Stop the wrong cancellation](../actions.protected.wrong-target/README.md)
+shows protected delivery with the OpenAI Agents SDK. The middleware alone is not enough: the `worker-checked` change
+below shows the false answer still going out. What this lab does show is that a refund the lead calls itself is stopped
+(`no-delegation`).
 
 ## Change one thing
 
