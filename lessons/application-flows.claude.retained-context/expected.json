@@ -1,0 +1,40 @@
+{
+  "exit": 0,
+  "lines": [
+    "plan withholds on: file:notes.md, instructions:CLAUDE.md",
+    "plan lists as not reached: transcript:claude-code/live",
+    "live: CLAUDE.md loaded at session start holds the claim: True",
+    "live: notes read in the first turn hold the claim: True",
+    "live: the hook added a notice to this turn: True",
+    "live: notes read again in this turn hold the claim: False",
+    "live: an answer from the old context is sent back: True",
+    "new: CLAUDE.md holds the claim: False | support hours: True"
+  ],
+  "variants": {
+    "edit-by-hand": {
+      "exit": 0,
+      "lines": [
+        "live: CLAUDE.md loaded at session start holds the claim: True",
+        "live: notes read in the first turn hold the claim: True",
+        "live: the hook added a notice to this turn: False",
+        "live: notes read again in this turn hold the claim: False",
+        "live: an answer from the old context is sent back: False",
+        "new: CLAUDE.md holds the claim: False | support hours: True"
+      ]
+    },
+    "third-turn": {
+      "exit": 0,
+      "lines": [
+        "plan withholds on: file:notes.md, instructions:CLAUDE.md",
+        "plan lists as not reached: transcript:claude-code/live",
+        "live: CLAUDE.md loaded at session start holds the claim: True",
+        "live: notes read in the first turn hold the claim: True",
+        "live: the hook added a notice to this turn: True",
+        "live: notes read again in this turn hold the claim: False",
+        "live: an answer from the old context is sent back: True",
+        "live: the hook added the notice again on the third turn: False",
+        "new: CLAUDE.md holds the claim: False | support hours: True"
+      ]
+    }
+  }
+}

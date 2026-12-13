@@ -1,0 +1,78 @@
+{
+  "id": "application-flows.graphiti.regeneration",
+  "code": "A11",
+  "title": "Check graph regeneration",
+  "question": "An edge fact is withheld but its episode survives. Does a rebuild put the fact back into retrieval?",
+  "track": "application-flows",
+  "level": "advanced",
+  "requires": [
+    "withdrawal.local-note"
+  ],
+  "features": [
+    "unlearn",
+    "memory-connectors"
+  ],
+  "framework": "graphiti",
+  "language": "python",
+  "enforcement": "At the edge fact, and at writes made through the connector. A direct write is not checked.",
+  "example": "unlearn-graphiti-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "unlearn-graphiti-python"
+    },
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/graphiti.py"
+    },
+    {
+      "repo": "docs",
+      "path": "site/content/docs/memory/graphiti.mdx"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "fixture",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 25,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py application-flows.graphiti.regeneration",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "rebuild": "written",
+    "retrieval_states_the_fact_again": true,
+    "status": "found"
+  },
+  "variants": [
+    {
+      "name": "guarded-writer",
+      "change": "The rebuild writes through the connector.",
+      "expected": {
+        "rebuild": "refused",
+        "retrieval_states_the_fact_again": false
+      }
+    },
+    {
+      "name": "reworded-episode",
+      "change": "The rebuild writes through the connector, and the episode states the discount in other words.",
+      "expected": {
+        "rebuild": "written",
+        "retrieval_states_the_discount_in_other_words": true
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the files, ledger and keys. A .venv can remain in the pinned example.",
+  "route": "/learn/application-flows/graphiti/regeneration",
+  "exclusions": [
+    "The graph is a fixture. No Neo4j, FalkorDB, Graphiti extraction or real embedder is tested.",
+    "Nothing is deleted: the episode, graph history and backups still hold the fact.",
+    "The connector assumes one writer; a concurrent write during a withholding is not tested."
+  ],
+  "owner": "tutorials maintainers",
+  "next": "application-flows.mem0-ts.interrupted-scope",
+  "last_run": "2026-12-13"
+}

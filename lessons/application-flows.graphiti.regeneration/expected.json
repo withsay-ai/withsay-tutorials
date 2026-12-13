@@ -1,0 +1,38 @@
+{
+  "exit": 0,
+  "lines": [
+    "edge facts re-embedded by the withholding: 1",
+    "retrieval states the fact after the withholding: False",
+    "rebuild from the surviving episode: written",
+    "retrieval states the discount in the original words: True",
+    "retrieval states the discount in other words: False | shipping terms: True",
+    "verify every edge: leak_marker, status found",
+    "plan listed as not reached: history:graphiti:support:history"
+  ],
+  "variants": {
+    "guarded-writer": {
+      "exit": 0,
+      "lines": [
+        "edge facts re-embedded by the withholding: 1",
+        "retrieval states the fact after the withholding: False",
+        "rebuild from the surviving episode: refused",
+        "retrieval states the discount in the original words: False",
+        "retrieval states the discount in other words: False | shipping terms: True",
+        "verify every edge: not_observed, status needs_attention",
+        "plan listed as not reached: history:graphiti:support:history"
+      ]
+    },
+    "reworded-episode": {
+      "exit": 0,
+      "lines": [
+        "edge facts re-embedded by the withholding: 1",
+        "retrieval states the fact after the withholding: False",
+        "rebuild from the surviving episode: written",
+        "retrieval states the discount in the original words: False",
+        "retrieval states the discount in other words: True | shipping terms: True",
+        "verify every edge: not_observed, status needs_attention",
+        "plan listed as not reached: history:graphiti:support:history"
+      ]
+    }
+  }
+}
