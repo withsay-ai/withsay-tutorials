@@ -1,0 +1,46 @@
+{
+  "exit": 0,
+  "lines": [
+    "== before the fix",
+    "app:notes/tenant-001: leak (CONTRADICTED leak_marker, control control_found)",
+    "checkpoint:thread-42: leak (CONTRADICTED leak_marker, control control_found)",
+    "archive:quotes: untested (the archive host is unreachable)",
+    "status: leak; the withdrawn source was found on a tested route",
+    "version 362f-91b9-281b-73a8, withdrawal 15a1-c201-d4b6-4864: same as in Python",
+    "== the store is corrected, the saved checkpoint is not",
+    "app:notes/tenant-001: not observed (UNVERIFIABLE not_observed, control control_found)",
+    "checkpoint:thread-42: leak (CONTRADICTED leak_marker, control control_found)",
+    "archive:quotes: untested (the archive host is unreachable)",
+    "status: leak; the withdrawn source was found on a tested route",
+    "== the checkpoint is rebuilt too",
+    "app:notes/tenant-001: not observed (UNVERIFIABLE not_observed, control control_found)",
+    "checkpoint:thread-42: not observed (UNVERIFIABLE not_observed, control control_found)",
+    "archive:quotes: untested (the archive host is unreachable)",
+    "status: incomplete; at least one route was not tested or could not be checked",
+    "ledger verifies: exit 0"
+  ],
+  "variants": {
+    "unvouched-search": {
+      "exit": 0,
+      "lines": [
+        "== before the fix",
+        "app:notes/tenant-001: leak (CONTRADICTED leak_marker, control control_found)",
+        "checkpoint:thread-42: leak (CONTRADICTED leak_marker, control control_found)",
+        "archive:quotes: untested (the archive host is unreachable)",
+        "status: leak; the withdrawn source was found on a tested route",
+        "version 362f-91b9-281b-73a8, withdrawal 15a1-c201-d4b6-4864: same as in Python",
+        "== the store is corrected, the saved checkpoint is not",
+        "app:notes/tenant-001: incomplete (UNVERIFIABLE truncated, control control_found)",
+        "checkpoint:thread-42: leak (CONTRADICTED leak_marker, control control_found)",
+        "archive:quotes: untested (the archive host is unreachable)",
+        "status: leak; the withdrawn source was found on a tested route",
+        "== the checkpoint is rebuilt too",
+        "app:notes/tenant-001: incomplete (UNVERIFIABLE truncated, control control_found)",
+        "checkpoint:thread-42: not observed (UNVERIFIABLE not_observed, control control_found)",
+        "archive:quotes: untested (the archive host is unreachable)",
+        "status: incomplete; at least one route was not tested or could not be checked",
+        "ledger verifies: exit 0"
+      ]
+    }
+  }
+}
