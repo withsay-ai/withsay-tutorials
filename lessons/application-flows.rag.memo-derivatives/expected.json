@@ -1,0 +1,41 @@
+{
+  "exit": 0,
+  "lines": [
+    "memo.md: found by marker:0 | still states the discount: False",
+    "chunks/c1.txt: found by marker:0 | still states the discount: False",
+    "chunks/c2.txt: found by nothing | still states the discount: True",
+    "summary.md: found by declared | still states the discount: False",
+    "cache/answers.txt: found by nothing | still states the discount: True",
+    "current question, support hours retrieved: True",
+    "verify retrieval, cache named as not tested: not_observed, status incomplete",
+    "verify retrieval and cache: not_observed, leak_marker, status found"
+  ],
+  "variants": {
+    "declare-the-paraphrase": {
+      "exit": 0,
+      "lines": [
+        "memo.md: found by marker:0 | still states the discount: False",
+        "chunks/c1.txt: found by marker:0 | still states the discount: False",
+        "chunks/c2.txt: found by declared | still states the discount: False",
+        "summary.md: found by declared | still states the discount: False",
+        "cache/answers.txt: found by nothing | still states the discount: True",
+        "current question, support hours retrieved: True",
+        "verify retrieval, cache named as not tested: not_observed, status incomplete",
+        "verify retrieval and cache: not_observed, leak_marker, status found"
+      ]
+    },
+    "cache-given": {
+      "exit": 0,
+      "lines": [
+        "memo.md: found by marker:0 | still states the discount: False",
+        "chunks/c1.txt: found by marker:0 | still states the discount: False",
+        "chunks/c2.txt: found by nothing | still states the discount: True",
+        "summary.md: found by declared | still states the discount: False",
+        "cache/answers.txt: found by marker:0 | still states the discount: False",
+        "current question, support hours retrieved: True",
+        "verify retrieval, cache named as not tested: not_observed, status incomplete",
+        "verify retrieval and cache: not_observed, not_observed, status not_observed"
+      ]
+    }
+  }
+}

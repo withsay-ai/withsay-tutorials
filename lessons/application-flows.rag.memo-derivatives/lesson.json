@@ -1,0 +1,84 @@
+{
+  "id": "application-flows.rag.memo-derivatives",
+  "code": "A10",
+  "title": "Trace a memo to its chunks",
+  "question": "A pricing memo is withdrawn. Which things built from it still state the discount?",
+  "track": "application-flows",
+  "level": "advanced",
+  "requires": [
+    "withdrawal.local-note"
+  ],
+  "features": [
+    "unlearn",
+    "revocation",
+    "lineage"
+  ],
+  "framework": "withsay",
+  "language": "python",
+  "enforcement": "At the files the plan is given, before the next retrieval. Copies it is not given stay.",
+  "example": "unlearn-rag-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "unlearn-rag-python"
+    },
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/unlearn.py"
+    },
+    {
+      "repo": "docs",
+      "path": "site/content/docs/guides/rag.mdx"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 25,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py application-flows.rag.memo-derivatives",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "unsupported_derivatives_left": [
+      "chunks/c2.txt",
+      "cache/answers.txt"
+    ],
+    "current_information_retrieved": true,
+    "status": "found"
+  },
+  "variants": [
+    {
+      "name": "declare-the-paraphrase",
+      "change": "The paraphrased chunk is declared as derived from the memo.",
+      "expected": {
+        "unsupported_derivatives_left": [
+          "cache/answers.txt"
+        ]
+      }
+    },
+    {
+      "name": "cache-given",
+      "change": "The plan is also given the answer cache.",
+      "expected": {
+        "unsupported_derivatives_left": [
+          "chunks/c2.txt"
+        ]
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the files, ledger and keys. A .venv can remain in the pinned example.",
+  "route": "/learn/application-flows/rag/memo-derivatives",
+  "exclusions": [
+    "Chunks are files here. The pinned example runs the pgvector connector on sqlite3, not PostgreSQL.",
+    "A paraphrase with no marker and no declared link is not found. Embeddings are not searched.",
+    "The lineage record is the app's own; Withsay does not discover what was derived from the memo."
+  ],
+  "owner": "tutorials maintainers",
+  "next": "application-flows.openai-agents.repeated-claim",
+  "last_run": "2026-12-13"
+}
