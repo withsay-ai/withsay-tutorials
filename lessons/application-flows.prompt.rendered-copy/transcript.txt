@@ -1,0 +1,23 @@
+$ python3 scripts/run_lesson.py application-flows.prompt.rendered-copy
+next render holds the clause: False | support hours: True
+prompt held in memory holds the clause: True
+saved prompt file holds the clause: True
+guard flags the prompt held in memory: True
+verify next-render: not_observed, control control_found
+verify saved-prompt: leak_marker, control control_found
+status: found
+
+$ python3 scripts/run_lesson.py application-flows.prompt.rendered-copy --variant edit-only
+next render holds the clause: False | support hours: True
+prompt held in memory holds the clause: True
+saved prompt file holds the clause: True
+guard flags the prompt held in memory: False
+
+$ python3 scripts/run_lesson.py application-flows.prompt.rendered-copy --variant saved-copy-given
+next render holds the clause: False | support hours: True
+prompt held in memory holds the clause: True
+saved prompt file holds the clause: False
+guard flags the prompt held in memory: True
+verify next-render: not_observed, control control_found
+verify saved-prompt: not_observed, control control_found
+status: not_observed
