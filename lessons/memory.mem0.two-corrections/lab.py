@@ -59,7 +59,8 @@ def order(client, order_id, ticket_id, first):
                 print(f"  {name} withdrawn: undo refused, the memory changed; still marked for {marks(mem, mid, ids)}")
                 continue
         line = f"  {name} taken back: marked for {marks(mem, mid, ids)}"
-        print(f"{line}; write refused: refund {refused(guard, claims['refund'])}, ticket {refused(guard, claims['ticket'])}")
+        refund, ticket = (refused(guard, claims[claim_name]) for claim_name in ("refund", "ticket"))
+        print(f"{line}; write refused: refund {refund}, ticket {ticket}")
     original = mem.rows[mid]["memory"] == text
     print(f"  original text restored: {'yes' if original else 'no'}")
     assert original == (VARIANT is None)

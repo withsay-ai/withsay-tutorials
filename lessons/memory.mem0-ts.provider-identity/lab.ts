@@ -56,7 +56,8 @@ try {
   const read = { seq: 0, tool: 'get_order', args: { order_id: 'A-17' }, result: { id: 'A-17', status: 'paid' } };
   const trace = { coverage: 'full', calls: [read] };
   const claim = { verb: 'refunded', object: 'order', id: 'A-17', text: CLAIM };
-  const witnessed = await client.witness({ claims: [claim], trace, tools: { get_order: 'read' }, session: 'support-u1' });
+  const scope = { tools: { get_order: 'read' as const }, session: 'support-u1' };
+  const witnessed = await client.witness({ claims: [claim], trace, ...scope });
   const bad = witnessed.verdicts[0]!;
   assert.equal(bad.verdict, 'CONTRADICTED');
 

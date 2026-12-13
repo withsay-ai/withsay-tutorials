@@ -46,7 +46,8 @@ def run(client):
         refused = "yes"
         copy_id = mem.add(REWORDED, metadata=meta)  # another writer that does not use the connector
     print(f"reworded copy through the connector's add: refused {refused}")
-    print(f"reworded copy {copy_id} is in the store, {'with' if 'source_version' in meta else 'without'} the version tag")
+    tagged = "with" if "source_version" in meta else "without"
+    print(f"reworded copy {copy_id} is in the store, {tagged} the version tag")
     result = verify(client, held.id, [store], queries=["fifteen percent"])
     [route] = result.routes
     print(f"recheck: {route['verdict']} {route['rule']}; status {result.status}")
