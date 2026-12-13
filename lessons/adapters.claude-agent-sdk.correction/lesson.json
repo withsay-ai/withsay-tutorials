@@ -35,7 +35,7 @@
   "duration_min": 15,
   "status": "runnable",
   "run": {
-    "cmd": "python3 scripts/run_lesson.py actions.protected.wrong-target",
+    "cmd": "python3 scripts/run_lesson.py adapters.claude-agent-sdk.correction",
     "cwd": "."
   },
   "expected": {
@@ -61,7 +61,7 @@
       }
     }
   ],
-  "cleanup": "The runner removes its temporary directory, with the repository, ledger and keys. A .venv can remain in the pinned example.",
+  "cleanup": "The runner removes its temporary directory, with its copy of the client and example, the ledger and keys.",
   "next": "adapters.langchain.middleware",
   "route": "/learn/adapters/claude-agent-sdk/correction",
   "exclusions": [

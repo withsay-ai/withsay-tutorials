@@ -36,7 +36,7 @@
   "duration_min": 20,
   "status": "runnable",
   "run": {
-    "cmd": "python3 scripts/run_lesson.py actions.protected.wrong-target",
+    "cmd": "python3 scripts/run_lesson.py adapters.langchain.middleware",
     "cwd": "."
   },
   "expected": {
@@ -80,7 +80,7 @@
       }
     }
   ],
-  "cleanup": "The runner removes its temporary directory, with the repository, ledger and keys. A .venv can remain in the pinned example.",
+  "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
   "next": "adapters.langchain.parity",
   "route": "/learn/adapters/langchain/middleware",
   "exclusions": [

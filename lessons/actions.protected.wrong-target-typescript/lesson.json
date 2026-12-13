@@ -38,7 +38,7 @@
   "duration_min": 20,
   "status": "runnable",
   "run": {
-    "cmd": "python3 scripts/run_lesson.py actions.protected.wrong-target",
+    "cmd": "python3 scripts/run_lesson.py actions.protected.wrong-target-typescript",
     "cwd": "."
   },
   "expected": {
