@@ -22,5 +22,5 @@ wordings you expect, or a person who reads the store.
 python3 scripts/run_lesson.py withdrawal.late-copy --variant skip-round-two
 ```
 
-The last check of the desk stays `leak_marker`. The first withholding is complete for its two destinations and
+The last check of the desk stays `leak_marker`. The first withholding was applied to its two destinations and
 says nothing about the third.

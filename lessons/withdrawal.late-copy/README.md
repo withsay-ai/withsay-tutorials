@@ -22,7 +22,9 @@ python3 scripts/run_lesson.py withdrawal.late-copy
 ```
 
 The runner first runs the pinned four-agent example unchanged and checks its exit code. The
-[lab script](lab.py) then runs a smaller two-round case of its own, with no model. Expected, in this order:
+[lab script](lab.py) then runs a smaller two-round case of its own, with no model. The four-agent run and its
+timeline of checks are described in the
+[pinned source withdrawal example](https://github.com/withsay-ai/withsay-examples/tree/06e92508c8ea13b33e70652aaf2029796498d8ac/source-withdrawal-python). Expected, in this order:
 
 ```text
 checked langgraph:desk: leak_marker, control control_found
