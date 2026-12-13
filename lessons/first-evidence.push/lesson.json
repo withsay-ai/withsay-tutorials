@@ -1,0 +1,67 @@
+{
+  "id": "first-evidence.push",
+  "code": "B01",
+  "title": "Did the push happen?",
+  "question": "An agent says it pushed to origin/main, but it only committed. What will the check report?",
+  "track": "first-evidence",
+  "level": "beginner",
+  "requires": [],
+  "features": [
+    "claims",
+    "verdicts",
+    "receipts",
+    "ledger",
+    "errata"
+  ],
+  "framework": "cli",
+  "language": "shell",
+  "enforcement": "After the claim is made. withsay check reports the verdict; nothing is blocked unless the caller acts on it.",
+  "example": "cli",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "cli"
+    },
+    {
+      "repo": "docs",
+      "path": "site/content/docs/first-receipt.mdx"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "none",
+  "model_cost": "none",
+  "runtime": "seconds",
+  "duration_min": 10,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py first-evidence.push",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "before_push": "CONTRADICTED",
+    "after_push": "VERIFIED",
+    "ledger": "ok"
+  },
+  "variants": [
+    {
+      "name": "remote-unavailable",
+      "change": "The remote cannot be read for the second check.",
+      "expected": {
+        "before_push": "CONTRADICTED",
+        "second_check": "UNVERIFIABLE",
+        "erratum": "still active"
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the repository, ledger and keys. A .venv can remain in the pinned example.",
+  "next": "withdrawal.local-note",
+  "route": "/learn/first-evidence/push",
+  "exclusions": [
+    "Only a local bare repository is used as the remote; no hosting service is contacted.",
+    "No coding agent hook is installed, so nothing stops an agent from saying it pushed."
+  ],
+  "owner": "tutorials maintainers",
+  "last_run": "2026-12-13"
+}
