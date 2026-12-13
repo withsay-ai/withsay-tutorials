@@ -1,0 +1,7 @@
+[
+  {
+    "example": "stories",
+    "reason": "Input data for the examples recorder; it is not a runnable example.",
+    "owner": "examples maintainers"
+  }
+]
