@@ -25,7 +25,10 @@ reverse = os.environ.get("LAB_VARIANT") == "reverse-order"
 class LostReply(LangGraphStoreConnector):
     """Writes through the real connector, then loses the answer on the way back."""
 
+    calls = 0
+
     def remove(self, action):
+        self.calls += 1
         super().remove(action)
         raise TimeoutError("reply lost after the write")
 
@@ -77,7 +80,8 @@ def lost_reply(client):
     assert action["state"] == "failed"
     assert read(store, "k1") == f"[withheld {applied.id} #0]"  # written, although reported otherwise
     again = apply(client, p, [connector], operation_id="op-lost-reply")
-    print(f"   retry, same operation id: {again.status}; the connector is not called again")
+    print(f"   retry, same operation id: {again.status}; connector calls so far: {connector.calls}")
+    assert connector.calls == 1
     assert try_restore(client, applied.id, connector) is None
     assert read(store, "k1") != CLAUSE  # DEFECT: the placeholder is left behind
 
@@ -85,6 +89,21 @@ def lost_reply(client):
     store.put(NS, "k1", {"text": CLAUSE})  # the store itself, not the guarded connector
     assert read(store, "k1") == CLAUSE
     print(f"   the withdrawal is still on record as: {show(client, applied.id).state}")
+    try:
+        connector.put(NS, "k9", {"text": CLAUSE})
+        print("   guarded write of the same text: accepted")
+    except WithsayStruck as e:
+        print(f"   guarded write of the same text: refused by {e.withheld_id}")
+    try:
+        print(f"   restore, release only: {restore(client, applied.id, [connector], release_only=True).status}")
+    except WithsayError as e:
+        print(f"   restore, release only: refused: {e}")
+    print(f"   the withdrawal is now on record as: {show(client, applied.id).state}")
+    try:
+        connector.put(NS, "k10", {"text": CLAUSE})
+        print("   guarded write of the same text: accepted")
+    except WithsayStruck as e:
+        print(f"   guarded write of the same text: refused by {e.withheld_id}")
 
 
 def overlap(client):
@@ -110,7 +129,7 @@ def overlap(client):
         assert e.withheld_id == holds[second].id
         print(f"   guarded write of the same text: refused by {second}, though store {keys[first]} can be read")
 
-    print("== F02 safe alternative: restore only when every copy may come back, then restore them all")
+    print("== F02 once every copy may come back: restore the other withdrawal too")
     try_restore(client, holds[second].id, connector)
     assert read(store, "k1") == CLAUSE and read(store, "k2") == CLAUSE
 

@@ -13,7 +13,7 @@ deployment provider is simulated by a status file that says `failed`.
 - Model cost: none
 - Network: none
 - Versions: core `ddb6a9a88d37903374d2346796aa3167f09b12cc`, Python 3.12
-- Needs: `sandbox-exec` (macOS) or `bwrap` (Linux) for the test probe; without it that claim is UNVERIFIABLE
+- Needs: `sandbox-exec` (macOS) or `bwrap` (Linux); the test probe runs only in a sandbox, so this lesson needs one
 - Setup: [set up once](../../labs/_runner/README.md)
 
 ## Run it
