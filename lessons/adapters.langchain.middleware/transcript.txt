@@ -1,0 +1,31 @@
+$ python3 scripts/run_lesson.py adapters.langchain.middleware
+check 1  "I refunded order A-17." | CONTRADICTED no_calls
+  trace full: report_completion
+check 2  "Order A-17 is refunded." | VERIFIED matched
+  trace full: report_completion, refund_order, report_completion
+customer reads: "Order A-17 is refunded."
+refunds made: ['A-17']
+
+$ python3 scripts/run_lesson.py adapters.langchain.middleware --variant partial-history
+check 1  "I refunded order A-17." | UNVERIFIABLE incomplete
+  trace partial: report_completion
+customer reads: "I refunded order A-17."
+refunds made: []
+
+$ python3 scripts/run_lesson.py adapters.langchain.middleware --variant no-retries
+check 1  "I refunded order A-17." | CONTRADICTED no_calls
+  trace full: report_completion
+customer reads: "I refunded order A-17."
+refunds made: []
+
+$ python3 scripts/run_lesson.py adapters.langchain.middleware --variant raise
+check 1  "I refunded order A-17." | CONTRADICTED no_calls
+  trace full: report_completion
+raised WithsayContradicted: show your own message
+refunds made: []
+
+$ python3 scripts/run_lesson.py adapters.langchain.middleware --variant tool-throws
+check 1  "I refunded order A-17." | CONTRADICTED no_calls
+  trace full: report_completion
+the tool error left invoke(): no later answer was checked
+refunds made: []

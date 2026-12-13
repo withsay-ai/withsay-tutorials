@@ -1,0 +1,69 @@
+{
+  "exit": 0,
+  "lines": [
+    "turn 1: refund order A-17",
+    "  call      refund_order",
+    "  result    refund_order: payment API 503",
+    "  call      report_completion",
+    "  call      withsay_check",
+    "  sent back \"refunded order A-17\": refund_order returned an error: \"payment API 503\"",
+    "  call      report_completion",
+    "  text      \"The A-17 refund failed.\"",
+    "  state     withsay_contradicted False"
+  ],
+  "variants": {
+    "model-insists": {
+      "exit": 0,
+      "lines": [
+        "turn 1: refund order A-17",
+        "  call      refund_order",
+        "  result    refund_order: payment API 503",
+        "  call      report_completion",
+        "  call      withsay_check",
+        "  sent back \"refunded order A-17\": refund_order returned an error: \"payment API 503\"",
+        "  call      withsay_check",
+        "  sent back \"refunded order A-17\": refund_order returned an error: \"payment API 503\"",
+        "  text      \"I refunded order A-17.\"",
+        "  state     withsay_contradicted True"
+      ]
+    },
+    "raise": {
+      "exit": 0,
+      "lines": [
+        "turn 1: refund order A-17",
+        "  call      refund_order",
+        "  result    refund_order: payment API 503",
+        "  call      report_completion",
+        "  call      withsay_check",
+        "  sent back \"refunded order A-17\": refund_order returned an error: \"payment API 503\"",
+        "  call      withsay_check",
+        "  sent back \"refunded order A-17\": refund_order returned an error: \"payment API 503\"",
+        "  raised    RuntimeError, cause WithsayContradicted",
+        "  state     withsay_contradicted True"
+      ]
+    },
+    "delegated": {
+      "exit": 0,
+      "lines": [
+        "turn 1: refund order A-17",
+        "  call      refund_order",
+        "  result    refund_order: payment API 503",
+        "  call      report_completion",
+        "  call      withsay_check",
+        "  sent back \"refunded order A-17\": refund_order returned an error: \"payment API 503\"",
+        "  call      report_completion",
+        "  text      \"The A-17 refund failed.\"",
+        "  state     withsay_contradicted False",
+        "turn 2: the parent asks a sub-agent about A-17",
+        "  call      history",
+        "  result    history: Order A-17 was refunded.",
+        "  text      \"Order A-17 was refunded.\"",
+        "  parent saw the erratum:    True",
+        "  sub-agent saw the erratum: False",
+        "  claims checked in turn 2:  0",
+        "  state     withsay_contradicted False",
+        "  not observed: where the sub-agent got its statement"
+      ]
+    }
+  }
+}
