@@ -1,0 +1,29 @@
+{
+  "exit": 0,
+  "lines": [
+    "backend: fixture (the example's fake BaseStore plus a revision per item); not a live provider",
+    "default: conditional_mutation unsupported",
+    "  strike: applied; m1 now holds the struck text",
+    "require_conditional, no compare_and_set: conditional_mutation unsupported",
+    "  strike: not applied, this store offers no conditional write; m1 now holds the original text",
+    "require_conditional with compare_and_set: conditional_mutation enforced",
+    "  strike: applied; m1 now holds the struck text",
+    "neighbor namespace memories.u2: unchanged in all three"
+  ],
+  "variants": {
+    "racing-editor": {
+      "exit": 0,
+      "lines": [
+        "backend: fixture (the example's fake BaseStore plus a revision per item); not a live provider",
+        "default: conditional_mutation unsupported",
+        "  strike: applied; m1 now holds the struck text",
+        "require_conditional, no compare_and_set: conditional_mutation unsupported",
+        "  strike: not applied, this store offers no conditional write; m1 now holds the editor's text",
+        "require_conditional with compare_and_set: conditional_mutation enforced",
+        "  strike: not applied, changed; m1 now holds the editor's text",
+        "editor's save lost in default mode: yes",
+        "neighbor namespace memories.u2: unchanged in all three"
+      ]
+    }
+  }
+}

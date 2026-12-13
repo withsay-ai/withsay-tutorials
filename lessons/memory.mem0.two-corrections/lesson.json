@@ -1,0 +1,74 @@
+{
+  "id": "memory.mem0.two-corrections",
+  "code": "A04",
+  "title": "Undo one correction at a time",
+  "question": "One memory is marked for two false claims and one claim is corrected. What is still restricted?",
+  "track": "memory",
+  "level": "advanced",
+  "requires": [
+    "memory.mem0.correct-statement"
+  ],
+  "features": [
+    "memory-connectors",
+    "errata",
+    "strikes"
+  ],
+  "framework": "mem0",
+  "language": "python",
+  "enforcement": "At the connector's add, and when it rewrites a memory in strike or undo.",
+  "example": "multi-correction-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "multi-correction-python"
+    },
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/mem0.py"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "fixture",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 20,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py memory.mem0.two-corrections",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "other_correction_remains": true,
+    "original_restored_after_both": true
+  },
+  "variants": [
+    {
+      "name": "undo-by-id",
+      "change": "Take each mark off the store without correcting the claim in the ledger.",
+      "expected": {
+        "original_restored_after_both": false,
+        "write_refused_after_both": true
+      }
+    },
+    {
+      "name": "competing-edit",
+      "change": "Someone appends a note to the marked memory between the two corrections.",
+      "expected": {
+        "undo_refused": true,
+        "original_restored_after_both": false
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+  "next": "memory.langgraph-store.namespace",
+  "route": "/learn/memory/mem0/two-corrections",
+  "exclusions": [
+    "The store is an in-memory fake; no live or open-source Mem0 store was run.",
+    "These are two corrections rendered on one memory, not two unlearn holds; overlapping holds behave differently and have a known defect.",
+    "Mem0 offers no conditional write here: an edit that lands between the connector's read and its write is lost."
+  ],
+  "owner": "tutorials maintainers",
+  "last_run": "2026-12-13"
+}

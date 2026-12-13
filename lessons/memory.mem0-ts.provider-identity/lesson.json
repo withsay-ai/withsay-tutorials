@@ -1,0 +1,78 @@
+{
+  "id": "memory.mem0-ts.provider-identity",
+  "code": "I16",
+  "title": "Track provider identity in JavaScript",
+  "question": "A memory is struck, and another is deleted and restored. Which ids does the application's own query return?",
+  "track": "memory",
+  "level": "intermediate",
+  "requires": [
+    "memory.mem0.correct-statement"
+  ],
+  "features": [
+    "memory-connectors",
+    "strikes",
+    "unlearn"
+  ],
+  "framework": "mem0",
+  "language": "typescript",
+  "enforcement": "When the connector writes the store. The daemon skips an item that changed since the plan.",
+  "example": "mem0-typescript",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "mem0-typescript"
+    },
+    {
+      "repo": "core",
+      "path": "clients/typescript/src/mem0.ts"
+    },
+    {
+      "repo": "core",
+      "path": "clients/typescript/src/unlearn.ts"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "fixture",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 20,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py memory.mem0-ts.provider-identity",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "id_after_strike": "same",
+    "id_after_delete_restore": "new",
+    "replacement_in_application_query": true
+  },
+  "variants": [
+    {
+      "name": "user-only-filters",
+      "change": "The connector scans by user_id only; the application also filters by agent_id.",
+      "expected": {
+        "replacement_in_application_query": false
+      }
+    },
+    {
+      "name": "competing-edit",
+      "change": "An editor changes the memory between the plan and the apply.",
+      "expected": {
+        "status": "partly_applied",
+        "editor_text_kept": true
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+  "next": "memory.mem0.two-corrections",
+  "route": "/learn/memory/mem0-ts/provider-identity",
+  "exclusions": [
+    "The store is an in-file fake; no live or open-source Mem0 store was run, and real filter rules may differ.",
+    "Mem0 offers no conditional write here: an edit that lands between the connector's read and its delete is lost.",
+    "Lost replies and overlapping holds are not exercised; the pinned version has known defects in both."
+  ],
+  "owner": "tutorials maintainers",
+  "last_run": "2026-12-13"
+}
