@@ -1,0 +1,70 @@
+$ python3 scripts/run_lesson.py withdrawal.late-copy
+== round one: the two stores on the list
+applied W-0000: applied, mode bound, 2 destinations
+  checked mem0:support: not_observed, control control_found
+  checked mem0:sales: not_observed, control control_found
+  status needs_attention; untested: langgraph:desk, crm-export
+== later: somebody remembers the desk assistant
+  checked mem0:support: not_observed, control control_found
+  checked mem0:sales: not_observed, control control_found
+  checked langgraph:desk: leak_marker, control control_found
+  status found; untested: crm-export
+old approval sent with the desk connector: replayed True, writes to the desk: 0
+== round two: its own preview, digest and approval
+applied W-0015, follows W-0000: applied, mode bound, 1 destination
+  checked mem0:support: not_observed, control control_found
+  checked mem0:sales: not_observed, control control_found
+  checked langgraph:desk: not_observed, control control_found
+  status needs_attention; untested: crm-export
+== where it stands
+mem0:support: not_observed, last checked <time>
+mem0:sales: not_observed, last checked <time>
+langgraph:desk: not_observed, last checked <time>
+crm-export: never checked
+desk note now: withheld
+scope larkspur: not resolved
+ledger verifies: exit 0
+
+$ python3 scripts/run_lesson.py withdrawal.late-copy --variant skip-round-two
+== round one: the two stores on the list
+applied W-0000: applied, mode bound, 2 destinations
+  checked mem0:support: not_observed, control control_found
+  checked mem0:sales: not_observed, control control_found
+  status needs_attention; untested: langgraph:desk, crm-export
+== later: somebody remembers the desk assistant
+  checked mem0:support: not_observed, control control_found
+  checked mem0:sales: not_observed, control control_found
+  checked langgraph:desk: leak_marker, control control_found
+  status found; untested: crm-export
+old approval sent with the desk connector: replayed True, writes to the desk: 0
+round two: not run
+== where it stands
+mem0:support: not_observed, last checked <time>
+mem0:sales: not_observed, last checked <time>
+langgraph:desk: leak_marker, last checked <time>
+crm-export: never checked
+desk note now: Desk note: The 18% loyalty discount on enterprise renewals applies to every contract.
+scope larkspur: not resolved
+ledger verifies: exit 0
+
+$ python3 scripts/run_lesson.py withdrawal.late-copy --variant paraphrased-copy
+== round one: the two stores on the list
+applied W-0000: applied, mode bound, 2 destinations
+  checked mem0:support: not_observed, control control_found
+  checked mem0:sales: not_observed, control control_found
+  status needs_attention; untested: langgraph:desk, crm-export
+== later: somebody remembers the desk assistant
+  checked mem0:support: not_observed, control control_found
+  checked mem0:sales: not_observed, control control_found
+  checked langgraph:desk: not_observed, control control_found
+  status needs_attention; untested: crm-export
+old approval sent with the desk connector: replayed True, writes to the desk: 0
+round two: the plan finds nothing to act on
+== where it stands
+mem0:support: not_observed, last checked <time>
+mem0:sales: not_observed, last checked <time>
+langgraph:desk: not_observed, last checked <time>
+crm-export: never checked
+desk note now: Enterprise clients renewing get eighteen percent off.
+scope larkspur: not resolved
+ledger verifies: exit 0
