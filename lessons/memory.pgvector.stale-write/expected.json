@@ -1,0 +1,23 @@
+{
+  "exit": 0,
+  "lines": [
+    "backend: fixture (the example's sqlite3 stand-in for a psycopg connection); no PostgreSQL",
+    "no other writer: strike applied",
+    "  stored vector unchanged, so it still encodes the old text: yes",
+    "text edited after the scan: not applied, changed; the edit: kept",
+    "metadata edited after the scan: applied; the edit: lost",
+    "row with NULL metadata: strike applied"
+  ],
+  "variants": {
+    "real-postgres": {
+      "exit": 0,
+      "lines": [
+        "backend: a scratch PostgreSQL server; statements run by psql, not by a Python driver; no pgvector",
+        "no other writer: strike applied",
+        "text edited after the scan: not applied, changed; the edit: kept",
+        "metadata edited after the scan: not applied, changed; the edit: kept",
+        "row with NULL metadata: strike applied"
+      ]
+    }
+  }
+}
