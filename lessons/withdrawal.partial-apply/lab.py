@@ -122,7 +122,8 @@ def scenario(c, root):
     open_channels = [a["channel"] for a in record.actions if a["state"] != "applied"]
     print(f"not complete: {record.id} is {record.state}; open: {', '.join(open_channels)}; owner: {OWNER}")
 
-    follow_up = apply(c, plan(c, SUBJECT, connectors, paths=["memory/*.md"]), connectors, operation_id="inc-7-follow-up")
+    second = plan(c, SUBJECT, connectors, paths=["memory/*.md"])
+    follow_up = apply(c, second, connectors, operation_id="inc-7-follow-up")
     print(f"new plan, applied as inc-7-follow-up: {follow_up.status}")
     if VARIANT != "lost-reply":
         actions(follow_up.id)
