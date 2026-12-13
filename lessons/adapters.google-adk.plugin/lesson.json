@@ -79,7 +79,7 @@
   ],
   "owner": "tutorials maintainers",
   "last_run": "2026-12-13",
-  "next": "withdrawal.local-note",
+  "next": "orchestration.delegation.failed-subtask",
   "switch": {
     "openai-agents": "actions.protected.wrong-target",
     "claude-agent-sdk": "adapters.claude-agent-sdk.hooks",

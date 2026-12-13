@@ -13,7 +13,7 @@
     "lineage",
     "ledger"
   ],
-  "framework": "python-sdk",
+  "framework": "library",
   "language": "python",
   "enforcement": "After the claim is recorded. Strikes change the traced files only; lineage is read only and blocks nothing.",
   "example": "lineage-python",

@@ -13,7 +13,7 @@
     "verdicts",
     "protected-actions"
   ],
-  "framework": "custom",
+  "framework": "library",
   "language": "python",
   "enforcement": "At the gate. A blocked decision stops nothing unless a release job acts on its exit code.",
   "example": null,

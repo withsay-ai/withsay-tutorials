@@ -86,3 +86,6 @@ Reset: nothing to do. Every run starts from a new temporary directory and remove
 
 [Compare reports at the MCP proxy](../orchestration.mcp.report-gap/README.md). A version of this exercise in another
 framework is not linked.
+
+To learn the middleware that the safe alternative gives the sub-agent, take
+[Add middleware to a tool loop](../adapters.langchain.middleware/README.md).

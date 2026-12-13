@@ -14,7 +14,7 @@
     "protected-actions",
     "framework-adapters"
   ],
-  "framework": "custom",
+  "framework": "library",
   "language": "python",
   "enforcement": "At your own boundary: the adapter decides what it reports, and your code decides what it shows.",
   "example": null,

@@ -101,6 +101,18 @@ def cycle_errors(requires):
     return errors
 
 
+def switch_errors(lessons):
+    """A switch key is the target's framework, or the target's language when the framework is the same."""
+    errors = []
+    for name, lesson in lessons.items():
+        for key, ref in lesson.get("switch", {}).items():
+            if other := lessons.get(ref):
+                want = other["language" if other["framework"] == lesson["framework"] else "framework"]
+                if key != want:
+                    errors.append(f"{name}: switch key {key} for {ref} must be {want}")
+    return errors
+
+
 def check(records, features, pins, complete):
     """complete: every lesson is present, so requires, next and switch must resolve."""
     schema = lesson_schema()
@@ -128,6 +140,8 @@ def check(records, features, pins, complete):
             refs = lesson["requires"] + list(lesson.get("switch", {}).values())
             refs += [lesson["next"]] if "next" in lesson else []
             errors += [f"{name}: unknown lesson {ref}" for ref in refs if ref not in ids]
+    if complete:
+        errors += switch_errors({lesson["id"]: lesson for _, lesson in valid})
     return errors + cycle_errors({lesson["id"]: lesson["requires"] for _, lesson in valid})
 
 

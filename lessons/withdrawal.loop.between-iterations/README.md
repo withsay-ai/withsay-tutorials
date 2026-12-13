@@ -80,3 +80,6 @@ Reset: nothing to do. Every run starts from a new temporary directory and remove
 
 [Check a returning sub-agent](../withdrawal.delegation.returning-subagent/README.md). A version of this exercise in
 another framework is not linked.
+
+For what a running session keeps after a withholding, take
+[Review instructions and memory](../application-flows.claude.retained-context/README.md).

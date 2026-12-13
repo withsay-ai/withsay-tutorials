@@ -84,4 +84,6 @@ Reset: nothing to do. Every run starts from a new temporary directory and remove
 
 ## Next
 
-[Withdraw and restore a local note](../withdrawal.local-note/README.md), to repeat the recovery steps on one file.
+[Recover after a lost reply and overlapping withdrawals](../withdrawal.recovery.lost-reply-and-overlap/README.md), in
+Python, for the two recovery defects at this core. To repeat the recovery steps on one file first, take
+[Withdraw and restore a local note](../withdrawal.local-note/README.md).

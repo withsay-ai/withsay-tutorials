@@ -82,5 +82,11 @@
     "Recovery, persistence of records and the real user interface need separate tests."
   ],
   "owner": "tutorials maintainers",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-13",
+  "switch": {
+    "typescript": "actions.protected.wrong-target-typescript",
+    "claude-agent-sdk": "adapters.claude-agent-sdk.hooks",
+    "langchain": "adapters.langchain.middleware",
+    "google-adk": "adapters.google-adk.plugin"
+  }
 }

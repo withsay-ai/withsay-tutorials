@@ -4,7 +4,7 @@
 
 You need a checkout of the pinned core with its submodules and a `withsay` binary built from it. The exact commits
 and tool versions are in [the version history](../../versions/HISTORY.md). Lessons also need `git`, a POSIX shell,
-Python 3.12 and [uv](https://docs.astral.sh/uv/).
+Python 3.12 and [uv](https://docs.astral.sh/uv/). TypeScript lessons also need Node 22.18 or newer, and npm.
 
 ```sh
 git clone --recurse-submodules https://github.com/withsay-ai/withsay.git

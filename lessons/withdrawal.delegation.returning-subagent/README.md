@@ -82,3 +82,6 @@ Reset: nothing to do. Every run starts from a new temporary directory and remove
 
 Answer the [review question](../../tracks/_parts/orchestration.md) for this set of lessons. A version of this exercise
 in another framework is not linked.
+
+Deep Agents takes the same LangChain middleware as a plain agent. To see where that middleware can stop something and
+where it cannot, take [Add middleware to a tool loop](../adapters.langchain.middleware/README.md).

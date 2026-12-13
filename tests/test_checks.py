@@ -128,6 +128,15 @@ class Catalog(unittest.TestCase):
         second = lesson(id="a.b", code="I05", route="/other", requires=[SAMPLE["id"]])
         self.assertRejected(errors(first, second), "dependency cycle")
 
+    def test_switch_keys(self):
+        alone = {"requires": [], "next": ...}
+        here = lesson(switch={"typescript": "a.b", "langchain": "a.c"}, **alone)
+        same = lesson(id="a.b", code="B01", route="/b", language="typescript", **alone)
+        other = lesson(id="a.c", code="B02", route="/c", framework="langchain", **alone)
+        self.assertEqual(errors(here, same, other, complete=True), [])
+        here = lesson(switch={"typescript-sdk": "a.b"}, **alone)
+        self.assertRejected(errors(here, same, complete=True), "switch key typescript-sdk for a.b must be typescript")
+
     def test_references_resolve_only_in_a_complete_catalog(self):
         self.assertEqual(errors(lesson()), [])
         found = errors(lesson(), complete=True)

@@ -59,5 +59,9 @@ Reset: nothing to do. Every run starts from a new temporary directory and remove
 
 ## Next
 
-[Withdraw and restore a local note](../withdrawal.local-note/README.md). A TypeScript version of this exercise is
-not linked yet.
+[Withdraw and restore a local note](../withdrawal.local-note/README.md). The same exercise in TypeScript is
+[Match the Python decision](../actions.protected.wrong-target-typescript/README.md).
+
+Other frameworks in Python: [Find the right hook](../adapters.claude-agent-sdk.hooks/README.md),
+[Add middleware to a tool loop](../adapters.langchain.middleware/README.md),
+[Use an ADK plugin](../adapters.google-adk.plugin/README.md). None of these three has protected delivery.

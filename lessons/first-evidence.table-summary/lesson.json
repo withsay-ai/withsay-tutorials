@@ -12,7 +12,7 @@
     "sources",
     "receipts"
   ],
-  "framework": "python-sdk",
+  "framework": "library",
   "language": "python",
   "enforcement": "After the summary is written and before it is shown. The application decides whether to show it.",
   "example": "summarizer-python",
@@ -70,7 +70,7 @@
   "owner": "tutorials maintainers",
   "next": "first-evidence.source-check-typescript",
   "switch": {
-    "typescript-sdk": "first-evidence.source-check-typescript"
+    "typescript": "first-evidence.source-check-typescript"
   },
   "last_run": "2026-12-13"
 }

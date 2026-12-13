@@ -13,7 +13,7 @@
     "unlearn",
     "memory-connectors"
   ],
-  "framework": "typescript-sdk",
+  "framework": "library",
   "language": "typescript",
   "enforcement": "At the connector's write. Only onIncomplete: 'stop' holds a write when the check did not run in full.",
   "example": "partial-scan-typescript",
@@ -68,7 +68,7 @@
   ],
   "owner": "tutorials maintainers",
   "switch": {
-    "python-sdk": "first-evidence.incomplete-check"
+    "python": "first-evidence.incomplete-check"
   },
   "last_run": "2026-12-13"
 }

@@ -14,7 +14,7 @@
     "sources",
     "receipts"
   ],
-  "framework": "typescript-sdk",
+  "framework": "library",
   "language": "typescript",
   "enforcement": "After the summary is written and before it is shown. The application decides whether to show it.",
   "example": "summarizer-typescript",
@@ -64,7 +64,7 @@
   "owner": "tutorials maintainers",
   "next": "first-evidence.claim-lineage",
   "switch": {
-    "python-sdk": "first-evidence.table-summary"
+    "python": "first-evidence.table-summary"
   },
   "last_run": "2026-12-13"
 }

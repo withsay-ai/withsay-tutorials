@@ -15,7 +15,7 @@
     "strikes",
     "errata"
   ],
-  "framework": "python-client",
+  "framework": "library",
   "language": "python",
   "enforcement": "After the answer and its tool calls, where the host decides what to send and keep. The strike edits the note; it does not stop or retry the refund.",
   "example": "support-rag-python",

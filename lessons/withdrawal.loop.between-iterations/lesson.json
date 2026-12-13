@@ -12,7 +12,7 @@
     "unlearn",
     "coverage"
   ],
-  "framework": "custom-loop",
+  "framework": "library",
   "language": "python",
   "enforcement": "At the loop's next file read and at the scan calls its harness makes. Context already sent to a model cannot be taken back.",
   "example": "unlearn-loop-python",

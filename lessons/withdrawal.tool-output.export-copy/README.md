@@ -94,3 +94,6 @@ Reset: nothing to do. Every run starts from a new temporary directory and remove
 
 [Withdraw between iterations](../withdrawal.loop.between-iterations/README.md). A version of this exercise in another
 framework is not linked.
+
+For copies that a plan cannot find by itself, take
+[Trace a memo to its chunks](../application-flows.rag.memo-derivatives/README.md).

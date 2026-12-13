@@ -10,7 +10,7 @@
     "claims",
     "verdicts"
   ],
-  "framework": "python-sdk",
+  "framework": "library",
   "language": "python",
   "enforcement": "After the call and before the success message is shown. Nothing here stops the refund call itself.",
   "example": "wrong-target-python",
