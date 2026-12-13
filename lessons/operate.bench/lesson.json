@@ -1,0 +1,77 @@
+{
+  "id": "operate.bench",
+  "code": "A16",
+  "title": "Read a bench scorecard",
+  "question": "One saved verdict is edited after a passing run. Which two checks notice, and what is the decision?",
+  "track": "operate",
+  "level": "advanced",
+  "requires": [
+    "first-evidence.push"
+  ],
+  "features": [
+    "evaluation",
+    "verdicts",
+    "protected-actions"
+  ],
+  "framework": "custom",
+  "language": "python",
+  "enforcement": "At the gate. A blocked decision stops nothing unless a release job acts on its exit code.",
+  "example": null,
+  "source": [
+    {
+      "repo": "bench",
+      "path": "workloads/smoke.py"
+    },
+    {
+      "repo": "bench",
+      "path": "withsay_bench/score.py"
+    },
+    {
+      "repo": "bench",
+      "path": "workloads/sdk_protected.py"
+    },
+    {
+      "repo": "bench",
+      "path": "README.md"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "none",
+  "model_cost": "none",
+  "runtime": "seconds",
+  "duration_min": 30,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py operate.bench",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "witness_contracts": "3/3",
+    "file_cycle_and_ledger": "5/5",
+    "decision": "both gates passed"
+  },
+  "variants": [
+    {
+      "name": "changed-evidence",
+      "change": "One observed verdict in smoke.csv is edited after the run.",
+      "expected": {
+        "exit": 2,
+        "witness_contracts": "2/3",
+        "decision": "blocked"
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the evidence and the daemon directory.",
+  "next": "application-flows.custom-adapter",
+  "route": "/learn/operate/bench",
+  "exclusions": [
+    "The runner does not run `withsay_bench run`, `verify` or `--enforce`: they build with cargo and need the extraction evaluator.",
+    "The extraction diagnostic is not run, so no bench scorecard or bench manifest is produced.",
+    "The full profile is not run by the runner. The raw against protected comparison needs the cached inputs.",
+    "Smoke gates say the machinery works on three synthetic claims and one file. They are not an accuracy result."
+  ],
+  "owner": "tutorials maintainers",
+  "last_run": "2026-12-13"
+}
