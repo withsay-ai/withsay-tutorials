@@ -1,0 +1,54 @@
+{
+  "exit": 0,
+  "lines": [
+    "source q3.md:",
+    "| Measure | Q3 |",
+    "| --- | --- |",
+    "| North revenue | $420,000 |",
+    "| South revenue | $310,000 |",
+    "\"North revenue was $420,000\"",
+    "  VERIFIED (found): found in the supplied source q3.md",
+    "  row in the receipt: | North revenue | $420,000 |",
+    "\"North revenue was $490,000\"",
+    "  CONTRADICTED (conflict): the supplied source q3.md gives USD 420000, not USD 490000",
+    "  row in the receipt: | North revenue | $420,000 |",
+    "\"North brought in $490,000\"",
+    "  UNVERIFIABLE (absent): no sentence in the supplied sources states this"
+  ],
+  "variants": {
+    "neighbor-figure": {
+      "exit": 0,
+      "lines": [
+        "source q3.md:",
+        "| Measure | Q3 |",
+        "| --- | --- |",
+        "| North revenue | $420,000 |",
+        "| South revenue | $310,000 |",
+        "\"North revenue was $420,000\"",
+        "  VERIFIED (found): found in the supplied source q3.md",
+        "  row in the receipt: | North revenue | $420,000 |",
+        "\"North revenue was $310,000\"",
+        "  UNVERIFIABLE (ambiguous): the supplied sources give more than one value here",
+        "  row in the receipt: | North revenue | $420,000 |",
+        "\"North brought in $310,000\"",
+        "  UNVERIFIABLE (absent): no sentence in the supplied sources states this"
+      ]
+    },
+    "column-table": {
+      "exit": 0,
+      "lines": [
+        "source q3.md:",
+        "| Region | Revenue |",
+        "| --- | --- |",
+        "| North | $420,000 |",
+        "| South | $310,000 |",
+        "\"North revenue was $420,000\"",
+        "  UNVERIFIABLE (absent): no sentence in the supplied sources states this",
+        "\"North revenue was $490,000\"",
+        "  UNVERIFIABLE (absent): no sentence in the supplied sources states this",
+        "\"North brought in $490,000\"",
+        "  UNVERIFIABLE (absent): no sentence in the supplied sources states this"
+      ]
+    }
+  }
+}

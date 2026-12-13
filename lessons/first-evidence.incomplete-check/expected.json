@@ -1,0 +1,31 @@
+{
+  "exit": 0,
+  "lines": [
+    "healthy:",
+    "  check of 'Support is open 9am to 5pm on weekdays.': 0 hits, complete true",
+    "the salt file is replaced:",
+    "  check of 'Support is open 9am to 5pm on weekdays.': 0 hits, complete false",
+    "    reason: salt mismatch: the salt file is not the one W-0000 was declared with, so the guard cannot match it (restore --release-only stops it)",
+    "  check of 'Globex gets the 15% loyalty discount for Globex on renewal.': 0 hits, complete false",
+    "    reason: salt mismatch: the salt file is not the one W-0000 was declared with, so the guard cannot match it (restore --release-only stops it)",
+    "  write with default: written; 1 reached the store",
+    "  write with on_incomplete='stop': held, WithsayIncomplete (incomplete_check); 0 reached the store",
+    "the salt file is put back, then retry:",
+    "  check of 'Globex gets the 15% loyalty discount for Globex on renewal.': 1 hits, complete true",
+    "  write with default: held, WithsayStruck (struck); 0 reached the store",
+    "  write with on_incomplete='stop': held, WithsayStruck (struck); 0 reached the store"
+  ],
+  "variants": {
+    "daemon-stopped": {
+      "exit": 0,
+      "lines": [
+        "the daemon is stopped",
+        "  check of 'Support is open 9am to 5pm on weekdays.': no answer, WithsayUnavailable (unavailable)",
+        "  write with default: written; 1 reached the store",
+        "  write with on_incomplete='stop': held, WithsayIncomplete (incomplete_check); 0 reached the store",
+        "  write with strict=True: held, WithsayUnavailable (unavailable); 0 reached the store",
+        "  write with strict=True, on_incomplete='stop': held, WithsayIncomplete (incomplete_check); 0 reached the store"
+      ]
+    }
+  }
+}
