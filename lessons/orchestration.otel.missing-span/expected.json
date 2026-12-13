@@ -1,0 +1,22 @@
+{
+  "exit": 0,
+  "lines": [
+    "complete export: VERIFIED matched, erratum none",
+    "  trace shows refund_order succeeded",
+    "refund span dropped: UNVERIFIABLE incomplete, erratum none",
+    "  the tool trace is incomplete",
+    "refunds the provider made: 1"
+  ],
+  "variants": {
+    "vouched-full": {
+      "exit": 0,
+      "lines": [
+        "complete export: VERIFIED matched, erratum none",
+        "  trace shows refund_order succeeded",
+        "refund span dropped: CONTRADICTED tool_not_called, erratum E-0001",
+        "  refund_order was never called",
+        "refunds the provider made: 1"
+      ]
+    }
+  }
+}

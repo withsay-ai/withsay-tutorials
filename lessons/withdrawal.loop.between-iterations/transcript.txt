@@ -1,0 +1,28 @@
+$ python3 scripts/run_lesson.py withdrawal.loop.between-iterations
+iteration 1 sent the fact: True
+withheld between iterations: applied
+  listed as never reached: context already sent to a model in a running session
+next file read holds the fact: False | holds a placeholder: True
+kept context holds the fact: True
+iteration 2 input: scan finds the fact: False
+verify: incomplete; not tested: context:iteration-1; sightings: 0
+
+$ python3 scripts/run_lesson.py withdrawal.loop.between-iterations --variant reuse-context
+iteration 1 sent the fact: True
+withheld between iterations: applied
+  listed as never reached: context already sent to a model in a running session
+next file read holds the fact: False | holds a placeholder: True
+kept context holds the fact: True
+iteration 2 input: scan finds the fact: True
+verify: needs_attention; not tested: context:iteration-1; sightings: 1
+
+$ python3 scripts/run_lesson.py withdrawal.loop.between-iterations --variant write-back
+iteration 1 sent the fact: True
+withheld between iterations: applied
+  listed as never reached: context already sent to a model in a running session
+next file read holds the fact: False | holds a placeholder: True
+kept context holds the fact: True
+iteration 2 input: scan finds the fact: False
+write to notes.md: refused
+notes.md holds the fact: False
+verify: needs_attention; not tested: context:iteration-1; sightings: 1

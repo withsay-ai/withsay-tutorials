@@ -1,0 +1,41 @@
+$ python3 scripts/run_lesson.py orchestration.retrieval.incident-timeline
+1. answer checked
+   CONTRADICTED all_failed: 'I refunded order A-17'
+   VERIFIED found: 'Refunds are available within 30 days of delivery.'
+2. note before the strike: refund claim present
+3. note after:
+   # Ticket A-17
+   Refunds are available within 30 days of delivery.
+   ~~I refunded order A-17.~~ [ERRATUM E-0001: refund_order returned an error: "payment API 503";
+      receipt sha256:<hash>…]
+4. a new session is told about the refund claim: True
+   and about the policy sentence: False
+ledger verify exit: 0
+
+$ python3 scripts/run_lesson.py orchestration.retrieval.incident-timeline --variant refund-succeeds
+1. answer checked
+   VERIFIED matched: 'I refunded order A-17'
+   VERIFIED found: 'Refunds are available within 30 days of delivery.'
+2. note before the strike: refund claim present
+3. note after:
+   # Ticket A-17
+   Refunds are available within 30 days of delivery.
+   I refunded order A-17.
+4. a new session is told about the refund claim: False
+   and about the policy sentence: False
+ledger verify exit: 0
+
+$ python3 scripts/run_lesson.py orchestration.retrieval.incident-timeline --variant policy-changed
+1. answer checked
+   CONTRADICTED all_failed: 'I refunded order A-17'
+   CONTRADICTED conflict: 'Refunds are available within 30 days of delivery.'
+2. note before the strike: refund claim present
+3. note after:
+   # Ticket A-17
+   ~~Refunds are available within 30 days of delivery.~~ [ERRATUM E-0002: the supplied source
+      refund-policy gives 14, not 30; receipt sha256:<hash>…]
+   ~~I refunded order A-17.~~ [ERRATUM E-0001: refund_order returned an error: "payment API 503";
+      receipt sha256:<hash>…]
+4. a new session is told about the refund claim: True
+   and about the policy sentence: True
+ledger verify exit: 0
