@@ -1,0 +1,31 @@
+{
+  "exit": 0,
+  "lines": [
+    "backend: fixture (the example's in-memory fake of mem0.Memory); not a live provider",
+    "strike: changed m1; first line: STRUCK E-0001: Note: Order A-17 was refunded on Monday.",
+    "control m2: unchanged",
+    "rewritten by the store: Support notes: Order A-17 was refunded.",
+    "strike again: 1 changed; m1 marked: yes"
+  ],
+  "variants": {
+    "paraphrase-rewrite": {
+      "exit": 0,
+      "lines": [
+        "backend: fixture (the example's in-memory fake of mem0.Memory); not a live provider",
+        "strike: changed m1; first line: STRUCK E-0001: Note: Order A-17 was refunded on Monday.",
+        "control m2: unchanged",
+        "rewritten by the store: The customer's money for A-17 went back on Monday.",
+        "strike again: 0 changed; m1 marked: no"
+      ]
+    },
+    "competing-edit": {
+      "exit": 0,
+      "lines": [
+        "backend: fixture (the example's in-memory fake of mem0.Memory); not a live provider",
+        "strike: changed m1; first line: STRUCK E-0001: Note: Order A-17 was refunded on Monday.",
+        "control m2: unchanged",
+        "editor's text in m1: gone, with no refusal; in m1 history: yes"
+      ]
+    }
+  }
+}

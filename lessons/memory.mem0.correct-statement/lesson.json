@@ -1,0 +1,74 @@
+{
+  "id": "memory.mem0.correct-statement",
+  "code": "I15",
+  "title": "Correct a stored statement",
+  "question": "A false claim is struck in a memory, then the store rewrites that memory. Does a second strike find it?",
+  "track": "memory",
+  "level": "intermediate",
+  "requires": [
+    "first-evidence.push"
+  ],
+  "features": [
+    "memory-connectors",
+    "strikes"
+  ],
+  "framework": "mem0",
+  "language": "python",
+  "enforcement": "When the connector scans or writes the store. It does not guard the store's own rewrites.",
+  "example": "mem0-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "mem0-python"
+    },
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/mem0.py"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "fixture",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 15,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py memory.mem0.correct-statement",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "claim_struck": true,
+    "control_changed": false,
+    "provider_id_kept": true,
+    "rewrite_struck_again": true
+  },
+  "variants": [
+    {
+      "name": "paraphrase-rewrite",
+      "change": "The store rewrites the memory in other words.",
+      "expected": {
+        "rewrite_struck_again": false
+      }
+    },
+    {
+      "name": "competing-edit",
+      "change": "An editor saves the memory between the connector's scan and its write.",
+      "expected": {
+        "editor_text_kept": false,
+        "refused": false
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+  "next": "memory.mem0-ts.provider-identity",
+  "route": "/learn/memory/mem0/correct-statement",
+  "exclusions": [
+    "The store is an in-memory fake; no live or open-source Mem0 store was run.",
+    "A paraphrase is not matched.",
+    "Mem0 offers no conditional write here, so a strike cannot refuse a competing edit."
+  ],
+  "owner": "tutorials maintainers",
+  "last_run": "2026-12-13"
+}
