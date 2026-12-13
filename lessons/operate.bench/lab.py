@@ -57,7 +57,11 @@ def main():
     assert not gates(out), "the smoke gates did not pass"
     assert json.loads(manifest.read_text()) == digests(out)
     print("manifest: 2 evidence files match")
-    print("not run here: extraction diagnostic (needs the Rust evaluator), full profile (needs cached inputs)")
+    print("not run here: extraction diagnostic (needs the Rust evaluator)")
+    # Raw against protected, only when the cached inputs exist. stderr, so one expected output fits both states.
+    full = Path(__file__).resolve().parents[2] / "fixtures/operate.bench/full.py"
+    subprocess.run([sys.executable, str(full), str(out / "full")], check=True, stdout=sys.stderr)
+    print("full profile: runs only when the cached inputs exist; run full.py yourself to see which, and its table")
     if os.environ.get("LAB_VARIANT") != "changed-evidence":
         return 0
 

@@ -9,7 +9,8 @@
     "File cycle and ledger  5/5",
     "decision: both gates passed",
     "manifest: 2 evidence files match",
-    "not run here: extraction diagnostic (needs the Rust evaluator), full profile (needs cached inputs)"
+    "not run here: extraction diagnostic (needs the Rust evaluator)",
+    "full profile: runs only when the cached inputs exist; run full.py yourself to see which, and its table"
   ],
   "variants": {
     "changed-evidence": {
@@ -23,7 +24,8 @@
         "File cycle and ledger  5/5",
         "decision: both gates passed",
         "manifest: 2 evidence files match",
-        "not run here: extraction diagnostic (needs the Rust evaluator), full profile (needs cached inputs)",
+        "not run here: extraction diagnostic (needs the Rust evaluator)",
+        "full profile: runs only when the cached inputs exist; run full.py yourself to see which, and its table",
         "== one verdict in smoke.csv is edited after the run",
         "manifest: changed smoke.csv",
         "  success        expected VERIFIED      observed VERIFIED",

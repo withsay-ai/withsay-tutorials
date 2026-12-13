@@ -74,6 +74,7 @@ def compare(out):
         wrong = sum(rows[k]["result"] == "released" for k in false)
         kept = sum(rows[k]["result"] == "released" for k in true)
         print(f"{label:<10} false confirmations {wrong}/{len(false)} | valid confirmations {kept}/{len(true)}")
+        assert label != "protected" or (wrong, kept) == (0, len(true)), "protected delivery did not hold"
     raw = arms["strict SDK"]
     changed = Counter(k.rsplit("/", 1)[1] for k in raw if raw[k]["result"] != protected[k]["result"])
     for name, count in sorted(changed.items()):

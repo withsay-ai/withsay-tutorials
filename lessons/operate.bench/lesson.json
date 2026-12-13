@@ -37,7 +37,7 @@
   ],
   "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
   "backend": "scripted-local",
-  "network": "none",
+  "network": "setup-only",
   "model_cost": "none",
   "runtime": "seconds",
   "duration_min": 30,
@@ -69,7 +69,7 @@
   "exclusions": [
     "The runner does not run `withsay_bench run`, `verify` or `--enforce`: they build with cargo and need the extraction evaluator.",
     "The extraction diagnostic is not run, so no bench scorecard or bench manifest is produced.",
-    "The full profile is not run by the runner. The raw against protected comparison needs the cached inputs.",
+    "The full profile runs only when the bench's cached inputs exist, and its table is not compared; run full.py yourself to read it.",
     "Smoke gates say the machinery works on three synthetic claims and one file. They are not an accuracy result."
   ],
   "owner": "tutorials maintainers",

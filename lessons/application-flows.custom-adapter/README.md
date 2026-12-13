@@ -77,5 +77,5 @@ Reset: nothing to do. Every run starts from a new temporary directory and remove
 
 ## Next
 
-[Compare a retry with protected delivery](../actions.protected.wrong-target/README.md). This lesson already runs in both
+[Stop the wrong cancellation](../actions.protected.wrong-target/README.md). This lesson already runs in both
 Python and TypeScript.
