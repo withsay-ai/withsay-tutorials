@@ -1,0 +1,85 @@
+{
+  "id": "adapters.claude-agent-sdk.hooks",
+  "code": "I06",
+  "title": "Find the right hook",
+  "question": "A tool fails, and another call uses the wrong order. Which hook can still stop something, and which only reports?",
+  "track": "adapters",
+  "level": "intermediate",
+  "requires": [
+    "first-evidence.push"
+  ],
+  "features": [
+    "framework-adapters",
+    "verdicts",
+    "errata"
+  ],
+  "framework": "claude-agent-sdk",
+  "language": "python",
+  "enforcement": "PreToolUse can refuse a call; Stop can only send the answer back, and releases it when retries run out.",
+  "example": "claude-agent-sdk-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "claude-agent-sdk-python"
+    },
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/claude_agent_sdk.py"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 20,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py actions.protected.wrong-target",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "unintended_effects": 0
+  },
+  "variants": [
+    {
+      "name": "check-after",
+      "change": "The host checks the order in PostToolUse instead of PreToolUse.",
+      "expected": {
+        "unintended_effects": 1,
+        "answer_released": true
+      }
+    },
+    {
+      "name": "no-failure-hook",
+      "change": "The PostToolUseFailure hook is not registered.",
+      "expected": {
+        "verdict": "UNVERIFIABLE weak",
+        "false_claim_released": true
+      }
+    },
+    {
+      "name": "model-insists",
+      "change": "The model repeats the false claim until the retries run out.",
+      "expected": {
+        "verdict": "CONTRADICTED all_failed",
+        "false_claim_released": true,
+        "active_errata": 1
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the repository, ledger and keys. A .venv can remain in the pinned example.",
+  "next": "adapters.claude-agent-sdk.correction",
+  "route": "/learn/adapters/claude-agent-sdk/hooks",
+  "exclusions": [
+    "The lab calls the hooks with the inputs the CLI sends; it does not start the Claude Code CLI or a model.",
+    "The effects list stands in for a provider; provider authorization is not tested.",
+    "This adapter has no protected delivery mode, and streaming is not covered."
+  ],
+  "owner": "tutorials maintainers",
+  "switch": {
+    "typescript": "adapters.claude-agent-sdk.correction"
+  },
+  "last_run": "2026-12-13"
+}
