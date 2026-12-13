@@ -1,0 +1,65 @@
+{
+  "id": "memory.langgraph-store.namespace",
+  "code": "I17",
+  "title": "Protect a namespace",
+  "question": "An editor saves an item while the connector is striking it. Whose text does the store hold afterwards?",
+  "track": "memory",
+  "level": "intermediate",
+  "requires": [
+    "memory.mem0.correct-statement"
+  ],
+  "features": [
+    "memory-connectors",
+    "strikes"
+  ],
+  "framework": "langgraph",
+  "language": "python",
+  "enforcement": "At the store write, and only as strong as the compare_and_set the application supplies.",
+  "example": "langgraph-store-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "langgraph-store-python"
+    },
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/langgraph_store.py"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "fixture",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 20,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py memory.langgraph-store.namespace",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "neighbor_changed": false,
+    "enforced_without_conditional_write": "refused"
+  },
+  "variants": [
+    {
+      "name": "racing-editor",
+      "change": "An editor saves the item between the connector's read and its write.",
+      "expected": {
+        "default_editor_text_lost": true,
+        "enforced_editor_text_kept": true
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+  "next": "memory.pgvector.stale-write",
+  "route": "/learn/memory/langgraph-store/namespace",
+  "exclusions": [
+    "The store is a fake; no live LangGraph store was run.",
+    "The compare_and_set is written in the lab. The connector reports conditional_mutation as enforced whenever a function is passed; it does not test the function.",
+    "A writer that does not go through compare_and_set is not excluded."
+  ],
+  "owner": "tutorials maintainers",
+  "last_run": "2026-12-13"
+}
