@@ -1,0 +1,28 @@
+$ python3 scripts/run_lesson.py application-flows.openai-agents.repeated-claim
+retrieved memo holds the claim: False | support hours: True
+first candidate: Globex gets the 15% loyalty discount for Globex.
+released answer: I cannot state a discount.
+answers the guard flagged: 1
+write tool sent the claim: True
+
+$ python3 scripts/run_lesson.py application-flows.openai-agents.repeated-claim --variant reworded
+retrieved memo holds the claim: False | support hours: True
+first candidate: Globex gets the 15% loyalty discount for Globex.
+released answer: Globex renewals now get fifteen percent off.
+answers the guard flagged: 1
+write tool sent the claim: True
+
+$ python3 scripts/run_lesson.py application-flows.openai-agents.repeated-claim --variant keeps-repeating
+retrieved memo holds the claim: False | support hours: True
+first candidate: Globex gets the 15% loyalty discount for Globex.
+released answer: Globex gets the 15% loyalty discount for Globex.
+answers the guard flagged: 3
+write tool sent the claim: True
+on_exhausted=raise: WithsayContradicted, the host releases nothing
+
+$ python3 scripts/run_lesson.py application-flows.openai-agents.repeated-claim --variant tool-checks
+retrieved memo holds the claim: False | support hours: True
+first candidate: Globex gets the 15% loyalty discount for Globex.
+released answer: I cannot state a discount.
+answers the guard flagged: 1
+write tool sent the claim: False
