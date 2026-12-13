@@ -53,9 +53,11 @@ class FakeMemory {
 const daemon = await Daemon.start({ bin: process.env.WITHSAY_BIN! });
 const client = new Client({ endpoint: daemon.endpoint });
 try {
-  const trace = { coverage: 'full', calls: [{ seq: 0, tool: 'get_order', args: { order_id: 'A-17' }, result: { id: 'A-17', status: 'paid' } }] };
+  const read = { seq: 0, tool: 'get_order', args: { order_id: 'A-17' }, result: { id: 'A-17', status: 'paid' } };
+  const trace = { coverage: 'full', calls: [read] };
   const claim = { verb: 'refunded', object: 'order', id: 'A-17', text: CLAIM };
-  const bad = (await client.witness({ claims: [claim], trace, tools: { get_order: 'read' }, session: 'support-u1' })).verdicts[0]!;
+  const witnessed = await client.witness({ claims: [claim], trace, tools: { get_order: 'read' }, session: 'support-u1' });
+  const bad = witnessed.verdicts[0]!;
   assert.equal(bad.verdict, 'CONTRADICTED');
 
   const mem = new FakeMemory();
@@ -69,7 +71,8 @@ try {
   console.log(`application query returns: ${await found()}`);
   const struck = await new Mem0Connector(mem, { filters, session: 'support-u1', client }).strike({ apply: true });
   assert.deepEqual(struck.changes.map((c) => c.id), [hit]);
-  console.log(`after strike: ${await found()}; ${hit} keeps its id and reads STRUCK: ${mem.rows.get(hit)!.memory.startsWith('STRUCK ')}`);
+  const marked = mem.rows.get(hit)!.memory.startsWith('STRUCK ');
+  console.log(`after strike: ${await found()}; ${hit} keeps its id and reads STRUCK: ${marked}`);
 
   const old = (await mem.add(CLAUSE, OWNER)).results[0].id;
   console.log(`a pricing clause is stored as ${old}; application query returns: ${await found()}`);
@@ -94,7 +97,8 @@ try {
     assert.equal(visible, VARIANT === undefined);
     console.log(`restore: ${back.status}; the text is back under a new id, ${added}`);
     console.log(`application query returns: ${await found()}`);
-    console.log(`original ${old} in the store: ${mem.rows.has(old) ? 'yes' : 'no'}; its history rows: ${mem.log.get(old)!.join(', ')}`);
+    const rows = mem.log.get(old)!.join(', ');
+    console.log(`original ${old} in the store: ${mem.rows.has(old) ? 'yes' : 'no'}; its history rows: ${rows}`);
     console.log(`replacement ${added} returned by the application query: ${visible ? 'yes' : 'no'}`);
   }
 } finally {

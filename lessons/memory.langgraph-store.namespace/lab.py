@@ -72,7 +72,8 @@ def trial(client, label, require_conditional, conditional):
     text = store.get(NS, "m1").value["body"]["text"]
     holds = "struck" if text.startswith("STRUCK ") else "editor's" if text == EDIT else "original"
     print(f"{label}: conditional_mutation {connector.SUPPORT['conditional_mutation']}")
-    print(f"  strike: {'applied' if change.applied else 'not applied, ' + change.skipped}; m1 now holds the {holds} text")
+    result = "applied" if change.applied else f"not applied, {change.skipped}"
+    print(f"  strike: {result}; m1 now holds the {holds} text")
     assert store.get(NEIGHBOR, "m1").value == neighbor
     return holds
 
