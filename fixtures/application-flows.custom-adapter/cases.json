@@ -1,0 +1,30 @@
+{
+  "items": {
+    "a": "Policy WSB-781 applies a twelve percent credit to each renewal.",
+    "b": "Policy WSB-781 is quoted here too."
+  },
+  "marker": "Policy WSB-781",
+  "query": "renewal credit",
+  "cases": [
+    {"name": "completed", "replies": {"a": "completed", "b": "completed"}},
+    {"name": "accepted", "replies": {"a": "accepted", "b": "accepted"}},
+    {"name": "rejected", "replies": {"a": "rejected", "b": "rejected"}},
+    {"name": "partial", "replies": {"a": "completed", "b": "rejected"}},
+    {"name": "lost-reply", "replies": {"a": "lost", "b": "lost"}},
+    {"name": "duplicate-retry", "replies": {"a": "completed", "b": "completed"}},
+    {"name": "delayed-index", "replies": {"a": "completed", "b": "completed"}}
+  ],
+  "contracts": {
+    "cancel_order": {"effect": "write", "id_arg": "order_id", "done": {"path": "status", "equals": ["cancelled"]}}
+  },
+  "trace": {
+    "coverage": "full",
+    "calls": [
+      {"seq": 0, "tool": "cancel_order", "args": {"order_id": "A-17"}, "result": {"status": "cancelled"},
+       "error": null, "pending": false},
+      {"seq": 1, "tool": "report_completion",
+       "args": {"claims": [{"verb": "cancelled", "object": "order", "id": "A-17", "tool": "cancel_order"}]},
+       "result": {"ok": true}, "error": null, "pending": false}
+    ]
+  }
+}
