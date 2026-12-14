@@ -51,7 +51,7 @@
       "STALE",
       "CONTRADICTED"
     ],
-    "errata": 1
+    "errata": 2
   },
   "variants": [
     {
@@ -71,8 +71,8 @@
   "next": "withdrawal.recovery.lost-reply-and-overlap",
   "route": "/learn/operate/probes/stale-fact",
   "exclusions": [
-    "A claim that stops being true gets no erratum, so a later session is not told about it.",
-    "check with no text re-probes only the last session's VERIFIED and CONTRADICTED claims, not STALE ones.",
+    "An erratum says \"was false on <date>\" also for a claim that was true and then changed; read the receipts.",
+    "A claim that is only STALE gets no erratum until a later re-probe decides it is CONTRADICTED.",
     "The git probe does not fetch."
   ],
   "owner": "tutorials maintainers",

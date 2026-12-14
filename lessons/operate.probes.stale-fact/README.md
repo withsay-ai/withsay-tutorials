@@ -25,15 +25,20 @@ The [lab script](run.sh) checks both claims, changes the remote and runs `withsa
 the recorded claims again. Expected:
 
 ```text
-r_0000 main: VERIFIED                  the earlier receipt is still in the ledger
+r_0000 main: VERIFIED                  true when checked; the receipt stays in the ledger
 r_0001 release: CONTRADICTED           false from the start; erratum E-0001
 r_0003 main: STALE                     the observation changed
-r_0004 main: CONTRADICTED              the new verdict
+r_0004 main: CONTRADICTED              the new verdict; erratum E-0002
 ```
 
-The field that explains the result: the STALE receipt. It separates "was true, then changed" from "was never true".
-A common wrong reading: the final CONTRADICTED for `main` does not mean the first answer was false. Also note that it
-gets no erratum, so a later session is not warned about it. Only the `release` claim is listed by `withsay errata`.
+`withsay errata` then lists both claims, each as `"<claim>" was false on <date>: <reason>`. The erratum line does not
+tell a claim that stopped being true from one that was never true: `main` and `release` read the same way.
+
+The field that explains the result: the earlier receipts for the same claim. `main` has a VERIFIED receipt and then a
+STALE one before its CONTRADICTED one, so it was true, then changed. `release` has neither: it was false when first
+checked.
+A common wrong reading: "was false on <date>" for `main` does not mean the first VERIFIED answer was wrong. Do not
+rely on the claim now, and read the receipts to learn what happened.
 
 ## Change one thing
 
@@ -51,8 +56,8 @@ Your commit is still there. Can a probe that never fetches know that?
 python3 scripts/run_lesson.py operate.probes.stale-fact --variant remote-moves-ahead
 ```
 
-The claim becomes STALE and stays STALE, also after `git fetch`: `check` with no text does not probe a STALE claim
-again. Checking the sentence itself gives a new VERIFIED receipt. The [full solution](solution.md) has the details.
+The claim becomes STALE and gets no erratum: the probe cannot yet decide it. After `git fetch`, `check` with no text
+probes the STALE claim again and writes VERIFIED. The [full solution](solution.md) has the details.
 
 </details>
 
