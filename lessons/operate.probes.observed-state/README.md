@@ -14,6 +14,8 @@ deployment provider is simulated by a status file that says `failed`.
 - Network: none
 - Versions: core `ddb6a9a88d37903374d2346796aa3167f09b12cc`, Python 3.12
 - Needs: `sandbox-exec` (macOS) or `bwrap` (Linux); the test probe runs only in a sandbox, so this lesson needs one
+- Linux warning: on a system whose `/bin/kill` is procps-ng older than 4.0.5 (Ubuntu 24.04 ships 4.0.4), the
+  pinned release ends every process you own after a sandboxed test. The lab detects this and does not run.
 - Setup: [set up once](../../labs/_runner/README.md)
 
 ## Run it

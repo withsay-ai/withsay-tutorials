@@ -2,6 +2,12 @@
 # I25: five claims, each checked against state: a file, a local git remote, a test re-run, a simulated provider
 # and one claim nothing can observe.
 set -eu
+# The pinned release ends a sandboxed test with `/bin/kill -KILL -<group>`. procps-ng before 4.0.5 reads that as -1:
+# every process you own. Signal 0 sends nothing, so this asks safely: such a kill succeeds for a group nobody has.
+if [ "$(uname -s)" = Linux ] && /bin/kill -0 -1999999999 2>/dev/null; then
+  echo "not run: this system's /bin/kill would end all your processes after the sandboxed test (see README.md)" >&2
+  exit 1
+fi
 cd "${LAB_DIR:?run this lesson with: python3 scripts/run_lesson.py operate.probes.observed-state}"
 
 withsay() { "$WITHSAY_BIN" --no-color --no-banner "$@"; }

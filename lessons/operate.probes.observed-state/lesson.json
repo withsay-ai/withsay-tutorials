@@ -68,7 +68,8 @@
     "The provider is a local file that the lab writes. No real provider or network service is asked.",
     "A file probe shows that the file changed, not that the change is right.",
     "A test re-run covers the committed code and the tests the command ran, nothing else.",
-    "The test probe needs sandbox-exec on macOS or bwrap on Linux."
+    "The test probe needs sandbox-exec on macOS or bwrap on Linux.",
+    "On Linux with procps-ng older than 4.0.5 the pinned release ends all your processes after a sandboxed test; the lab does not run there."
   ],
   "owner": "tutorials maintainers",
   "last_run": "2026-12-13"
