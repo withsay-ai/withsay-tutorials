@@ -1,12 +1,5 @@
 # Inspect a request rewrite
 
-**Known defect at this core version.** An adapter's `write_tools` check ignores withdrawal holds, so a listed write tool
-still writes a withheld subject. This holds for every adapter; this lesson reproduces it with Google ADK, in the
-`write-tool-listed` variant. Affected: core `ddb6a9a88d37903374d2346796aa3167f09b12cc`. A fix is planned and is not in
-this core. After it, a refused write-tool call follows the adapter's `withheld` option.
-
-Safe alternative: write memory through a guarded connector. This lesson does not demonstrate it.
-
 ## The situation
 
 A price was retired and withdrawn. A CRM tool, a system the withholding was never given, still returns it. The model
@@ -39,21 +32,22 @@ input: the session's stored events still hold it: True
 output: answers the gate sent back: 1
 output: released answer: I cannot state a discount.
 tool: send_quote sent the claim: True
+tool: send_quote returned: {'status': 'sent'}
 ```
 
 The field that explains the result: the three prefixes. The input rewrite acts on a copy of the request. The output
-gate acts on the final answer. Neither acts on the arguments of `send_quote`.
+gate acts on the final answer. Neither acts on the arguments of `send_quote`, which the plugin was not told writes.
 A common wrong reading: "the model never read the claim, so it cannot send it". A model can know it from training,
 and this scripted one passes it to the tool.
 
 ## Change one thing
 
-Name `send_quote` and its `body` argument to the plugin's write-back refusal.
+Name `send_quote` and its `body` argument to the plugin as a write tool.
 
 <details><summary>Hint</summary>
 
-The plugin takes `write_tools` and `write_args`. What list does that refusal compare the text with: claims an
-operator struck as false, or subjects an operator withheld?
+The plugin takes `write_tools` and `write_args`. What does it compare the text of a listed tool with: claims an
+operator struck as false, subjects an operator withheld, or both?
 
 </details>
 
@@ -63,12 +57,17 @@ operator struck as false, or subjects an operator withheld?
 python3 scripts/run_lesson.py application-flows.adk.request-rewrite --variant write-tool-listed
 ```
 
-The quote is still sent: this is the known defect. At this core version the refusal compares with struck claims
-only. The [full solution](solution.md) puts the check inside the tool, and also turns the request rewrite off.
+Both. The tool does not run, so nothing is sent: `tool: send_quote sent the claim: False`. The model gets a refusal as
+the tool's result: "withsay: this text repeats content the operator withheld (W-0000); it was not written".
+
+The refusal matches the markers you gave, so a reworded quote passes. The [full solution](solution.md) compares this
+with a check inside the tool.
 
 </details>
 
 Reset: nothing to do. Every run starts from a new temporary directory and removes it.
+
+Before core `6b53022` a listed write tool still wrote a withheld subject (fixed).
 
 ## Next
 

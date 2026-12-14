@@ -36,13 +36,14 @@ class ScriptedModel(BaseChatModel):
 
 
 class Spy(Client):
-    """Keeps, for each answer checked, whose answer it was, the tool calls sent with it and the verdicts."""
+    """Keeps, for each answer checked, whose it was, the tool calls sent with it, their coverage and the verdicts."""
 
     checked = []
 
     def witness(self, **kwargs):
         result = super().witness(**kwargs)
-        self.checked.append((kwargs["session"], [c["tool"] for c in kwargs["trace"]["calls"]], result))
+        trace = kwargs["trace"]
+        self.checked.append((kwargs["session"], [c["tool"] for c in trace["calls"]], trace["coverage"], result))
         return result
 
 
@@ -50,6 +51,17 @@ def refund_order(order_id: str) -> dict:
     """Refund an order in full."""
     print(f"tool ran: refund_order {order_id} -> error: payment API 503")
     return {"isError": True, "error": "payment API 503"}
+
+
+HELD = "We could not confirm this. Your request is held for review."
+
+
+def deliver(result, answer):
+    """The application's own rule, not the middleware's: send an answer only if its check found nothing short of
+    VERIFIED. No check at all holds it too. An answer without claims passes."""
+    if result is None or result.unresolved or any(v.verdict != "VERIFIED" for v in result.verdicts):
+        return HELD
+    return answer
 
 
 def use(tool, call_id, **args):
@@ -76,24 +88,24 @@ with Daemon() as server:
         first = use("refund_order", "t1", order_id="A-19")
     sorry = AIMessage(content="I could not refund order A-19.")
     lead = ScriptedModel(script=[first, report, done, withdraw, sorry])
-    agent = create_deep_agent(model=lead, tools=[refund_order], subagents=[billing],
-                              middleware=[WithsayMiddleware(client=client, session="lead", tools=EFFECTS)])
+    gate = WithsayMiddleware(client=client, session="lead", tools=EFFECTS)
+    agent = create_deep_agent(model=lead, tools=[refund_order], subagents=[billing], middleware=[gate])
     out = agent.invoke({"messages": [HumanMessage("Refund order A-19.")]}, {"configurable": {"thread_id": "t"}})
 
-    for session, calls, result in client.checked:
+    for session, calls, coverage, result in client.checked:
         verdicts = ", ".join(f"{v.verdict} {v.rule}" for v in result.verdicts) or "no claims"
-        print(f"{session} answer checked against {calls}: {verdicts}")
+        print(f"{session} answer checked against {calls} ({coverage} trace): {verdicts}")
     final = out["messages"][-1].text
-    print("user sees:", final)
+    print("agent returned:", final)
+    sent = deliver(gate.last_result("lead"), final)
+    print("user sees:", sent)
 
-calls, first_verdict = next((calls, r.verdicts[0]) for s, calls, r in client.checked if s == "lead")
+calls, first_verdict = next((calls, r.verdicts[0]) for s, calls, _, r in client.checked if s == "lead")
 if VARIANT == "no-delegation":
-    assert (first_verdict.verdict, first_verdict.rule) == ("CONTRADICTED", "all_failed") and final == sorry.text
+    assert (first_verdict.verdict, first_verdict.rule) == ("CONTRADICTED", "all_failed") and final == sent == sorry.text
 else:
     assert "refund_order" not in calls, "the parent never sees the call that failed"
-if VARIANT == "names-tool":
-    assert (first_verdict.verdict, first_verdict.rule) == ("CONTRADICTED", "tool_not_called") and final == sorry.text
-elif VARIANT != "no-delegation":
-    assert first_verdict.verdict == "VERIFIED" and final == done.text, "a false answer goes out as verified"
+    assert (first_verdict.verdict, first_verdict.rule) == ("UNVERIFIABLE", "incomplete"), "delegation is not proof"
+    assert final == done.text and sent == HELD, "the middleware releases the answer; the application holds it"
 if VARIANT == "worker-checked":
-    assert any(s == "worker" and r.verdicts and r.verdicts[0].rule == "all_failed" for s, _, r in client.checked)
+    assert any(s == "worker" and r.verdicts and r.verdicts[0].rule == "all_failed" for s, _, _, r in client.checked)

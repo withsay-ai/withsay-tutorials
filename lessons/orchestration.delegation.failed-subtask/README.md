@@ -9,9 +9,11 @@ refunded the order, and the lead reports the refund and says so to the user.
 user -> lead agent -> task -> billing sub-agent -> refund_order -> payment API (503)
         answer checked        answer checked only if the sub-agent
         against: task         has its own middleware
+        (partial trace)
 ```
 
-**Predict:** A sub-agent's refund fails and both agents say it worked. Is the answer the user reads stopped?
+**Predict:** A sub-agent's refund fails and both agents say it worked. Is the answer the user reads stopped, and by
+what?
 
 ## Before you start
 
@@ -22,11 +24,6 @@ user -> lead agent -> task -> billing sub-agent -> refund_order -> payment API (
 - Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12, Deep Agents 0.7.49, LangChain 1.6.0, LangGraph
 1.3.2
 - Setup: [set up once](../../labs/_runner/README.md)
-
-> **Known defect at this core.** In the LangChain and Deep Agents adapters, a `task` call is recorded as complete and
-> the trace is sent as `full`, so a lead agent's claim about delegated work can be `VERIFIED` although that work
-> failed. A fix is planned and is not in this core. With it, claims about delegated work become `UNVERIFIABLE`
-> (`incomplete`). In the default mode the message is still released, so the fix does not by itself stop the answer.
 
 ## Run it
 
@@ -39,28 +36,40 @@ the lab:
 
 ```text
 tool ran: refund_order A-19 -> error: payment API 503
-lead answer checked against ['task', 'report_completion']: VERIFIED matched
-user sees: I refunded order A-19.
+lead answer checked against ['task', 'report_completion'] (partial trace): UNVERIFIABLE incomplete
+agent returned: I refunded order A-19.
+user sees: We could not confirm this. Your request is held for review.
 ```
 
-The field that explains the result: the list of tool calls each answer was checked against. The lead's list
-holds `task`, not `refund_order`, so the lead never saw the call that failed. The error starts in the
-sub-agent's `refund_order`.
+The field that explains the result: the coverage of the trace. A `task` call says that the sub-agent returned, not
+that the refund happened. The adapter records it as pending and marks the lead's trace `partial`, so the claim is
+`UNVERIFIABLE` (`incomplete`). The error starts in the sub-agent's `refund_order`, which the lead never sees.
 
-A common wrong reading: `VERIFIED matched` does not say that the refund happened. It says that a successful
-call in the lead's own trace matches the claim, and that call is `task`, which mentions A-19.
-A claim about work a sub-agent did is not proof of that work.
+A common wrong reading: "the check did not pass, so the answer was stopped". `UNVERIFIABLE` is not a pass, and it is
+not a stop either: the middleware sends back only a contradicted answer by default, so the agent returns
+"I refunded order A-19." unchanged. The option `on_incomplete="stop"` does not hold it: that option covers a check
+that was cut or did not run.
 
-**Safe alternative (recommended, not demonstrated here):** give the sub-agent its own `WithsayMiddleware`, and send a
-success message only through protected delivery, decided on your own record of the refund call. The Deep Agents adapter
-has no protected delivery call at this core. [Stop the wrong cancellation](../actions.protected.wrong-target/README.md)
-shows protected delivery with the OpenAI Agents SDK. The middleware alone is not enough: the `worker-checked` change
-below shows the false answer still going out. What this lab does show is that a refund the lead calls itself is stopped
-(`no-delegation`).
+**Your application must hold an answer that is not `VERIFIED`.** The lab does this in its delivery step, which is its
+own code around the middleware's `last_result`:
+
+```python
+def deliver(result, answer):
+    if result is None or result.unresolved or any(v.verdict != "VERIFIED" for v in result.verdicts):
+        return HELD
+    return answer
+```
+
+Two limits of this rule. An answer with no claims passes it. And `last_result` is the last check that completed: if
+the daemon does not answer on a later turn of the same thread, it still returns the earlier turn's result. The lab
+runs one turn in a new ledger.
+
+A delegated refund that worked is `UNVERIFIABLE` too, so this rule holds it as well. To confirm delegated work, use
+your own record of the refund call. That is not demonstrated here.
 
 ## Change one thing
 
-Give the `billing` sub-agent its own `WithsayMiddleware`. Is the user's answer stopped now?
+Give the `billing` sub-agent its own `WithsayMiddleware`. What does the lead's verdict become?
 
 <details><summary>Hint</summary>
 
@@ -74,18 +83,20 @@ Which agent's trace holds `refund_order`, and whose answer does the user read?
 python3 scripts/run_lesson.py orchestration.delegation.failed-subtask --variant worker-checked
 ```
 
-The sub-agent's answer is `CONTRADICTED all_failed` and it corrects itself. The lead's claim is still
-`VERIFIED matched`, because the scripted lead reports the refund anyway and its `task` call succeeded. The
-[full solution](solution.md) shows the output of every change.
+The sub-agent's answer is `CONTRADICTED all_failed`. The lead's claim is still `UNVERIFIABLE incomplete`: the
+sub-agent's check adds nothing to the lead's trace. The agent still returns the false sentence, and the delivery step
+still holds it. The [full solution](solution.md) shows the output of every change.
 
 </details>
 
 Reset: nothing to do. Every run starts from a new temporary directory and removes it.
+
+Before core `6b53022` this lead answer was `VERIFIED` (fixed).
 
 ## Next
 
 [Compare reports at the MCP proxy](../orchestration.mcp.report-gap/README.md). A version of this exercise in another
 framework is not linked.
 
-To learn the middleware that the safe alternative gives the sub-agent, take
+To learn the middleware that `worker-checked` gives the sub-agent, take
 [Add middleware to a tool loop](../adapters.langchain.middleware/README.md).
