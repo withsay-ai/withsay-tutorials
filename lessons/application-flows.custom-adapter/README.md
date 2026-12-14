@@ -7,9 +7,8 @@ You keep text in a store that withsay has no connector for. Its API answers a wr
 **Predict:** if the provider answers `202 Accepted` and your adapter reports the removal as done, will the hold say
 `applied`?
 
-> Warning: at the pinned core, a reply lost after the provider committed leaves the hold `partly_applied` for good.
-> Retrying with the same `operation_id` does not settle it, and there is no `reconcile` or `unknown` state. Read the
-> store itself before you believe either answer.
+> Warning: a write whose outcome your adapter cannot know is `unknown`, not `failed`. The hold stays `partly_applied`
+> until `reconcile` reads the store. Before core 6b53022 a lost reply was recorded `failed` (fixed).
 
 ## Before you start
 
@@ -33,11 +32,11 @@ and requires the two sets of rows to be identical. `kept` counts the items where
 | Case | What the adapter maps | Expected |
 | --- | --- | --- |
 | `completed` | read back equals the placeholder: `applied` | `applied`, `kept=0/2`, restorable |
-| `accepted` | read back is still the old text: `failed` | `partly_applied`, `kept=2/2`; stays so after the provider finishes |
+| `accepted` | read back is still the old text: `unknown` | `partly_applied`, `kept=2/2`, until a later `reconcile` |
 | `rejected` | `failed` | `partly_applied`, `kept=2/2` |
 | `partial` | one item each way | `partly_applied`, `kept=1/2` |
-| `lost-reply` | the call raises: `failed` | `partly_applied` although `kept=0/2` |
-| `duplicate-retry` | same `operation_id` again | no new provider write; the replay answers `partly_applied`, `show` says `applied` |
+| `lost-reply` | the call raises: `unknown` | `partly_applied` although `kept=0/2`; `restore` is refused at first |
+| `duplicate-retry` | same `operation_id` again | no new provider write; the replay answers `applied` |
 | `delayed-index` | search returns old text until reindexed | `found`, then `incomplete` |
 | `daemon-up`, `daemon-down` | a structured claim and its trace | `deliver`, then `hold` with the fallback message |
 
@@ -46,8 +45,22 @@ report (`basis: caller_reported`); it does not ask your provider.
 A common wrong reading: `verify=incomplete` is not a failure and not a clean bill. Your adapter cannot prove that a
 search returned everything, so it never marks the route complete, and the best answer is "not shown empty".
 
-Name what your adapter cannot do. This one replaces text only: no delete, no vector column, no complete search, and no
-reconcile after a lost reply. Where you need those, keep the hold open and check the store by other means.
+## What to do with an unknown action
+
+1. Keep the hold. Do not release it, and do not apply again under a new `operation_id` (the
+   [core runbook](https://github.com/withsay-ai/withsay-docs/blob/37f9ba81380376a4d85fc7a24018be66b53c9d23/ops/RUNBOOK.md) says the same).
+2. Call `reconcile(client, id, connectors)`. It asks your adapter's `read` what the item holds. The placeholder
+   settles the action as `applied` with no write. The original text means `remove` is called again.
+3. So wait until the provider has finished what it queued. In the `accepted` case, `reconcile` at once sends both
+   writes a second time (`new-writes=2`); after the provider finishes, it writes nothing and settles the hold.
+4. A restore write with no reply is `unknown` too. In the `lost-reply` case `restore` answers `partly_restored` with
+   both items back, and a second `reconcile` settles it as `restored`.
+
+If `read` cannot tell, the action stays unknown. The runbook covers declaring an outcome by hand; this lesson does not
+run that.
+
+Name what your adapter cannot do. This one replaces text only: no delete, no vector column and no complete search.
+Where you need those, keep the hold open and check the store by other means.
 
 One porting difference: a hand-built trace in TypeScript needs `error: null` on each successful call. An absent
 `error` is read as a failed call, so the decision is `hold` with `call_rejected`.

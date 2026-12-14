@@ -3,21 +3,23 @@
 Each variant changes one thing in [lab.ts](lab.ts). Run it with `--variant NAME` added to the
 [lesson command](README.md).
 
-| Variant | `sales` after apply | Store after apply | `verify` on `sales` | Store after restore |
+| Variant | `sales` after apply | `verify` on `sales` | After the first restore | Writes by `reconcile` |
 | --- | --- | --- | --- | --- |
-| none | `failed` | placeholder | `not_observed` | placeholder, the price is gone |
-| `lost-before-write` | `failed` | the price | `leak_marker` | the price |
-| `no-interruption` | `applied` | placeholder | `not_observed` | the price |
+| none | `unknown` | `not_observed` | placeholder | 0 |
+| `lost-before-write` | `unknown` | `leak_marker` | the price | 1 |
+| `no-interruption` | `applied` | `not_observed` | the price | not run |
 
-The first two rows share a state and differ in the store. So after a partial apply:
+In every run the price is back at the end. The first two rows share a state and differ in the store, and `reconcile`
+is the step that reads the store. So after a partial apply:
 
 1. Keep the withholding id and the operation id.
-2. Read each failed scope's item yourself.
-3. If it holds the old value, the write did not happen: that scope is still to be withdrawn.
-4. If it holds a placeholder, the write happened. Keep your own copy of the value and put it back when you restore.
+2. Call `reconcile(client, id, connectors)` before you restore.
+3. Then restore. If you restored first, restore again after `reconcile`: it finishes the apply, so it can write the
+   placeholder into a scope that still held the price.
 
-The lab asserts the defect, so it will fail once the pinned core is fixed:
+The lab asserts that `reconcile` writes only what never landed, and that the price is back at the end:
 
 ```javascript
-assert.equal(held('sales'), VARIANT === undefined, 'F01: only a lost reply leaves the placeholder behind');
+assert.equal(writes - sent, VARIANT === 'lost-before-write' ? 1 : 0, 'only a write that never landed is sent again');
+assert.equal(rows.get('sales-price')!.memory, FACT, 'the price is back in sales');
 ```

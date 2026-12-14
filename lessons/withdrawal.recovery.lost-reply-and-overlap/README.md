@@ -15,15 +15,9 @@ second, the same text is under two withdrawals and one of them is restored.
 - Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12, `langgraph` from the example's lock
 - Setup: [set up once](../../labs/_runner/README.md)
 
-> **Known defect at this core.** Restore can leave a placeholder behind after a lost reply, and can make withdrawn
-> text readable while another withdrawal of it is still open. This lesson passes by reproducing both; do not rely on
-> `status` alone.
->
-> **Safe alternative.** Keep your own copy of each original before apply, or know the system of record that holds it.
-> After `partly_applied`, read the item. If it holds this withdrawal's placeholder and nothing newer, write your copy
-> back with the store itself, then call `restore(..., release_only=True)`; until then the guard still refuses the text.
-> Before a restore, look for other applied withdrawals over the same store (`withsay.unlearn.show`). The manifest holds
-> no text, so keep your own record of what each covers. Restore only when the text may return everywhere.
+> Before core 6b53022 this lesson reproduced two recovery defects: a lost reply left a placeholder that restore could
+> not put back, and restoring one of two withdrawals made the text readable (fixed). The earlier pin, core `ddb6a9a`,
+> has both.
 
 ## Run it
 
@@ -31,23 +25,26 @@ second, the same text is under two withdrawals and one of them is restored.
 python3 scripts/run_lesson.py withdrawal.recovery.lost-reply-and-overlap
 ```
 
-The [lab](lab.py) reads the stored value after every step. Expected, in this order:
+The [lab](lab.py) reads the stored value after every step. Among its output lines, in this order:
 
 ```text
-restore: restored                     control: the ordinary case works
-apply: partly_applied                 F01: the write did happen
-restore: refused: ... nothing to restore
-store k1: [withheld W-0004 #0]        the placeholder is left behind
-refused by W-0004                     your copy is back, but the guard still refuses the text
-restore, release only: released       then the guard accepts it again
-restore: restored                     F02: restore A while B is open
-guarded write of the same text: refused by B, though store k1 can be read
+   recorded action: unknown (reply lost after the write)
+   restore: refused: invalid_state: W-0004: 1 action has an unknown outcome; reconcile it first
+   reconcile: applied; connector calls so far: 1
+   restore: restored
+== F02: two withdrawals of the same text, restore A first
+   restore: released
+   action 0: still_withheld, by B
+   withdrawal A: released; withdrawal B: applied
+   guarded write of the same text: refused by B
 ```
 
-The field that explains the result: the recorded action is `failed`, although the store holds the placeholder. Restore
-only looks at actions recorded as applied.
-A common wrong reading: retrying with the same operation id does not repair it. The retry returns the first result and
-calls no connector.
+The field that explains the result: the recorded action is `unknown`. Restore does not guess; `reconcile` reads the
+item, finds the placeholder and records `applied` without a second write.
+A common wrong reading: `released` is not `restored`. In F02 the first restore stops that withdrawal's guard and puts
+nothing back, because another active withdrawal covers the text. Restore it again once the other one is restored.
+
+Retrying with the same operation id does not settle an unknown action: the retry calls no connector.
 
 ## Change one thing
 
@@ -55,7 +52,7 @@ Restore the second withdrawal first.
 
 <details><summary>Hint</summary>
 
-Neither restore looks at the other hold. Does the order matter?
+Each restore looks at the other hold. Does the order matter?
 
 </details>
 
@@ -65,7 +62,8 @@ Neither restore looks at the other hold. Does the order matter?
 python3 scripts/run_lesson.py withdrawal.recovery.lost-reply-and-overlap --variant reverse-order
 ```
 
-The same defect, mirrored: `k2` is readable while withdrawal A still refuses the text. The
+The same, mirrored: restoring B first puts nothing back while A is active, and the text returns only after both
+are restored. The
 [full solution](solution.md) has the details.
 
 </details>

@@ -1,7 +1,7 @@
 // A12: one note and two Mem0 scopes; the write to the second scope lands, then its reply is lost.
 //
-// Known defect (F01) at the pinned core: that action is reported `failed` although the store holds the placeholder,
-// a replayed apply does not look again, and restore leaves the placeholder in the store. The memory is a fixture.
+// The interrupted action is `unknown`: restore leaves it alone until `reconcile` reads the store. The memory is a
+// fixture.
 // Run with: python3 scripts/run_lesson.py application-flows.mem0-ts.interrupted-scope
 import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -86,15 +86,27 @@ try {
     console.log(`verify ${user}: ${seen.rule}, control ${seen.control.rule}`);
   }
 
-  const restored = await U.restore(client, applied.id, { connectors });
-  console.log(`restore answered: ${restored.status}`);
-  await report('after restore', applied.id);
-  console.log(`note back: ${readFileSync(note, 'utf8').includes(MARKER)}`);
-  console.log(`price back: support ${rows.get('support-price')!.memory === FACT}, `
-    + `sales ${rows.get('sales-price')!.memory === FACT}`);
-  console.log(`sales still holds the placeholder: ${held('sales')}`);
+  const restore = async () => {
+    const restored = await U.restore(client, applied.id, { connectors });
+    console.log(`restore answered: ${restored.status}`);
+    await report('after restore', applied.id);
+    console.log(`note back: ${readFileSync(note, 'utf8').includes(MARKER)}`);
+    console.log(`price back: support ${rows.get('support-price')!.memory === FACT}, `
+      + `sales ${rows.get('sales-price')!.memory === FACT}`);
+    console.log(`sales holds the placeholder: ${held('sales')}`);
+    return restored.status;
+  };
 
-  assert.equal(held('sales'), VARIANT === undefined, 'F01: only a lost reply leaves the placeholder behind');
+  if (await restore() !== 'restored') {
+    const sent = writes;
+    const settled = await U.reconcile(client, applied.id, connectors);
+    console.log(`reconcile: ${settled.status}, writes to sales ${writes - sent}`);
+    console.log(`sales holds the placeholder: ${held('sales')}`);
+    assert.equal(writes - sent, VARIANT === 'lost-before-write' ? 1 : 0, 'only a write that never landed is sent again');
+    assert.equal(await restore(), 'restored');
+  }
+
+  assert.equal(rows.get('sales-price')!.memory, FACT, 'the price is back in sales');
 } finally {
   await client.close();
   await daemon.close();

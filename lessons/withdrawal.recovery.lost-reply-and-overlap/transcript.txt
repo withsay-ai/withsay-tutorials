@@ -6,31 +6,33 @@ $ python3 scripts/run_lesson.py withdrawal.recovery.lost-reply-and-overlap
    store k1: Globex renewals get a 15% loyalty discount.
 == F01: the write lands, the reply is lost
    apply: partly_applied
-   recorded action: failed (reply lost after the write)
+   recorded action: unknown (reply lost after the write)
    store k1: [withheld W-0004 #0]
    retry, same operation id: partly_applied; connector calls so far: 1
-   restore: refused: bad_request: nothing to restore: every action here is restored, was never applied, or awaits a report
-   store k1: [withheld W-0004 #0]
-== F01 safe alternative: your own copy, taken before apply
-   store k1: Globex renewals get a 15% loyalty discount.
-   the withdrawal is still on record as: partly_applied
+   restore: refused: invalid_state: W-0004: 1 action has an unknown outcome; reconcile it first
    guarded write of the same text: refused by W-0004
-   restore, release only: released
-   the withdrawal is now on record as: released
+   reconcile: applied; connector calls so far: 1
+   restore: restored
+   store k1: Globex renewals get a 15% loyalty discount.
    guarded write of the same text: accepted
 == F02: two withdrawals of the same text, restore A first
    store k1: [withheld W-0000 #0]
    store k2: [withheld W-0003 #0]
-   restoring A while B is open
-   restore: restored
-   store k1: Globex renewals get a 15% loyalty discount.
+   restoring A while B is active
+   restore: released
+   action 0: still_withheld, by B
+   store k1: [withheld W-0000 #0]
    store k2: [withheld W-0003 #0]
-   withdrawal B: applied
-   guarded write of the same text: refused by B, though store k1 can be read
-== F02 once every copy may come back: restore the other withdrawal too
+   withdrawal A: released; withdrawal B: applied
+   guarded write of the same text: refused by B
+== F02 once every copy may come back: restore B, then A again
+   restore: restored
+   store k2: Globex renewals get a 15% loyalty discount.
+   store k1: [withheld W-0000 #0]
    restore: restored
    store k1: Globex renewals get a 15% loyalty discount.
    store k2: Globex renewals get a 15% loyalty discount.
+   guarded write of the same text: accepted
 
 $ python3 scripts/run_lesson.py withdrawal.recovery.lost-reply-and-overlap --variant reverse-order
 == control: an ordinary withdraw and restore
@@ -40,28 +42,30 @@ $ python3 scripts/run_lesson.py withdrawal.recovery.lost-reply-and-overlap --var
    store k1: Globex renewals get a 15% loyalty discount.
 == F01: the write lands, the reply is lost
    apply: partly_applied
-   recorded action: failed (reply lost after the write)
+   recorded action: unknown (reply lost after the write)
    store k1: [withheld W-0004 #0]
    retry, same operation id: partly_applied; connector calls so far: 1
-   restore: refused: bad_request: nothing to restore: every action here is restored, was never applied, or awaits a report
-   store k1: [withheld W-0004 #0]
-== F01 safe alternative: your own copy, taken before apply
-   store k1: Globex renewals get a 15% loyalty discount.
-   the withdrawal is still on record as: partly_applied
+   restore: refused: invalid_state: W-0004: 1 action has an unknown outcome; reconcile it first
    guarded write of the same text: refused by W-0004
-   restore, release only: released
-   the withdrawal is now on record as: released
+   reconcile: applied; connector calls so far: 1
+   restore: restored
+   store k1: Globex renewals get a 15% loyalty discount.
    guarded write of the same text: accepted
 == F02: two withdrawals of the same text, restore B first
    store k1: [withheld W-0000 #0]
    store k2: [withheld W-0003 #0]
-   restoring B while A is open
-   restore: restored
-   store k2: Globex renewals get a 15% loyalty discount.
+   restoring B while A is active
+   restore: released
+   action 0: still_withheld, by A
    store k1: [withheld W-0000 #0]
-   withdrawal A: applied
-   guarded write of the same text: refused by A, though store k2 can be read
-== F02 once every copy may come back: restore the other withdrawal too
+   store k2: [withheld W-0003 #0]
+   withdrawal B: released; withdrawal A: applied
+   guarded write of the same text: refused by A
+== F02 once every copy may come back: restore A, then B again
+   restore: restored
+   store k1: Globex renewals get a 15% loyalty discount.
+   store k2: [withheld W-0003 #0]
    restore: restored
    store k1: Globex renewals get a 15% loyalty discount.
    store k2: Globex renewals get a 15% loyalty discount.
+   guarded write of the same text: accepted

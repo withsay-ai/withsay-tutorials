@@ -52,7 +52,8 @@
     "accepted_apply": "partly_applied",
     "lost_reply_apply": "partly_applied",
     "daemon_down": "hold",
-    "languages": "identical"
+    "languages": "identical",
+    "lost_reply_after_reconcile": "applied"
   },
   "variants": [
     {
@@ -70,7 +71,7 @@
   "route": "/learn/application-flows/custom-adapter",
   "exclusions": [
     "The provider is a few lines in memory. No real memory product or network is involved.",
-    "The pinned core has no unknown state and no reconcile: after a lost reply the hold stays partly applied.",
+    "The lab never declares an outcome by hand; the made-up store can always be read.",
     "The adapter cannot delete, has no vector column and never marks a search route complete.",
     "The daemon records what the adapter reports. It does not read the provider."
   ],
