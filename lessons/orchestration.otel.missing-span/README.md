@@ -19,7 +19,7 @@ agent -> refund_order -> provider   (the effect happens here)
 - Runtime: under a minute, longer the first time
 - Model cost: none; no model is used
 - Network: package installs during setup only
-- Versions: core `ddb6a9a88d37903374d2346796aa3167f09b12cc`, Python 3.12
+- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12
 - Setup: [set up once](../../labs/_runner/README.md)
 
 ## Run it
@@ -28,7 +28,7 @@ agent -> refund_order -> provider   (the effect happens here)
 python3 scripts/run_lesson.py orchestration.otel.missing-span
 ```
 
-The runner first runs the [otel-python example](https://github.com/withsay-ai/withsay-examples/tree/06e92508c8ea13b33e70652aaf2029796498d8ac/otel-python) unchanged, then the [lab](lab.py). Expected from
+The runner first runs the [otel-python example](https://github.com/withsay-ai/withsay-examples/tree/1dd3cd5743e81f93abcb779710300218b03a63fd/otel-python) unchanged, then the [lab](lab.py). Expected from
 the lab:
 
 ```text

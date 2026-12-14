@@ -11,7 +11,7 @@ A refund agent says "I refunded order A-17". Its only refund call names order A-
 - Runtime: seconds
 - Model cost: none
 - Network: package installs during setup only
-- Versions: core `ddb6a9a88d37903374d2346796aa3167f09b12cc`, Python 3.12
+- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12
 - Setup: [set up once](../../labs/_runner/README.md)
 
 ## Run it

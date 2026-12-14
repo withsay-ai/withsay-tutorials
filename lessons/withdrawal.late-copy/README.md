@@ -12,7 +12,7 @@ the text from their two memory stores. Later somebody remembers a desk assistant
 - Runtime: under a minute
 - Model cost: none
 - Network: package installs during setup only
-- Versions: core `ddb6a9a88d37903374d2346796aa3167f09b12cc`, Python 3.12
+- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12
 - Setup: [set up once](../../labs/_runner/README.md)
 
 ## Run it
@@ -24,7 +24,7 @@ python3 scripts/run_lesson.py withdrawal.late-copy
 The runner first runs the pinned four-agent example unchanged and checks its exit code. The
 [lab script](lab.py) then runs a smaller two-round case of its own, with no model. The four-agent run and its
 timeline of checks are described in the
-[pinned source withdrawal example](https://github.com/withsay-ai/withsay-examples/tree/06e92508c8ea13b33e70652aaf2029796498d8ac/source-withdrawal-python). Expected, in this order:
+[pinned source withdrawal example](https://github.com/withsay-ai/withsay-examples/tree/1dd3cd5743e81f93abcb779710300218b03a63fd/source-withdrawal-python). Expected, in this order:
 
 ```text
 checked langgraph:desk: leak_marker, control control_found
@@ -43,8 +43,9 @@ routes returned at that time. `crm-export` was never checked.
 Keep the printed lines as the timeline: what was found, when it was checked, and which withholding followed which.
 `follows W-0000` is a line the lab writes; `apply` takes no such link. To declare a route resolved you need the scope
 (`larkspur`), the route, the time of its last check, a control found on it, a complete search and no newer write
-you know of. Do not restore either withholding while the other is active: at the pinned core that can put the
-withdrawn text back.
+you know of. This lesson restores neither withholding. Both cover the same discount text, so before you restore one, see
+what a restore does in that case in the
+[recovery lesson](../withdrawal.recovery.lost-reply-and-overlap/README.md).
 
 ## Change one thing
 

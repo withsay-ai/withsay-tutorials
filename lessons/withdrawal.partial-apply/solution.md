@@ -4,28 +4,30 @@ The `lost-reply` variant of [lab.py](lab.py) raises after the write instead of b
 
 ```text
 record W-0000: partly_applied
-  2 store:langgraph:ops.u1: failed (the reply was lost)
+  2 store:langgraph:ops.u1: unknown (the reply was lost)
 destinations, read by the lab:
   store:langgraph:ops.u1: placeholder
 retry inc-7 with the connection back: replayed True, new store writes: 0
-new plan, applied as inc-7-follow-up: no_actions
+reconcile W-0000: applied, new store writes: 0
 restore W-0000: restored
 destinations after the restore:
   file:memory/NOTES.md: holds the clause
   store:mem0:u1: holds the clause
-  store:langgraph:ops.u1: placeholder
+  store:langgraph:ops.u1: holds the clause
 ```
 
-The report is wrong: the write landed. A new plan finds nothing left to act on, and the record stays
-`partly_applied`. The restore then reports `restored` although the second store still holds the placeholder,
-because the record says that write never happened. The original text of that item is not put back.
+Both runs record `unknown`, because an exception does not say whether the write happened. What differs is what
+`reconcile` reads:
 
-This is a known defect of the pinned core. Until a fixed version is pinned:
+| | Refused connection | Lost reply |
+| --- | --- | --- |
+| Second store after `apply` | holds the clause | placeholder |
+| `reconcile` | sends the write: 1 | records `applied`: 0 writes |
 
-1. Treat `failed` after a connector exception as unknown.
-2. Read each open destination and record what it holds.
-3. Keep your own copy of anything a restore must bring back, and compare after every restore.
-4. Do not report a withdrawal or a restore as done from the status word alone.
+So after a partial apply:
 
-In the refused-connection case the record is accurate, and a new plan for the same subject covers the remaining
-copy under a second withholding.
+1. Keep the withholding id and do not apply under a new `operation_id`.
+2. Call `reconcile(client, id, connectors)`, then read the record.
+3. Run `verify`, and report what it did not reach along with what was applied.
+
+The `lost-reply` variant then restores, to show that the reconciled record puts every destination back.

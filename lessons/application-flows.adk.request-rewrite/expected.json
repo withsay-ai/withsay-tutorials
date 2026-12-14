@@ -5,7 +5,8 @@
     "input: the session's stored events still hold it: True",
     "output: answers the gate sent back: 1",
     "output: released answer: I cannot state a discount.",
-    "tool: send_quote sent the claim: True"
+    "tool: send_quote sent the claim: True",
+    "tool: send_quote returned: {'status': 'sent'}"
   ],
   "variants": {
     "no-rewrite": {
@@ -15,7 +16,8 @@
         "input: the session's stored events still hold it: True",
         "output: answers the gate sent back: 1",
         "output: released answer: I cannot state a discount.",
-        "tool: send_quote sent the claim: True"
+        "tool: send_quote sent the claim: True",
+        "tool: send_quote returned: {'status': 'sent'}"
       ]
     },
     "write-tool-listed": {
@@ -25,7 +27,8 @@
         "input: the session's stored events still hold it: True",
         "output: answers the gate sent back: 1",
         "output: released answer: I cannot state a discount.",
-        "tool: send_quote sent the claim: True"
+        "tool: send_quote sent the claim: False",
+        "tool: send_quote returned: {'error': 'withsay: this text repeats content the operator withheld (W-0000); it was not written'}"
       ]
     },
     "tool-checks": {
@@ -35,7 +38,8 @@
         "input: the session's stored events still hold it: True",
         "output: answers the gate sent back: 1",
         "output: released answer: I cannot state a discount.",
-        "tool: send_quote sent the claim: False"
+        "tool: send_quote sent the claim: False",
+        "tool: send_quote returned: {'error': 'the text repeats withheld content'}"
       ]
     }
   }

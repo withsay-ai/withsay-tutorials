@@ -4,20 +4,30 @@
     "after apply: partly_applied",
     "  file:notes/initech.md: applied",
     "  store:mem0:support: applied",
-    "  store:mem0:sales: failed",
+    "  store:mem0:sales: unknown",
     "stores hold the placeholder: support true, sales true",
     "same operation again: replayed true, writes to sales 0",
     "references to keep: withholding W-0000, operation lab-op-1",
     "verify support: not_observed, control control_found",
     "verify sales: not_observed, control control_found",
+    "restore answered: partly_restored",
+    "after restore: partly_restored",
+    "  file:notes/initech.md: restored",
+    "  store:mem0:support: restored",
+    "  store:mem0:sales: unknown",
+    "note back: true",
+    "price back: support true, sales false",
+    "sales holds the placeholder: true",
+    "reconcile: partly_restored, writes to sales 0",
+    "sales holds the placeholder: true",
     "restore answered: restored",
     "after restore: restored",
     "  file:notes/initech.md: restored",
     "  store:mem0:support: restored",
-    "  store:mem0:sales: failed",
+    "  store:mem0:sales: restored",
     "note back: true",
-    "price back: support true, sales false",
-    "sales still holds the placeholder: true"
+    "price back: support true, sales true",
+    "sales holds the placeholder: false"
   ],
   "variants": {
     "lost-before-write": {
@@ -26,20 +36,30 @@
         "after apply: partly_applied",
         "  file:notes/initech.md: applied",
         "  store:mem0:support: applied",
-        "  store:mem0:sales: failed",
+        "  store:mem0:sales: unknown",
         "stores hold the placeholder: support true, sales false",
         "same operation again: replayed true, writes to sales 0",
         "references to keep: withholding W-0000, operation lab-op-1",
         "verify support: not_observed, control control_found",
         "verify sales: leak_marker, control control_found",
+        "restore answered: partly_restored",
+        "after restore: partly_restored",
+        "  file:notes/initech.md: restored",
+        "  store:mem0:support: restored",
+        "  store:mem0:sales: unknown",
+        "note back: true",
+        "price back: support true, sales true",
+        "sales holds the placeholder: false",
+        "reconcile: partly_restored, writes to sales 1",
+        "sales holds the placeholder: true",
         "restore answered: restored",
         "after restore: restored",
         "  file:notes/initech.md: restored",
         "  store:mem0:support: restored",
-        "  store:mem0:sales: failed",
+        "  store:mem0:sales: restored",
         "note back: true",
         "price back: support true, sales true",
-        "sales still holds the placeholder: false"
+        "sales holds the placeholder: false"
       ]
     },
     "no-interruption": {
@@ -61,7 +81,7 @@
         "  store:mem0:sales: restored",
         "note back: true",
         "price back: support true, sales true",
-        "sales still holds the placeholder: false"
+        "sales holds the placeholder: false"
       ]
     }
   }

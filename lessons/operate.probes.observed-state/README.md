@@ -12,11 +12,11 @@ deployment provider is simulated by a status file that says `failed`.
 - Runtime: seconds
 - Model cost: none
 - Network: none
-- Versions: core `ddb6a9a88d37903374d2346796aa3167f09b12cc`, Python 3.12
+- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12
 - Needs: `sandbox-exec` (macOS) or `bwrap` (Linux); the test probe runs only in a sandbox, so this lesson needs one
 - **Known defect, affected version:** core `ddb6a9a` on Linux with procps-ng older than 4.0.5 (Ubuntu 24.04 ships
-  4.0.4) can end every process you own after a sandboxed test. The lab does not run there.
-- **Safe alternative:** keep `bwrap` off `PATH` and do not set `allow_unsandboxed`; a test claim is then
+  4.0.4) can end every process you own after a sandboxed test. The pinned core has the fix.
+- **Safe alternative:** with `ddb6a9a`, keep `bwrap` off `PATH` and do not set `allow_unsandboxed`; a test claim is then
   UNVERIFIABLE and nothing is started.
 - Setup: [set up once](../../labs/_runner/README.md)
 

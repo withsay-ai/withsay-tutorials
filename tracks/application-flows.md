@@ -14,13 +14,13 @@ lesson keeps one unrelated current fact as a control. Without the toolchain, sta
 | [Trace a memo to its chunks](../lessons/application-flows.rag.memo-derivatives/README.md) | advanced | derivatives |
 | [Hold a repeated pricing claim](../lessons/application-flows.openai-agents.repeated-claim/README.md) | intermediate | writes |
 | [Review instructions and memory](../lessons/application-flows.claude.retained-context/README.md) | intermediate | sessions |
-| [Inspect a request rewrite](../lessons/application-flows.adk.request-rewrite/README.md) | intermediate | a known defect |
+| [Inspect a request rewrite](../lessons/application-flows.adk.request-rewrite/README.md) | intermediate | write tools |
 | [Check graph regeneration](../lessons/application-flows.graphiti.regeneration/README.md) | advanced | rebuilds |
-| [Coordinate multiple scopes](../lessons/application-flows.mem0-ts.interrupted-scope/README.md) | advanced | a known defect |
+| [Coordinate multiple scopes](../lessons/application-flows.mem0-ts.interrupted-scope/README.md) | advanced | lost replies |
 
-Two lessons reproduce defects. An adapter's `write_tools` check ignores withdrawal holds (request rewrite), and
-restore can answer `restored` while a store still holds a placeholder (multiple scopes). Read their warnings before
-using a write tool or more than one store.
+Read two limits before using a write tool or more than one store. An adapter's `write_tools` check covers only the
+tools you list and matches only your markers, so a reworded text passes (request rewrite). A store write whose reply is
+lost is `unknown`, and `restore` leaves it alone until you `reconcile` (multiple scopes).
 
 ## Review question
 
@@ -32,8 +32,8 @@ Connect one agent and two storage surfaces, then withdraw one retired claim. Rep
 4. exactly what users saw.
 
 A complete answer names all four. For example, after "Coordinate multiple scopes": the claim survives in Mem0
-history rows, which were not reached; recovery is the withholding id, the operation id and your own copy of each
-value; a named person reads the failed scope; and no user saw an answer, because the lab has none.
+history rows, which were not reached; recovery is the withholding id and the operation id, with `reconcile` before
+`restore`; a named person follows up the `unknown` scope; and no user saw an answer, because the lab has none.
 
 ## All lessons in this track
 
@@ -44,8 +44,8 @@ value; a named person reads the failed scope; and no user saw an answer, because
 | I21 | [Remove a clause from a template](../lessons/application-flows.prompt.rendered-copy/README.md) | intermediate | python | runnable | [Withdraw and restore a local note](../lessons/withdrawal.local-note/README.md) | [Trace a memo to its chunks](../lessons/application-flows.rag.memo-derivatives/README.md) | none |
 | I22 | [Hold a repeated pricing claim](../lessons/application-flows.openai-agents.repeated-claim/README.md) | intermediate | python | runnable | [Withdraw and restore a local note](../lessons/withdrawal.local-note/README.md) | [Review instructions and memory](../lessons/application-flows.claude.retained-context/README.md) | google-adk: [Inspect a request rewrite](../lessons/application-flows.adk.request-rewrite/README.md) |
 | I23 | [Review instructions and memory](../lessons/application-flows.claude.retained-context/README.md) | intermediate | python | runnable | [Withdraw and restore a local note](../lessons/withdrawal.local-note/README.md) | [Inspect a request rewrite](../lessons/application-flows.adk.request-rewrite/README.md) | none |
-| I24 | [Inspect a request rewrite](../lessons/application-flows.adk.request-rewrite/README.md) | intermediate | python | known defect | [Withdraw and restore a local note](../lessons/withdrawal.local-note/README.md) | [Check graph regeneration](../lessons/application-flows.graphiti.regeneration/README.md) | openai-agents: [Hold a repeated pricing claim](../lessons/application-flows.openai-agents.repeated-claim/README.md) |
+| I24 | [Inspect a request rewrite](../lessons/application-flows.adk.request-rewrite/README.md) | intermediate | python | runnable | [Withdraw and restore a local note](../lessons/withdrawal.local-note/README.md) | [Check graph regeneration](../lessons/application-flows.graphiti.regeneration/README.md) | openai-agents: [Hold a repeated pricing claim](../lessons/application-flows.openai-agents.repeated-claim/README.md) |
 | A10 | [Trace a memo to its chunks](../lessons/application-flows.rag.memo-derivatives/README.md) | advanced | python | runnable | [Withdraw and restore a local note](../lessons/withdrawal.local-note/README.md) | [Hold a repeated pricing claim](../lessons/application-flows.openai-agents.repeated-claim/README.md) | none |
 | A11 | [Check graph regeneration](../lessons/application-flows.graphiti.regeneration/README.md) | advanced | python | runnable | [Withdraw and restore a local note](../lessons/withdrawal.local-note/README.md) | [Coordinate multiple scopes](../lessons/application-flows.mem0-ts.interrupted-scope/README.md) | none |
-| A12 | [Coordinate multiple scopes](../lessons/application-flows.mem0-ts.interrupted-scope/README.md) | advanced | typescript | known defect | [Withdraw and restore a local note](../lessons/withdrawal.local-note/README.md) | [Recover after a lost reply and overlapping withdrawals](../lessons/withdrawal.recovery.lost-reply-and-overlap/README.md) | none |
+| A12 | [Coordinate multiple scopes](../lessons/application-flows.mem0-ts.interrupted-scope/README.md) | advanced | typescript | runnable | [Withdraw and restore a local note](../lessons/withdrawal.local-note/README.md) | [Recover after a lost reply and overlapping withdrawals](../lessons/withdrawal.recovery.lost-reply-and-overlap/README.md) | none |
 | A17 | [Write an adapter for your own store](../lessons/application-flows.custom-adapter/README.md) | advanced | python | runnable | [Withdraw and restore a local note](../lessons/withdrawal.local-note/README.md) | [Stop the wrong cancellation](../lessons/actions.protected.wrong-target/README.md) | none |

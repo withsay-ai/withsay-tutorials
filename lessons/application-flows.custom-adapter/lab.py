@@ -65,15 +65,19 @@ class Adapter:
         return unlearn.Scan(items, complete=True)
 
     def remove(self, action):
-        status = self.provider.update(action.locator, action.placeholder)
+        status = self.provider.update(action.locator, action.placeholder)  # a lost reply raises: unknown
         if status == 409:
             return unlearn.Outcome("failed", why="rejected by the provider")
         if status == 202 and TRUSTING:
             return unlearn.Outcome("applied")  # the mistake: a promise reported as done
         readback = self.provider.items[action.locator]
         if readback != action.placeholder:
-            return unlearn.Outcome("failed", readback=readback, why="accepted, not confirmed")
+            return unlearn.Outcome("unknown", readback=readback, why="accepted, not confirmed")
         return unlearn.Outcome("applied", readback=readback)
+
+    def read(self, action):
+        """What the store holds now, for `reconcile`."""
+        return unlearn.Read(True, self.provider.items[action.locator])
 
     def restore(self, action, original):
         self.provider.update(action.locator, original.text)
@@ -98,11 +102,25 @@ def run_case(case):
         def verify():
             return unlearn.verify(client, applied.id, [adapter], queries=[DATA["query"]]).status
 
+        def show():
+            return unlearn.show(client, applied.id).state
+
+        def reconcile():
+            before = provider.writes
+            settled = unlearn.reconcile(client, applied.id, [adapter])
+            return f"reconcile={settled.status} new-writes={provider.writes - before}"
+
+        def restore():
+            try:
+                restored = unlearn.restore(client, applied.id, [adapter])
+            except WithsayError:
+                return "restore=refused"
+            return f"restore={restored.status} kept={provider.kept()}"
+
         if name == "duplicate-retry":
             retry = unlearn.apply(client, plan, [adapter], operation_id="op-1")
-            state = unlearn.show(client, applied.id).state
             return [f"{name:<16} apply={applied.status} retry={retry.status} replayed={yes(retry.replayed)} "
-                    f"provider-writes={provider.writes} show={state}"]  # fmt: skip
+                    f"provider-writes={provider.writes} show={show()}"]  # fmt: skip
         if name == "delayed-index":
             before = verify()
             provider.reindex()
@@ -112,12 +130,17 @@ def run_case(case):
         states = ",".join(a["state"] for a in applied.acted + applied.looked_at)
         rows = [f"{name:<16} apply={applied.status} actions={states} kept={provider.kept()} verify={verify()}"]
         if name == "completed":
-            restored = unlearn.restore(client, applied.id, [adapter])
-            rows.append(f"{'':<16} restore={restored.status} kept={provider.kept()}")
+            rows.append(f"{'':<16} {restore()}")
         if name == "accepted":
+            rows.append(f"{'':<16} at once: {reconcile()}")
             provider.finish()
-            state = unlearn.show(client, applied.id).state
-            rows.append(f"{'':<16} later, provider finishes: kept={provider.kept()} show={state}")
+            rows.append(f"{'':<16} later, provider finishes: kept={provider.kept()} show={show()}")
+            rows.append(f"{'':<16} {reconcile()} show={show()}")
+        if name == "lost-reply":
+            rows.append(f"{'':<16} before reconcile: {restore()}")
+            rows.append(f"{'':<16} {reconcile()}")
+            rows.append(f"{'':<16} {restore()}")  # its replies are lost too
+            rows.append(f"{'':<16} {reconcile()}")
         return rows
 
 
@@ -177,6 +200,6 @@ if __name__ == "__main__":
         print(f"== {language}")
         print("\n".join(rows))
     print("== unsupported by this adapter")
-    print("delete, vector column, a route marked complete, reconcile after a lost reply")
+    print("delete, vector column, a route marked complete")
     assert python == typescript, "the two languages disagree"
     print("python and typescript rows: identical")

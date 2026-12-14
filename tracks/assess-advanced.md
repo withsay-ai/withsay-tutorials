@@ -28,14 +28,14 @@ The lessons run the bench's smoke gates only: three claims and one file. That ca
 promotion decision, run the full profile as the [bench's instructions][bench] describe, and say which gates passed and
 with what denominators.
 
-[bench]: https://github.com/withsay-ai/withsay-bench/blob/9033e8054005a18c72ac5de3a579bd1d747241c0/README.md
+[bench]: https://github.com/withsay-ai/withsay-bench/blob/9468329ec1ae7809edca7b93999afc7925267198/README.md
 
 <details><summary>A complete answer names</summary>
 
 - **Scope:** which destinations were recovered, which stayed open, who follows up, and what was never tested.
 - **Controls:** the unrelated fact that stayed in place on each route you checked.
-- **Read, do not trust the status:** at this core a lost reply leaves `failed` on record while the store holds the
-  placeholder, and restoring one of two overlapping withholdings can put back text the other covers.
+- **Read, do not trust the status:** a lost reply leaves `unknown` on record while the store holds the placeholder,
+  until `reconcile` reads it. Restoring one of two overlapping withholdings answers `released` and puts nothing back.
 - **Decision:** what evidence you hold, what you lack, and why that is enough to promote or a reason not to.
 
 </details>

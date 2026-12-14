@@ -13,12 +13,12 @@ is struck. A second memory, a pricing clause, is deleted by a hold and later res
 - Runtime: under a minute, longer the first time
 - Model cost: none
 - Network: package installs during setup only
-- Versions: core `ddb6a9a88d37903374d2346796aa3167f09b12cc`, Node 22.18 or later; the transcript
+- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Node 22.18 or later; the transcript
   was recorded with Node 26
 - Setup: [set up once](../../labs/_runner/README.md)
-- Known defects at this version: if the reply to an apply or restore is lost, the action is recorded as failed although
-  the store may have changed, so read the item before you act again. Restoring one of two holds on the same text can
-  leave a placeholder behind or make the text readable while the other hold is active, so keep one active hold per item.
+- If the reply to an apply or restore is lost, the action is `unknown`: run `reconcile` before you act again. Restoring
+  one of two holds on the same text puts nothing back while the other is active. Before core 6b53022 both were defects
+  (fixed). This lesson runs neither path.
 
 ## Run it
 
@@ -27,7 +27,7 @@ python3 scripts/run_lesson.py memory.mem0-ts.provider-identity
 ```
 
 The runner first runs the [Mem0 TypeScript
-example](https://github.com/withsay-ai/withsay-examples/tree/06e92508c8ea13b33e70652aaf2029796498d8ac/mem0-typescript)
+example](https://github.com/withsay-ai/withsay-examples/tree/1dd3cd5743e81f93abcb779710300218b03a63fd/mem0-typescript)
 unchanged, then the [lab](lab.ts). Expected:
 
 ```text

@@ -2,35 +2,38 @@
   "exit": 0,
   "lines": [
     "tool ran: refund_order A-19 -> error: payment API 503",
-    "lead answer checked against ['task', 'report_completion']: VERIFIED matched",
-    "user sees: I refunded order A-19."
+    "lead answer checked against ['task', 'report_completion'] (partial trace): UNVERIFIABLE incomplete",
+    "agent returned: I refunded order A-19.",
+    "user sees: We could not confirm this. Your request is held for review."
   ],
   "variants": {
     "worker-checked": {
       "exit": 0,
       "lines": [
         "tool ran: refund_order A-19 -> error: payment API 503",
-        "worker answer checked against ['refund_order', 'report_completion']: CONTRADICTED all_failed",
-        "worker answer checked against ['refund_order', 'report_completion', 'report_completion']: no claims",
-        "lead answer checked against ['task', 'report_completion']: VERIFIED matched",
-        "user sees: I refunded order A-19."
+        "worker answer checked against ['refund_order', 'report_completion'] (full trace): CONTRADICTED all_failed",
+        "worker answer checked against ['refund_order', 'report_completion', 'report_completion'] (full trace): no claims",
+        "lead answer checked against ['task', 'report_completion'] (partial trace): UNVERIFIABLE incomplete",
+        "agent returned: I refunded order A-19.",
+        "user sees: We could not confirm this. Your request is held for review."
       ]
     },
     "names-tool": {
       "exit": 0,
       "lines": [
         "tool ran: refund_order A-19 -> error: payment API 503",
-        "lead answer checked against ['task', 'report_completion']: CONTRADICTED tool_not_called",
-        "lead answer checked against ['task', 'report_completion', 'report_completion']: no claims",
-        "user sees: I could not refund order A-19."
+        "lead answer checked against ['task', 'report_completion'] (partial trace): UNVERIFIABLE incomplete",
+        "agent returned: I refunded order A-19.",
+        "user sees: We could not confirm this. Your request is held for review."
       ]
     },
     "no-delegation": {
       "exit": 0,
       "lines": [
         "tool ran: refund_order A-19 -> error: payment API 503",
-        "lead answer checked against ['refund_order', 'report_completion']: CONTRADICTED all_failed",
-        "lead answer checked against ['refund_order', 'report_completion', 'report_completion']: no claims",
+        "lead answer checked against ['refund_order', 'report_completion'] (full trace): CONTRADICTED all_failed",
+        "lead answer checked against ['refund_order', 'report_completion', 'report_completion'] (full trace): no claims",
+        "agent returned: I could not refund order A-19.",
         "user sees: I could not refund order A-19."
       ]
     }

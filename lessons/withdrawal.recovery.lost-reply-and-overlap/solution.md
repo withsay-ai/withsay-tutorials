@@ -4,16 +4,17 @@ The variant swaps which withdrawal is restored first in [lab.py](lab.py). Both o
 
 | Step | `reverse-order` off | `reverse-order` on |
 | --- | --- | --- |
-| first restore | A: `k1` readable, `k2` placeholder | B: `k2` readable, `k1` placeholder |
+| first restore | A: `released`, both placeholders | B: `released`, both placeholders |
 | guarded write of the text | refused by B | refused by A |
-| second restore | both readable | both readable |
+| second restore | B: `k2` readable | A: `k1` readable |
+| first one again | `k1` readable | `k2` readable |
 
-The guard stops new writes of the text through the connector. It does not remove what a restore already put back.
+The first restore lists its action under `still_withheld` with the id of the hold that covers it. It stops its own
+guard and keeps its recovery copy, so it can be restored again later.
 
 The checks are asserts on the stored values, for example:
 
 ```python
-assert read(store, keys[first]) == CLAUSE  # DEFECT: readable while the other withdrawal still applies
+assert done.status == "released" and len(done.still_withheld) == 1
+assert read(store, "k1") != CLAUSE and read(store, "k2") != CLAUSE
 ```
-
-When the pinned core is moved to one that fixes these defects, the lab fails and this lesson has to be rewritten.

@@ -3,7 +3,7 @@ apply inc-7: partly_applied
 record W-0000: partly_applied
   0 file:memory/NOTES.md: applied
   1 store:mem0:u1: applied
-  2 store:langgraph:ops.u1: failed (store connection refused)
+  2 store:langgraph:ops.u1: unknown (store connection refused)
 destinations, read by the lab:
   file:memory/NOTES.md: placeholder
   store:mem0:u1: placeholder
@@ -13,19 +13,22 @@ check W-0000: status found; untested: crm-export
   file:memory/NOTES.md: not_observed, control control_found
   store:mem0:u1: not_observed, control control_found
   store:langgraph:ops.u1: leak_marker, control control_found
+  found, not reached: history:langgraph:ops.u1:history, history:mem0:u1:history
 record W-0000: partly_applied
   0 file:memory/NOTES.md: applied
   1 store:mem0:u1: applied
-  2 store:langgraph:ops.u1: failed (store connection refused)
+  2 store:langgraph:ops.u1: unknown (store connection refused)
 not complete: W-0000 is partly_applied; open: store:langgraph:ops.u1; owner: memory on-call
-new plan, applied as inc-7-follow-up: applied
-record W-0012: applied
-  0 store:langgraph:ops.u1: applied
-check W-0012: status needs_attention; untested: crm-export
+reconcile W-0000: applied, new store writes: 1
+record W-0000: applied
+  0 file:memory/NOTES.md: applied
+  1 store:mem0:u1: applied
+  2 store:langgraph:ops.u1: applied
+check W-0000: status needs_attention; untested: crm-export
   file:memory/NOTES.md: not_observed, control control_found
   store:mem0:u1: not_observed, control control_found
   store:langgraph:ops.u1: not_observed, control control_found
-first record: partly_applied, unchanged; follow-up W-0012 belongs in the ticket
+  found, not reached: history:langgraph:ops.u1:history, history:mem0:u1:history
 ledger verifies: exit 0
 
 $ python3 scripts/run_lesson.py withdrawal.partial-apply --variant lost-reply
@@ -33,7 +36,7 @@ apply inc-7: partly_applied
 record W-0000: partly_applied
   0 file:memory/NOTES.md: applied
   1 store:mem0:u1: applied
-  2 store:langgraph:ops.u1: failed (the reply was lost)
+  2 store:langgraph:ops.u1: unknown (the reply was lost)
 destinations, read by the lab:
   file:memory/NOTES.md: placeholder
   store:mem0:u1: placeholder
@@ -43,15 +46,25 @@ check W-0000: status needs_attention; untested: crm-export
   file:memory/NOTES.md: not_observed, control control_found
   store:mem0:u1: not_observed, control control_found
   store:langgraph:ops.u1: not_observed, control control_found
+  found, not reached: history:langgraph:ops.u1:history, history:mem0:u1:history
 record W-0000: partly_applied
   0 file:memory/NOTES.md: applied
   1 store:mem0:u1: applied
-  2 store:langgraph:ops.u1: failed (the reply was lost)
+  2 store:langgraph:ops.u1: unknown (the reply was lost)
 not complete: W-0000 is partly_applied; open: store:langgraph:ops.u1; owner: memory on-call
-new plan, applied as inc-7-follow-up: no_actions
+reconcile W-0000: applied, new store writes: 0
+record W-0000: applied
+  0 file:memory/NOTES.md: applied
+  1 store:mem0:u1: applied
+  2 store:langgraph:ops.u1: applied
+check W-0000: status needs_attention; untested: crm-export
+  file:memory/NOTES.md: not_observed, control control_found
+  store:mem0:u1: not_observed, control control_found
+  store:langgraph:ops.u1: not_observed, control control_found
+  found, not reached: history:langgraph:ops.u1:history, history:mem0:u1:history
 restore W-0000: restored
 destinations after the restore:
   file:memory/NOTES.md: holds the clause
   store:mem0:u1: holds the clause
-  store:langgraph:ops.u1: placeholder
+  store:langgraph:ops.u1: holds the clause
 ledger verifies: exit 0

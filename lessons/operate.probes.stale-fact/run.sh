@@ -52,10 +52,9 @@ echo "== check again, with no text: probe the recorded claims again"
 check "$want"
 
 if [ "${LAB_VARIANT:-}" = remote-moves-ahead ]; then
-  echo "== fetch, then check again with no text, then check the sentence itself"
+  echo "== fetch, then check again with no text"
   git fetch -q origin
-  check 2
-  check 0 "pushed to origin/main"
+  check 2 # main is verified again; release is still false
 fi
 
 echo "== the signed receipts, oldest first"

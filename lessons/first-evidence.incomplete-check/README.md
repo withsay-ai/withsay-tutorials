@@ -12,7 +12,7 @@ changed. The agent now tries to write the clause to memory.
 - Runtime: under a minute
 - Model cost: none
 - Network: package installs during setup only
-- Versions: core `ddb6a9a88d37903374d2346796aa3167f09b12cc`, Python 3.12
+- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12
 - Setup: [set up once](../../labs/_runner/README.md)
 
 ## Run it
@@ -42,9 +42,10 @@ only the hits, so there a cut check and a clean one look the same.
 A common wrong reading: "0 hits" does not mean the text is clean. With `complete false`, it means the check could not
 say. Read the reason before you retry: here a retry helps only after the salt file is back.
 
-Here "retry" means check and write again. It is not `restore`: nothing withheld is put back. This pinned version has
-known defects when a reply is lost during an unlearn operation, and when two withholdings overlap. This lesson does
-neither; do not treat it as a test of those paths.
+Here "retry" means check and write again. It is not `restore`: nothing withheld is put back. This lesson tries neither
+a lost reply during an unlearn operation nor two overlapping withholdings.
+[Recover after a lost reply and overlapping
+withdrawals](../withdrawal.recovery.lost-reply-and-overlap/README.md) tries both, with a LangGraph Store.
 
 ## Change one thing
 

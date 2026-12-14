@@ -12,7 +12,7 @@ cannot match a withheld pricing clause, and a memory write holds that clause.
 - Runtime: under a minute
 - Model cost: none
 - Network: package installs during setup only
-- Versions: core `ddb6a9a88d37903374d2346796aa3167f09b12cc`, Node 22
+- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Node 22
 - Setup: [set up once](../../labs/_runner/README.md)
 
 ## Run it
@@ -40,8 +40,9 @@ The field that explains the result: the error's class and `code`. `incomplete_ch
 A common wrong reading: `strict: true` does not mean "only checked writes". It re-raises daemon errors, and here the
 daemon answered.
 
-This pinned version has known defects when a reply is lost during an unlearn operation, and when two withholdings
-overlap. This lesson does neither; do not treat it as a test of those paths.
+This lesson tries neither a lost reply during an unlearn operation nor two overlapping withholdings. [Recover after a
+lost reply and overlapping withdrawals](../withdrawal.recovery.lost-reply-and-overlap/README.md) tries both, in Python
+with a LangGraph Store.
 
 ## Change one thing
 

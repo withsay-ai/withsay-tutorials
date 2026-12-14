@@ -36,7 +36,7 @@
       "path": "site/content/docs/memory/index.mdx"
     }
   ],
-  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
   "backend": "fixture",
   "network": "setup-only",
   "model_cost": "none",
@@ -52,7 +52,8 @@
     "accepted_apply": "partly_applied",
     "lost_reply_apply": "partly_applied",
     "daemon_down": "hold",
-    "languages": "identical"
+    "languages": "identical",
+    "lost_reply_after_reconcile": "applied"
   },
   "variants": [
     {
@@ -70,7 +71,7 @@
   "route": "/learn/application-flows/custom-adapter",
   "exclusions": [
     "The provider is a few lines in memory. No real memory product or network is involved.",
-    "The pinned core has no unknown state and no reconcile: after a lost reply the hold stays partly applied.",
+    "The lab never declares an outcome by hand; the made-up store can always be read.",
     "The adapter cannot delete, has no vector column and never marks a search route complete.",
     "The daemon records what the adapter reports. It does not read the provider."
   ],

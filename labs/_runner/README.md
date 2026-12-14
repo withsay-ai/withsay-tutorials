@@ -8,7 +8,7 @@ Python 3.12 and [uv](https://docs.astral.sh/uv/). TypeScript lessons also need N
 
 ```sh
 git clone --recurse-submodules https://github.com/withsay-ai/withsay.git
-git -C withsay checkout --detach ddb6a9a88d37903374d2346796aa3167f09b12cc
+git -C withsay checkout --detach 6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3
 git -C withsay submodule update --init --recursive
 (cd withsay && cargo build --locked -p withsay-cli)
 export WITHSAY_CORE="$PWD/withsay"

@@ -52,12 +52,16 @@ class Adapter implements unlearn.Connector {
     return { items: Object.entries(this.provider.items).map(([id, text]) => ({ id, text })), complete: true };
   }
   async remove(action: unlearn.Pending): Promise<unlearn.Outcome> {
-    const status = this.provider.update(action.locator, action.placeholder!);
+    const status = this.provider.update(action.locator, action.placeholder!); // a lost reply throws: unknown
     if (status === 409) return { state: 'failed', why: 'rejected by the provider' };
     if (status === 202 && TRUSTING) return { state: 'applied' }; // the mistake: a promise reported as done
     const readback = this.provider.items[action.locator]!;
-    if (readback !== action.placeholder) return { state: 'failed', readback, why: 'accepted, not confirmed' };
+    if (readback !== action.placeholder) return { state: 'unknown', readback, why: 'accepted, not confirmed' };
     return { state: 'applied', readback };
+  }
+  /** What the store holds now, for `reconcile`. */
+  async read(action: unlearn.Pending): Promise<unlearn.Read> {
+    return { present: true, text: this.provider.items[action.locator]! };
   }
   async restore(action: unlearn.Pending, original: unlearn.Original): Promise<unlearn.Outcome> {
     this.provider.update(action.locator, original.text);
@@ -86,6 +90,21 @@ async function runCase(spec: { name: string; replies: Record<string, string> }):
     const verify = async () => (await unlearn.verify(client, applied.id, { connectors: [adapter], queries: [DATA.query] })).status;
     const state = async () => ((await unlearn.show(client, applied.id)) as unlearn.Manifest).state;
 
+    const reconcile = async () => {
+      const before = provider.writes;
+      const settled = await unlearn.reconcile(client, applied.id, [adapter]);
+      return `reconcile=${settled.status} new-writes=${provider.writes - before}`;
+    };
+    const restore = async () => {
+      try {
+        const restored = await unlearn.restore(client, applied.id, { connectors: [adapter] });
+        return `restore=${restored.status} kept=${provider.kept()}`;
+      } catch (e) {
+        if (!(e instanceof WithsayError)) throw e;
+        return 'restore=refused';
+      }
+    };
+
     if (name === 'duplicate-retry') {
       const retry = await unlearn.apply(client, plan, [adapter], { operationId: 'op-1' });
       return [`${label(name)} apply=${applied.status} retry=${retry.status} replayed=${yes(retry.replayed)} provider-writes=${provider.writes} show=${await state()}`];
@@ -99,13 +118,18 @@ async function runCase(spec: { name: string; replies: Record<string, string> }):
     provider.reindex();
     const states = [...applied.acted, ...applied.lookedAt].map((a) => a.state).join(',');
     const rows = [`${label(name)} apply=${applied.status} actions=${states} kept=${provider.kept()} verify=${await verify()}`];
-    if (name === 'completed') {
-      const restored = await unlearn.restore(client, applied.id, { connectors: [adapter] });
-      rows.push(`${label('')} restore=${restored.status} kept=${provider.kept()}`);
-    }
+    if (name === 'completed') rows.push(`${label('')} ${await restore()}`);
     if (name === 'accepted') {
+      rows.push(`${label('')} at once: ${await reconcile()}`);
       provider.finish();
       rows.push(`${label('')} later, provider finishes: kept=${provider.kept()} show=${await state()}`);
+      rows.push(`${label('')} ${await reconcile()} show=${await state()}`);
+    }
+    if (name === 'lost-reply') {
+      rows.push(`${label('')} before reconcile: ${await restore()}`);
+      rows.push(`${label('')} ${await reconcile()}`);
+      rows.push(`${label('')} ${await restore()}`); // its replies are lost too
+      rows.push(`${label('')} ${await reconcile()}`);
     }
     return rows;
   } finally {

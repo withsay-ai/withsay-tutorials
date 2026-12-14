@@ -31,7 +31,7 @@
         "path": "clients/python/src/withsay/openai_agents.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -123,7 +123,7 @@
         "path": "clients/typescript/src/protected.ts"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -212,7 +212,7 @@
         "path": "clients/typescript/src/claude-agent-sdk.ts"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -291,7 +291,7 @@
         "path": "clients/python/src/withsay/claude_agent_sdk.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -380,7 +380,7 @@
         "path": "clients/python/src/withsay/adk.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -468,7 +468,7 @@
         "path": "clients/python/src/withsay/langchain.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -567,7 +567,7 @@
         "path": "clients/typescript/src/langchain.ts"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -668,13 +668,13 @@
         "path": "site/content/docs/frameworks/google-adk.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
     "runtime": "under-a-minute",
     "duration_min": 20,
-    "status": "known-defect",
+    "status": "runnable",
     "run": {
       "cmd": "python3 scripts/run_lesson.py application-flows.adk.request-rewrite",
       "cwd": "."
@@ -697,7 +697,7 @@
         "name": "write-tool-listed",
         "change": "The write tool and its text argument are named to the plugin.",
         "expected": {
-          "write_tool_sent_claim": true
+          "write_tool_sent_claim": false
         }
       },
       {
@@ -713,15 +713,13 @@
     "exclusions": [
       "The model is scripted. Hosted model tools and earlier model calls are not reached.",
       "The session's stored events keep their text; only the copy sent to the model is rewritten.",
-      "`write_tools` compares with struck claims, not with withheld subjects, at this core version."
+      "`write_tools` refuses the markers of a withholding, so a reworded text passes; only the first of `write_args` in a call is checked."
     ],
     "owner": "tutorials maintainers",
     "next": "application-flows.graphiti.regeneration",
     "switch": {
       "openai-agents": "application-flows.openai-agents.repeated-claim"
     },
-    "affected_versions": "Core ddb6a9a88d37903374d2346796aa3167f09b12cc",
-    "safe_alternative": "Write memory through a guarded connector.",
     "last_run": "2026-12-13"
   },
   {
@@ -756,7 +754,7 @@
         "path": "site/content/docs/frameworks/claude-agent-sdk.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -839,7 +837,7 @@
         "path": "site/content/docs/memory/index.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -855,7 +853,8 @@
       "accepted_apply": "partly_applied",
       "lost_reply_apply": "partly_applied",
       "daemon_down": "hold",
-      "languages": "identical"
+      "languages": "identical",
+      "lost_reply_after_reconcile": "applied"
     },
     "variants": [
       {
@@ -873,7 +872,7 @@
     "route": "/learn/application-flows/custom-adapter",
     "exclusions": [
       "The provider is a few lines in memory. No real memory product or network is involved.",
-      "The pinned core has no unknown state and no reconcile: after a lost reply the hold stays partly applied.",
+      "The lab never declares an outcome by hand; the made-up store can always be read.",
       "The adapter cannot delete, has no vector column and never marks a search route complete.",
       "The daemon records what the adapter reports. It does not read the provider."
     ],
@@ -912,7 +911,7 @@
         "path": "site/content/docs/memory/graphiti.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -974,7 +973,7 @@
     ],
     "framework": "mem0",
     "language": "typescript",
-    "enforcement": "At each store write. A write whose reply is lost is not looked at again.",
+    "enforcement": "At each store write. An interrupted write is `unknown` until `reconcile` reads the item.",
     "example": "unlearn-mem0-typescript",
     "source": [
       {
@@ -994,13 +993,13 @@
         "path": "site/content/docs/memory/mem0.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
     "runtime": "minutes",
     "duration_min": 30,
-    "status": "known-defect",
+    "status": "runnable",
     "run": {
       "cmd": "python3 scripts/run_lesson.py application-flows.mem0-ts.interrupted-scope",
       "cwd": "."
@@ -1008,16 +1007,17 @@
     "expected": {
       "exit": 0,
       "apply": "partly_applied",
-      "interrupted_scope_state": "failed",
-      "store_holds_placeholder_after_restore": true
+      "interrupted_scope_state": "unknown",
+      "first_restore": "partly_restored",
+      "after_reconcile": "restored"
     },
     "variants": [
       {
         "name": "lost-before-write",
         "change": "The connection drops before the write lands.",
         "expected": {
-          "interrupted_scope_state": "failed",
-          "store_holds_placeholder_after_restore": false
+          "interrupted_scope_state": "unknown",
+          "reconcile_writes": 1
         }
       },
       {
@@ -1033,12 +1033,10 @@
     "route": "/learn/application-flows/mem0-ts/interrupted-scope",
     "exclusions": [
       "The memory is a fixture with the Mem0 calls the connector uses. No live Mem0 store is tested.",
-      "No reconcile step exists at this core version, so no retry after reconciliation is shown.",
+      "No outcome is declared by hand; the fixture item can always be read.",
       "Mem0 history rows keep the old text and are not reached."
     ],
     "owner": "tutorials maintainers",
-    "affected_versions": "Core ddb6a9a88d37903374d2346796aa3167f09b12cc (F01, lost reply). Other commits not run.",
-    "safe_alternative": "Keep your own copy of each value before apply. If the record lists a failed store action, read that item yourself, whatever restore answers; if it holds a placeholder, put your copy back when you restore.",
     "last_run": "2026-12-13",
     "next": "withdrawal.recovery.lost-reply-and-overlap"
   },
@@ -1074,7 +1072,7 @@
         "path": "site/content/docs/frameworks/openai-agents.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -1161,7 +1159,7 @@
         "path": "site/content/docs/guides/prompt-app.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -1240,7 +1238,7 @@
         "path": "site/content/docs/guides/rag.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -1320,7 +1318,7 @@
         "path": "design/lineage.md"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -1381,7 +1379,7 @@
         "path": "clients/python/src/withsay/mem0.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -1455,7 +1453,7 @@
         "path": "clients/typescript/src/strike.ts"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -1525,7 +1523,7 @@
         "path": "site/content/docs/first-receipt.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "none",
     "model_cost": "none",
@@ -1593,7 +1591,7 @@
         "path": "clients/typescript/src/index.ts"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -1661,7 +1659,7 @@
         "path": "clients/python/src/withsay/client.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -1739,7 +1737,7 @@
         "path": "crates/withsay-tier0/src/lib.rs"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -1813,7 +1811,7 @@
         "path": "clients/python/src/withsay/graphiti.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -1894,7 +1892,7 @@
         "path": "clients/python/src/withsay/langgraph_store.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -1964,7 +1962,7 @@
         "path": "clients/typescript/src/unlearn.ts"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -2004,7 +2002,7 @@
     "exclusions": [
       "The store is an in-file fake; no live or open-source Mem0 store was run, and real filter rules may differ.",
       "Mem0 offers no conditional write here: an edit that lands between the connector's read and its delete is lost.",
-      "Lost replies and overlapping holds are not exercised; the pinned version has known defects in both."
+      "Lost replies and overlapping holds are not exercised."
     ],
     "owner": "tutorials maintainers",
     "last_run": "2026-12-13"
@@ -2037,7 +2035,7 @@
         "path": "clients/python/src/withsay/mem0.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -2117,7 +2115,7 @@
         "path": "clients/python/src/withsay/unlearn.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -2157,7 +2155,7 @@
       "The store is an in-memory fake; no live or open-source Mem0 store was run.",
       "A paraphrase without the tag is not detected, and no result here shows that no such copy exists.",
       "Mem0 offers no conditional write here: an edit that lands between the connector's read and its write is lost.",
-      "Lost replies and overlapping holds are not exercised; the pinned version has known defects in both."
+      "Lost replies and overlapping holds are not exercised."
     ],
     "owner": "tutorials maintainers",
     "last_run": "2026-12-13"
@@ -2191,7 +2189,7 @@
         "path": "clients/python/src/withsay/mem0.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -2230,7 +2228,7 @@
     "route": "/learn/memory/mem0/two-corrections",
     "exclusions": [
       "The store is an in-memory fake; no live or open-source Mem0 store was run.",
-      "These are two corrections rendered on one memory, not two unlearn holds; overlapping holds behave differently and have a known defect.",
+      "These are two corrections rendered on one memory, not two unlearn holds; overlapping holds are not exercised.",
       "Mem0 offers no conditional write here: an edit that lands between the connector's read and its write is lost."
     ],
     "owner": "tutorials maintainers",
@@ -2264,7 +2262,7 @@
         "path": "clients/python/src/withsay/pgvector.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -2340,7 +2338,7 @@
         "path": "README.md"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -2413,7 +2411,7 @@
         "path": "site/content/docs/managed.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "none",
     "model_cost": "none",
@@ -2486,7 +2484,7 @@
         "path": "site/content/docs/limitations.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "none",
     "model_cost": "none",
@@ -2561,7 +2559,7 @@
         "path": "site/content/docs/ledger.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "none",
     "model_cost": "none",
@@ -2636,7 +2634,7 @@
         "path": "site/content/docs/concepts/verdicts.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "none",
     "model_cost": "none",
@@ -2644,7 +2642,7 @@
     "duration_min": 20,
     "status": "known-defect",
     "affected_versions": "core ddb6a9a88d37903374d2346796aa3167f09b12cc, on Linux with procps-ng older than 4.0.5",
-    "safe_alternative": "On such a system keep bwrap off PATH and do not set allow_unsandboxed: a test claim is then UNVERIFIABLE and nothing is started. Run this lesson on macOS for the full result.",
+    "safe_alternative": "With that core on such a system, keep bwrap off PATH and do not set allow_unsandboxed: a test claim is then UNVERIFIABLE and nothing is started. The pinned core has the fix.",
     "run": {
       "cmd": "python3 scripts/run_lesson.py operate.probes.observed-state",
       "cwd": "."
@@ -2675,7 +2673,7 @@
       "A file probe shows that the file changed, not that the change is right.",
       "A test re-run covers the committed code and the tests the command ran, nothing else.",
       "The test probe needs sandbox-exec on macOS or bwrap on Linux.",
-      "On Linux with procps-ng older than 4.0.5 the pinned release ends all your processes after a sandboxed test; the lab does not run there."
+      "On Linux with procps-ng older than 4.0.5, core ddb6a9a ends all your processes after a sandboxed test; the pinned core has the fix."
     ],
     "owner": "tutorials maintainers",
     "last_run": "2026-12-13"
@@ -2714,7 +2712,7 @@
         "path": "site/content/docs/concepts/verdicts.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "none",
     "model_cost": "none",
@@ -2733,7 +2731,7 @@
         "STALE",
         "CONTRADICTED"
       ],
-      "errata": 1
+      "errata": 2
     },
     "variants": [
       {
@@ -2753,8 +2751,8 @@
     "next": "withdrawal.recovery.lost-reply-and-overlap",
     "route": "/learn/operate/probes/stale-fact",
     "exclusions": [
-      "A claim that stops being true gets no erratum, so a later session is not told about it.",
-      "check with no text re-probes only the last session's VERIFIED and CONTRADICTED claims, not STALE ones.",
+      "An erratum says \"was false on <date>\" also for a claim that was true and then changed; read the receipts.",
+      "A claim that is only STALE gets no erratum until a later re-probe decides it is CONTRADICTED.",
       "The git probe does not fetch."
     ],
     "owner": "tutorials maintainers",
@@ -2764,7 +2762,7 @@
     "id": "orchestration.delegation.failed-subtask",
     "code": "I11",
     "title": "Trace a delegated task",
-    "question": "A sub-agent's refund fails and both agents say it worked. Is the answer the user reads stopped?",
+    "question": "A sub-agent's refund fails and both agents say it worked. Is the answer the user reads stopped, and by what?",
     "track": "orchestration",
     "level": "intermediate",
     "requires": [
@@ -2778,7 +2776,7 @@
     ],
     "framework": "deepagents",
     "language": "python",
-    "enforcement": "At each agent's own answer, for the calls that agent made. The refund call is not stopped, and the lead agent does not see the calls of its sub-agent.",
+    "enforcement": "At each agent's own answer, for the calls that agent made. A claim about delegated work is UNVERIFIABLE; the middleware still releases the answer, and the lab's delivery step holds it. The refund call is not stopped.",
     "example": "deepagents-python",
     "source": [
       {
@@ -2790,21 +2788,22 @@
         "path": "clients/python/src/withsay/langchain.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
     "runtime": "under-a-minute",
     "duration_min": 25,
-    "status": "known-defect",
+    "status": "runnable",
     "run": {
       "cmd": "python3 scripts/run_lesson.py orchestration.delegation.failed-subtask",
       "cwd": "."
     },
     "expected": {
       "exit": 0,
-      "lead_verdict": "VERIFIED",
-      "answer_stopped": false
+      "lead_verdict": "UNVERIFIABLE",
+      "rule": "incomplete",
+      "answer_stopped": true
     },
     "variants": [
       {
@@ -2812,16 +2811,16 @@
         "change": "The sub-agent gets its own WithsayMiddleware.",
         "expected": {
           "worker_verdict": "CONTRADICTED",
-          "lead_verdict": "VERIFIED",
-          "answer_stopped": false
+          "lead_verdict": "UNVERIFIABLE",
+          "answer_stopped": true
         }
       },
       {
         "name": "names-tool",
         "change": "The lead's claim names refund_order, which only the sub-agent called.",
         "expected": {
-          "lead_verdict": "CONTRADICTED",
-          "rule": "tool_not_called",
+          "lead_verdict": "UNVERIFIABLE",
+          "rule": "incomplete",
           "answer_stopped": true
         }
       },
@@ -2838,15 +2837,13 @@
     "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
     "route": "/learn/orchestration/delegation/failed-subtask",
     "exclusions": [
-      "A VERIFIED verdict on a delegated claim shows that the task call succeeded, not that the refund did.",
+      "A claim about delegated work is UNVERIFIABLE whether or not the work succeeded. The lab's delivery step, not the middleware, holds the answer.",
       "The models are scripted, so how a real lead words its claim is not tested.",
       "Forked and asynchronous sub-agents are not tested."
     ],
     "owner": "tutorials maintainers",
     "next": "orchestration.mcp.report-gap",
-    "last_run": "2026-12-13",
-    "affected_versions": "core ddb6a9a88d37903374d2346796aa3167f09b12cc",
-    "safe_alternative": "Recommended, not demonstrated here: give the sub-agent its own WithsayMiddleware and send a success message only through protected delivery, decided on your own record of the refund call. The Deep Agents adapter has no protected delivery call at this core, and the sub-agent's middleware alone does not stop the false answer."
+    "last_run": "2026-12-13"
   },
   {
     "id": "orchestration.mcp.report-gap",
@@ -2873,7 +2870,7 @@
         "path": "mcp"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -2934,7 +2931,7 @@
         "path": "otel-python"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -3001,7 +2998,7 @@
         "path": "clients/python/src/withsay/client.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -3077,7 +3074,7 @@
         "path": "site/content/docs/concepts/unlearn.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -3164,7 +3161,7 @@
         "path": "clients/python/src/withsay/unlearn.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -3229,7 +3226,7 @@
         "path": "site/content/docs/concepts/unlearn.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -3304,7 +3301,7 @@
         "path": "site/content/docs/concepts/unlearn.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "none",
     "model_cost": "none",
@@ -3371,7 +3368,7 @@
         "path": "clients/python/src/withsay/unlearn.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -3445,7 +3442,7 @@
         "path": "site/content/docs/concepts/unlearn.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -3461,17 +3458,17 @@
       "apply": "partly_applied",
       "retry_store_writes": 0,
       "open_destination": "store:langgraph:ops.u1",
-      "follow_up": "applied"
+      "reconcile": "applied"
     },
     "variants": [
       {
         "name": "lost-reply",
         "change": "The second store writes, then its reply is lost.",
         "expected": {
-          "reported": "failed",
+          "reported": "unknown",
           "store_holds": "placeholder",
           "restore": "restored",
-          "store_after_restore": "placeholder"
+          "store_after_restore": "clause"
         }
       }
     ],
@@ -3480,7 +3477,7 @@
     "route": "/learn/withdrawal/partial-apply",
     "exclusions": [
       "The stores are in-memory fakes; nothing ran against a real Mem0 or LangGraph store.",
-      "The pinned core has no state for an unknown outcome and a retry does not send unfinished writes.",
+      "A retry with the same `operation_id` does not send an action of unknown outcome; `reconcile` reads it.",
       "The owner of a recovery is your own record. Withsay stores no owner and raises no ticket."
     ],
     "owner": "tutorials maintainers",
@@ -3522,28 +3519,28 @@
         "path": "site/content/docs/concepts/unlearn.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
     "runtime": "seconds",
     "duration_min": 30,
-    "status": "known-defect",
+    "status": "runnable",
     "run": {
       "cmd": "python3 scripts/run_lesson.py withdrawal.recovery.lost-reply-and-overlap",
       "cwd": "."
     },
     "expected": {
       "exit": 0,
-      "lost_reply": "placeholder left, restore refused",
-      "overlap": "readable under an open withdrawal"
+      "lost_reply": "unknown until reconcile, then restored",
+      "overlap": "nothing put back while the other withdrawal is active"
     },
     "variants": [
       {
         "name": "reverse-order",
         "change": "Restore the second withdrawal first.",
         "expected": {
-          "overlap": "readable under an open withdrawal"
+          "overlap": "nothing put back while the other withdrawal is active"
         }
       }
     ],
@@ -3551,14 +3548,12 @@
     "next": "actions.protected.wrong-target",
     "route": "/learn/withdrawal/recovery/lost-reply-and-overlap",
     "exclusions": [
-      "Reproduced with the Python client and the LangGraph Store connector only.",
+      "Run with the Python client and the LangGraph Store connector only.",
       "The lost reply is simulated: the connector raises after its write.",
       "The store is InMemoryStore. No database, model or network service is involved.",
       "Store history, backups and copies outside the given namespace are not reached."
     ],
     "owner": "tutorials maintainers",
-    "affected_versions": "core ddb6a9a88d37903374d2346796aa3167f09b12cc (withsay 0.1.0) with the withsay.unlearn connectors",
-    "safe_alternative": "Keep your own copy of each original before apply. After a partly_applied result, read the item; if it holds that withdrawal's placeholder, write your copy back with the store itself, then call restore with release_only=True. Do not restore while another applied withdrawal covers the same text.",
     "last_run": "2026-12-13"
   },
   {
@@ -3590,7 +3585,7 @@
         "path": "site/content/docs/concepts/revocation.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -3669,7 +3664,7 @@
         "path": "site/content/docs/concepts/revocation.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "none",
     "model_cost": "none",
@@ -3736,7 +3731,7 @@
         "path": "site/content/docs/concepts/revocation.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -3811,7 +3806,7 @@
         "path": "clients/python/src/withsay/unlearn.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",

@@ -21,7 +21,7 @@ what is needed for enforceable delivery.
 
 | Code | Lesson | Level | Language | Status | Needs first | Next | Switch |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| I11 | [Trace a delegated task](../lessons/orchestration.delegation.failed-subtask/README.md) | intermediate | python | known defect | [Stop the wrong cancellation](../lessons/actions.protected.wrong-target/README.md) | [Compare reports at the MCP proxy](../lessons/orchestration.mcp.report-gap/README.md) | none |
+| I11 | [Trace a delegated task](../lessons/orchestration.delegation.failed-subtask/README.md) | intermediate | python | runnable | [Stop the wrong cancellation](../lessons/actions.protected.wrong-target/README.md) | [Compare reports at the MCP proxy](../lessons/orchestration.mcp.report-gap/README.md) | none |
 | I12 | [Compare reports at the MCP proxy](../lessons/orchestration.mcp.report-gap/README.md) | intermediate | python | runnable | [Did the push happen?](../lessons/first-evidence.push/README.md) | [Inspect exported tool spans](../lessons/orchestration.otel.missing-span/README.md) | none |
 | I13 | [Inspect exported tool spans](../lessons/orchestration.otel.missing-span/README.md) | intermediate | python | runnable | [Did the push happen?](../lessons/first-evidence.push/README.md) | [Build a support incident timeline](../lessons/orchestration.retrieval.incident-timeline/README.md) | none |
 | I14 | [Build a support incident timeline](../lessons/orchestration.retrieval.incident-timeline/README.md) | intermediate | python | runnable | [Did the push happen?](../lessons/first-evidence.push/README.md) | [Find a copy in a tool output](../lessons/withdrawal.tool-output.export-copy/README.md) | none |

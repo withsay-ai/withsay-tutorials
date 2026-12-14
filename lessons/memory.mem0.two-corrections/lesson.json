@@ -27,7 +27,7 @@
       "path": "clients/python/src/withsay/mem0.py"
     }
   ],
-  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
   "backend": "fixture",
   "network": "setup-only",
   "model_cost": "none",
@@ -66,7 +66,7 @@
   "route": "/learn/memory/mem0/two-corrections",
   "exclusions": [
     "The store is an in-memory fake; no live or open-source Mem0 store was run.",
-    "These are two corrections rendered on one memory, not two unlearn holds; overlapping holds behave differently and have a known defect.",
+    "These are two corrections rendered on one memory, not two unlearn holds; overlapping holds are not exercised.",
     "Mem0 offers no conditional write here: an edit that lands between the connector's read and its write is lost."
   ],
   "owner": "tutorials maintainers",

@@ -85,11 +85,14 @@ async def main(daemon, client):
     print("input: the session's stored events still hold it:", any(MARKER in text_of(e.content) for e in stored.events))
     print("output: answers the gate sent back:", sum(1 for r in client.results if r.withheld))
     print("output: released answer:", answers[-1])
+    returned = next(r.response for e in stored.events for r in e.get_function_responses() if r.name == "send_quote")
     print("tool: send_quote sent the claim:", any(MARKER in body for body in sent))
+    print("tool: send_quote returned:", returned)
     assert (MARKER in given) == (VARIANT == "no-rewrite") and HOURS in given
     assert answers == [REWRITE]
-    # write_tools is checked against errata (struck claims), not against withheld subjects.
-    assert bool(sent) == (VARIANT != "tool-checks")
+    assert bool(sent) == (VARIANT not in ("write-tool-listed", "tool-checks"))
+    if VARIANT == "write-tool-listed":  # refused by the plugin, and the notice does not repeat the claim
+        assert "withheld" in returned["error"] and MARKER not in returned["error"]
 
 
 with Daemon() as server, RecordingClient(server.endpoint) as c:

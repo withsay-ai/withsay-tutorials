@@ -30,13 +30,13 @@
       "path": "site/content/docs/frameworks/google-adk.mdx"
     }
   ],
-  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
   "backend": "scripted-local",
   "network": "setup-only",
   "model_cost": "none",
   "runtime": "under-a-minute",
   "duration_min": 20,
-  "status": "known-defect",
+  "status": "runnable",
   "run": {
     "cmd": "python3 scripts/run_lesson.py application-flows.adk.request-rewrite",
     "cwd": "."
@@ -59,7 +59,7 @@
       "name": "write-tool-listed",
       "change": "The write tool and its text argument are named to the plugin.",
       "expected": {
-        "write_tool_sent_claim": true
+        "write_tool_sent_claim": false
       }
     },
     {
@@ -75,14 +75,12 @@
   "exclusions": [
     "The model is scripted. Hosted model tools and earlier model calls are not reached.",
     "The session's stored events keep their text; only the copy sent to the model is rewritten.",
-    "`write_tools` compares with struck claims, not with withheld subjects, at this core version."
+    "`write_tools` refuses the markers of a withholding, so a reworded text passes; only the first of `write_args` in a call is checked."
   ],
   "owner": "tutorials maintainers",
   "next": "application-flows.graphiti.regeneration",
   "switch": {
     "openai-agents": "application-flows.openai-agents.repeated-claim"
   },
-  "affected_versions": "Core ddb6a9a88d37903374d2346796aa3167f09b12cc",
-  "safe_alternative": "Write memory through a guarded connector.",
   "last_run": "2026-12-13"
 }

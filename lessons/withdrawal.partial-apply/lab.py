@@ -10,7 +10,7 @@ from withsay.langgraph_store import LangGraphStoreConnector
 from withsay.mem0 import Mem0Connector
 from withsay.revocation import Control, Source, retrieval_route
 from withsay.testing import Daemon
-from withsay.unlearn import Subject, apply, plan, restore, show, verify
+from withsay.unlearn import Subject, apply, plan, reconcile, restore, show, verify
 
 VARIANT = os.environ.get("LAB_VARIANT")  # lost-reply
 
@@ -106,6 +106,8 @@ def scenario(c, root):
         print(f"check {withholding}: status {result.status}; untested: {', '.join(result.unobserved)}")
         for r in result.routes:
             print(f"  {r['name']}: {r['rule']}, control {r['control']['rule']}")
+        unreached = sorted({n["channel"] for n in show(c, withholding).not_reached})
+        print(f"  found, not reached: {', '.join(unreached)}")
 
     draft = plan(c, SUBJECT, connectors, paths=["memory/*.md"])
     first = apply(c, draft, connectors, operation_id="inc-7")
@@ -122,14 +124,12 @@ def scenario(c, root):
     open_channels = [a["channel"] for a in record.actions if a["state"] != "applied"]
     print(f"not complete: {record.id} is {record.state}; open: {', '.join(open_channels)}; owner: {OWNER}")
 
-    second = plan(c, SUBJECT, connectors, paths=["memory/*.md"])
-    follow_up = apply(c, second, connectors, operation_id="inc-7-follow-up")
-    print(f"new plan, applied as inc-7-follow-up: {follow_up.status}")
-    if VARIANT != "lost-reply":
-        actions(follow_up.id)
-        check(follow_up.id)
-        print(f"first record: {show(c, first.id).state}, unchanged; follow-up {follow_up.id} belongs in the ticket")
-    else:
+    writes = store.writes
+    settled = reconcile(c, first.id, connectors)  # reads each unknown item, then sends only what did not land
+    print(f"reconcile {first.id}: {settled.status}, new store writes: {store.writes - writes}")
+    actions(first.id)
+    check(first.id)
+    if VARIANT == "lost-reply":
         restored = restore(c, first.id, connectors)
         print(f"restore {first.id}: {restored.status}")
         read_back("destinations after the restore")

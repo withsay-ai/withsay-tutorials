@@ -1,9 +1,9 @@
-"""A13: two recovery defects at the pinned core, reproduced on a real LangGraph InMemoryStore and daemon.
+"""A13: a lost reply and two overlapping withdrawals, on a real LangGraph InMemoryStore and daemon.
 
-F01  the store write succeeds but the reply is lost: the placeholder stays and restore has nothing to do.
-F02  two withdrawals cover the same text: restoring one makes the text readable while the other is still open.
+F01  the store write succeeds but the reply is lost: the action is `unknown` until `reconcile` reads the store.
+F02  two withdrawals cover the same text: restoring one puts nothing back while the other is still active.
 
-Every step reads the store itself. The asserts describe the defects, so this lab fails once they are fixed.
+Every step reads the store itself.
 """
 
 import os
@@ -14,7 +14,7 @@ from langgraph.store.memory import InMemoryStore
 from withsay import WithsayError
 from withsay.langgraph_store import LangGraphStoreConnector, WithsayStruck
 from withsay.testing import Daemon
-from withsay.unlearn import Subject, apply, plan, restore, show
+from withsay.unlearn import Subject, apply, plan, reconcile, restore, show
 
 NS = ("memories", "u1")
 CLAUSE = "Globex renewals get a 15% loyalty discount."
@@ -70,6 +70,16 @@ def control(client):
     assert read(store, "k1") == CLAUSE
 
 
+def guarded_write(connector, key, names=None):
+    try:
+        connector.put(NS, key, {"text": CLAUSE})
+    except WithsayStruck as e:
+        print(f"   guarded write of the same text: refused by {(names or {}).get(e.withheld_id, e.withheld_id)}")
+        return False
+    print("   guarded write of the same text: accepted")
+    return True
+
+
 def lost_reply(client):
     print("== F01: the write lands, the reply is lost")
     store, connector = fresh(client, LostReply)
@@ -77,33 +87,20 @@ def lost_reply(client):
     print(f"   apply: {applied.status}")
     action = show(client, applied.id).actions[0]
     print(f"   recorded action: {action['state']} ({action['why']})")
-    assert action["state"] == "failed"
-    assert read(store, "k1") == f"[withheld {applied.id} #0]"  # written, although reported otherwise
+    assert action["state"] == "unknown"
+    assert read(store, "k1") == f"[withheld {applied.id} #0]"
     again = apply(client, p, [connector], operation_id="op-lost-reply")
     print(f"   retry, same operation id: {again.status}; connector calls so far: {connector.calls}")
     assert connector.calls == 1
-    assert try_restore(client, applied.id, connector) is None
-    assert read(store, "k1") != CLAUSE  # DEFECT: the placeholder is left behind
+    assert try_restore(client, applied.id, connector) is None  # reconcile comes first
+    assert not guarded_write(connector, "k9")
 
-    print("== F01 safe alternative: your own copy, taken before apply")
-    store.put(NS, "k1", {"text": CLAUSE})  # the store itself, not the guarded connector
+    settled = reconcile(client, applied.id, [connector])
+    print(f"   reconcile: {settled.status}; connector calls so far: {connector.calls}")
+    assert settled.status == "applied" and connector.calls == 1
+    assert try_restore(client, applied.id, connector).status == "restored"
     assert read(store, "k1") == CLAUSE
-    print(f"   the withdrawal is still on record as: {show(client, applied.id).state}")
-    try:
-        connector.put(NS, "k9", {"text": CLAUSE})
-        print("   guarded write of the same text: accepted")
-    except WithsayStruck as e:
-        print(f"   guarded write of the same text: refused by {e.withheld_id}")
-    try:
-        print(f"   restore, release only: {restore(client, applied.id, [connector], release_only=True).status}")
-    except WithsayError as e:
-        print(f"   restore, release only: refused: {e}")
-    print(f"   the withdrawal is now on record as: {show(client, applied.id).state}")
-    try:
-        connector.put(NS, "k10", {"text": CLAUSE})
-        print("   guarded write of the same text: accepted")
-    except WithsayStruck as e:
-        print(f"   guarded write of the same text: refused by {e.withheld_id}")
+    assert guarded_write(connector, "k10")
 
 
 def overlap(client):
@@ -115,23 +112,25 @@ def overlap(client):
     store.put(NS, "k2", {"text": CLAUSE})  # another writer adds a copy under the connector
     _, holds["B"] = withdraw(client, "price-b", connector)
     keys = {"A": "k1", "B": "k2"}
+    names = {hold.id: name for name, hold in holds.items()}
     assert read(store, "k1") != CLAUSE and read(store, "k2") != CLAUSE
 
-    print(f"   restoring {first} while {second} is open")
-    try_restore(client, holds[first].id, connector)
-    assert read(store, keys[first]) == CLAUSE  # DEFECT: readable while the other withdrawal still applies
-    assert read(store, keys[second]) != CLAUSE
-    print(f"   withdrawal {second}: {show(client, holds[second].id).state}")
-    try:
-        connector.put(NS, "k3", {"text": CLAUSE})
-        raise AssertionError("the guarded write was accepted")
-    except WithsayStruck as e:
-        assert e.withheld_id == holds[second].id
-        print(f"   guarded write of the same text: refused by {second}, though store {keys[first]} can be read")
+    print(f"   restoring {first} while {second} is active")
+    done = try_restore(client, holds[first].id, connector)
+    for a in done.still_withheld:
+        print(f"   action {a['n']}: {a['state']}, by {', '.join(names[w] for w in a['by'])}")
+    assert done.status == "released" and len(done.still_withheld) == 1
+    assert read(store, "k1") != CLAUSE and read(store, "k2") != CLAUSE
+    print(f"   withdrawal {first}: {show(client, holds[first].id).state}; "
+          f"withdrawal {second}: {show(client, holds[second].id).state}")
+    assert not guarded_write(connector, "k3", names)
 
-    print("== F02 once every copy may come back: restore the other withdrawal too")
+    print(f"== F02 once every copy may come back: restore {second}, then {first} again")
     try_restore(client, holds[second].id, connector)
+    assert read(store, keys[second]) == CLAUSE and read(store, keys[first]) != CLAUSE
+    try_restore(client, holds[first].id, connector)
     assert read(store, "k1") == CLAUSE and read(store, "k2") == CLAUSE
+    assert guarded_write(connector, "k4")
 
 
 def main():
@@ -139,7 +138,7 @@ def main():
     with Daemon(binary) as daemon, daemon.client() as client:
         control(client)
         lost_reply(client)
-    # A second daemon: the first one still holds the F01 withdrawal, which would refuse the same text in F02.
+    # A second daemon, so that F02 starts from an empty ledger.
     with Daemon(binary) as daemon, daemon.client() as client:
         overlap(client)
 

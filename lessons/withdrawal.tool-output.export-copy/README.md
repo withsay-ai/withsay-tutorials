@@ -19,13 +19,12 @@ otel.jsonl          (export written before the withholding)
 - Runtime: under a minute, longer the first time
 - Model cost: none; the client is scripted and the lab starts no model
 - Network: package installs during setup only
-- Versions: core `ddb6a9a88d37903374d2346796aa3167f09b12cc`, Python 3.12
+- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12
 - Setup: [set up once](../../labs/_runner/README.md)
 
-> **Known defects at this core.** A connector write whose reply is lost can be reported as failed although it
-> happened (F01). Restoring one of two overlapping withholdings can put back text the other still covers (F02). This
-> lesson uses one withholding and never restores. After a failed write, read the stored text yourself, and do not
-> restore while another withholding covers the same text.
+> Before core 6b53022 this lesson warned of two recovery defects, with a lost reply and with overlapping
+> withholdings (fixed). It loses no reply and never restores. [Recover after a lost reply and overlapping
+> withdrawals](../withdrawal.recovery.lost-reply-and-overlap/README.md) runs both cases.
 
 ## Run it
 
@@ -33,7 +32,7 @@ otel.jsonl          (export written before the withholding)
 python3 scripts/run_lesson.py withdrawal.tool-output.export-copy
 ```
 
-The runner first runs the [unlearn-mcp-otel-python example](https://github.com/withsay-ai/withsay-examples/tree/06e92508c8ea13b33e70652aaf2029796498d8ac/unlearn-mcp-otel-python) unchanged, then the [lab](lab.py). Expected from
+The runner first runs the [unlearn-mcp-otel-python example](https://github.com/withsay-ai/withsay-examples/tree/1dd3cd5743e81f93abcb779710300218b03a63fd/unlearn-mcp-otel-python) unchanged, then the [lab](lab.py). Expected from
 the lab:
 
 ```text

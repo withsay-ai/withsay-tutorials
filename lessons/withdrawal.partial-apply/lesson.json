@@ -27,7 +27,7 @@
       "path": "site/content/docs/concepts/unlearn.mdx"
     }
   ],
-  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
   "backend": "fixture",
   "network": "setup-only",
   "model_cost": "none",
@@ -43,17 +43,17 @@
     "apply": "partly_applied",
     "retry_store_writes": 0,
     "open_destination": "store:langgraph:ops.u1",
-    "follow_up": "applied"
+    "reconcile": "applied"
   },
   "variants": [
     {
       "name": "lost-reply",
       "change": "The second store writes, then its reply is lost.",
       "expected": {
-        "reported": "failed",
+        "reported": "unknown",
         "store_holds": "placeholder",
         "restore": "restored",
-        "store_after_restore": "placeholder"
+        "store_after_restore": "clause"
       }
     }
   ],
@@ -62,7 +62,7 @@
   "route": "/learn/withdrawal/partial-apply",
   "exclusions": [
     "The stores are in-memory fakes; nothing ran against a real Mem0 or LangGraph store.",
-    "The pinned core has no state for an unknown outcome and a retry does not send unfinished writes.",
+    "A retry with the same `operation_id` does not send an action of unknown outcome; `reconcile` reads it.",
     "The owner of a recovery is your own record. Withsay stores no owner and raises no ticket."
   ],
   "owner": "tutorials maintainers",
