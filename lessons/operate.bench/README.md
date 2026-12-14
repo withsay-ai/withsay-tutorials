@@ -16,7 +16,7 @@ passed. Its smoke profile is small: three claims about one action, and one withd
 - Runtime: seconds
 - Model cost: none
 - Network: none for smoke; if the cached inputs exist, the locked bench packages are installed during setup
-- Versions: core `ddb6a9a88d37903374d2346796aa3167f09b12cc` with its bench submodule, Python 3.12
+- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3` with its bench submodule, Python 3.12
 - Setup: [set up once](../../labs/_runner/README.md)
 
 ## Run it

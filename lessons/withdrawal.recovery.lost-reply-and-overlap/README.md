@@ -12,7 +12,7 @@ second, the same text is under two withdrawals and one of them is restored.
 - Runtime: seconds after setup
 - Model cost: none
 - Network: package installs during setup only
-- Versions: core `ddb6a9a88d37903374d2346796aa3167f09b12cc`, Python 3.12, `langgraph` from the example's lock
+- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12, `langgraph` from the example's lock
 - Setup: [set up once](../../labs/_runner/README.md)
 
 > **Known defect at this core.** Restore can leave a placeholder behind after a lost reply, and can make withdrawn

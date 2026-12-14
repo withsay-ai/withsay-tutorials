@@ -18,8 +18,8 @@ thing. You need no account, nothing is sent home, and a lesson is complete when 
 "Read a bench smoke scorecard" reproduces the bench's smoke gates only: three claims and one file. It is not a full
 bench run. The [bench's own instructions][bench] say how to do one.
 
-[scorecard]: https://github.com/withsay-ai/withsay-bench/blob/9033e8054005a18c72ac5de3a579bd1d747241c0/docs/RESULTS.md
-[bench]: https://github.com/withsay-ai/withsay-bench/blob/9033e8054005a18c72ac5de3a579bd1d747241c0/README.md
+[scorecard]: https://github.com/withsay-ai/withsay-bench/blob/9468329ec1ae7809edca7b93999afc7925267198/docs/RESULTS.md
+[bench]: https://github.com/withsay-ai/withsay-bench/blob/9468329ec1ae7809edca7b93999afc7925267198/README.md
 
 ### Connect my framework
 
@@ -44,11 +44,6 @@ The adapters do not all stop the same things. Of these lessons, only the OpenAI 
 | several stores and a file | [Coordinate two stores and a file](lessons/withdrawal.partial-apply/README.md) |
 | prompts, chunks and caches | [Trace a memo to its chunks](lessons/application-flows.rag.memo-derivatives/README.md) |
 | a store of your own | [Write an adapter for your own store](lessons/application-flows.custom-adapter/README.md) |
-
-> **The pinned core has a sandbox defect on Linux.** Its test re-run probe can kill every process of your user with
-> procps-ng older than 4.0.5, which Ubuntu 24.04 ships. Run lessons that re-run tests on macOS or in a throwaway
-> machine. It is fixed in [core v0.1.0](https://github.com/withsay-ai/withsay/releases/tag/v0.1.0), which the lessons
-> do not use yet.
 
 Read the warning at the top of a withdrawal lesson. The pinned core has two known recovery defects, shown in
 [Recover after a lost reply](lessons/withdrawal.recovery.lost-reply-and-overlap/README.md).

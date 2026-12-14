@@ -31,7 +31,7 @@
         "path": "clients/python/src/withsay/openai_agents.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -123,7 +123,7 @@
         "path": "clients/typescript/src/protected.ts"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -212,7 +212,7 @@
         "path": "clients/typescript/src/claude-agent-sdk.ts"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -291,7 +291,7 @@
         "path": "clients/python/src/withsay/claude_agent_sdk.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -380,7 +380,7 @@
         "path": "clients/python/src/withsay/adk.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -468,7 +468,7 @@
         "path": "clients/python/src/withsay/langchain.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -567,7 +567,7 @@
         "path": "clients/typescript/src/langchain.ts"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -668,7 +668,7 @@
         "path": "site/content/docs/frameworks/google-adk.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -756,7 +756,7 @@
         "path": "site/content/docs/frameworks/claude-agent-sdk.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -839,7 +839,7 @@
         "path": "site/content/docs/memory/index.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -912,7 +912,7 @@
         "path": "site/content/docs/memory/graphiti.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -994,7 +994,7 @@
         "path": "site/content/docs/memory/mem0.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -1074,7 +1074,7 @@
         "path": "site/content/docs/frameworks/openai-agents.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -1161,7 +1161,7 @@
         "path": "site/content/docs/guides/prompt-app.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -1240,7 +1240,7 @@
         "path": "site/content/docs/guides/rag.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -1320,7 +1320,7 @@
         "path": "design/lineage.md"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -1381,7 +1381,7 @@
         "path": "clients/python/src/withsay/mem0.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -1455,7 +1455,7 @@
         "path": "clients/typescript/src/strike.ts"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -1525,7 +1525,7 @@
         "path": "site/content/docs/first-receipt.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "none",
     "model_cost": "none",
@@ -1593,7 +1593,7 @@
         "path": "clients/typescript/src/index.ts"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -1661,7 +1661,7 @@
         "path": "clients/python/src/withsay/client.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -1739,7 +1739,7 @@
         "path": "crates/withsay-tier0/src/lib.rs"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -1813,7 +1813,7 @@
         "path": "clients/python/src/withsay/graphiti.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -1894,7 +1894,7 @@
         "path": "clients/python/src/withsay/langgraph_store.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -1964,7 +1964,7 @@
         "path": "clients/typescript/src/unlearn.ts"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -2037,7 +2037,7 @@
         "path": "clients/python/src/withsay/mem0.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -2117,7 +2117,7 @@
         "path": "clients/python/src/withsay/unlearn.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -2191,7 +2191,7 @@
         "path": "clients/python/src/withsay/mem0.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -2264,7 +2264,7 @@
         "path": "clients/python/src/withsay/pgvector.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -2340,7 +2340,7 @@
         "path": "README.md"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -2413,7 +2413,7 @@
         "path": "site/content/docs/managed.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "none",
     "model_cost": "none",
@@ -2486,7 +2486,7 @@
         "path": "site/content/docs/limitations.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "none",
     "model_cost": "none",
@@ -2561,7 +2561,7 @@
         "path": "site/content/docs/ledger.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "none",
     "model_cost": "none",
@@ -2636,7 +2636,7 @@
         "path": "site/content/docs/concepts/verdicts.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "none",
     "model_cost": "none",
@@ -2644,7 +2644,7 @@
     "duration_min": 20,
     "status": "known-defect",
     "affected_versions": "core ddb6a9a88d37903374d2346796aa3167f09b12cc, on Linux with procps-ng older than 4.0.5",
-    "safe_alternative": "On such a system keep bwrap off PATH and do not set allow_unsandboxed: a test claim is then UNVERIFIABLE and nothing is started. Run this lesson on macOS for the full result.",
+    "safe_alternative": "With that core on such a system, keep bwrap off PATH and do not set allow_unsandboxed: a test claim is then UNVERIFIABLE and nothing is started. The pinned core has the fix.",
     "run": {
       "cmd": "python3 scripts/run_lesson.py operate.probes.observed-state",
       "cwd": "."
@@ -2675,7 +2675,7 @@
       "A file probe shows that the file changed, not that the change is right.",
       "A test re-run covers the committed code and the tests the command ran, nothing else.",
       "The test probe needs sandbox-exec on macOS or bwrap on Linux.",
-      "On Linux with procps-ng older than 4.0.5 the pinned release ends all your processes after a sandboxed test; the lab does not run there."
+      "On Linux with procps-ng older than 4.0.5, core ddb6a9a ends all your processes after a sandboxed test; the pinned core has the fix."
     ],
     "owner": "tutorials maintainers",
     "last_run": "2026-12-13"
@@ -2714,7 +2714,7 @@
         "path": "site/content/docs/concepts/verdicts.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "none",
     "model_cost": "none",
@@ -2790,7 +2790,7 @@
         "path": "clients/python/src/withsay/langchain.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -2873,7 +2873,7 @@
         "path": "mcp"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -2934,7 +2934,7 @@
         "path": "otel-python"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -3001,7 +3001,7 @@
         "path": "clients/python/src/withsay/client.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -3077,7 +3077,7 @@
         "path": "site/content/docs/concepts/unlearn.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -3164,7 +3164,7 @@
         "path": "clients/python/src/withsay/unlearn.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -3229,7 +3229,7 @@
         "path": "site/content/docs/concepts/unlearn.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -3304,7 +3304,7 @@
         "path": "site/content/docs/concepts/unlearn.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "none",
     "model_cost": "none",
@@ -3371,7 +3371,7 @@
         "path": "clients/python/src/withsay/unlearn.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -3445,7 +3445,7 @@
         "path": "site/content/docs/concepts/unlearn.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -3522,7 +3522,7 @@
         "path": "site/content/docs/concepts/unlearn.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -3590,7 +3590,7 @@
         "path": "site/content/docs/concepts/revocation.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -3669,7 +3669,7 @@
         "path": "site/content/docs/concepts/revocation.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "none",
     "model_cost": "none",
@@ -3736,7 +3736,7 @@
         "path": "site/content/docs/concepts/revocation.mdx"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -3811,7 +3811,7 @@
         "path": "clients/python/src/withsay/unlearn.py"
       }
     ],
-    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",

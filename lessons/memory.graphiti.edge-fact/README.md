@@ -12,7 +12,7 @@ lists the episode it came from. **Predict:** which entity does a strike change, 
 - Runtime: under a minute, longer the first time
 - Model cost: none
 - Network: package installs during setup only
-- Versions: core `ddb6a9a88d37903374d2346796aa3167f09b12cc`, Python 3.12
+- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12
 - Setup: [set up once](../../labs/_runner/README.md)
 
 ## Run it
@@ -22,7 +22,7 @@ python3 scripts/run_lesson.py memory.graphiti.edge-fact
 ```
 
 The runner first runs the [Graphiti
-example](https://github.com/withsay-ai/withsay-examples/tree/06e92508c8ea13b33e70652aaf2029796498d8ac/graphiti-python)
+example](https://github.com/withsay-ai/withsay-examples/tree/1dd3cd5743e81f93abcb779710300218b03a63fd/graphiti-python)
 unchanged, then the [lab](lab.py). Expected:
 
 ```text

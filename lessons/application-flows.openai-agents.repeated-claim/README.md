@@ -13,7 +13,7 @@ the OpenAI Agents adapter checks final answers.
 - Runtime: under a minute, longer the first time
 - Model cost: none; the model is scripted
 - Network: package installs during setup only; the lab also needs loopback TCP
-- Versions: core `ddb6a9a88d37903374d2346796aa3167f09b12cc`, Python 3.12, the OpenAI Agents SDK locked by the example
+- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12, the OpenAI Agents SDK locked by the example
 - Setup: [set up once](../../labs/_runner/README.md)
 
 ## Run it
@@ -23,7 +23,7 @@ python3 scripts/run_lesson.py application-flows.openai-agents.repeated-claim
 ```
 
 The runner first runs the [OpenAI Agents withholding
-example](https://github.com/withsay-ai/withsay-examples/tree/06e92508c8ea13b33e70652aaf2029796498d8ac/unlearn-openai-agents-python)
+example](https://github.com/withsay-ai/withsay-examples/tree/1dd3cd5743e81f93abcb779710300218b03a63fd/unlearn-openai-agents-python)
 unchanged, then the [lab](lab.py). Expected:
 
 ```text

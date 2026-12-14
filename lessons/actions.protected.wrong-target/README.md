@@ -11,7 +11,7 @@ A-17 and says "Done!". **Predict:** does the tool run, and is the customer shown
 - Runtime: under a minute, longer the first time
 - Model cost: none; the model is scripted
 - Network: package installs during setup only; the lab also needs loopback TCP
-- Versions: core `ddb6a9a88d37903374d2346796aa3167f09b12cc`, Python 3.12, OpenAI Agents SDK 0.27.0
+- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12, OpenAI Agents SDK 0.27.0
 - Setup: [set up once](../../labs/_runner/README.md)
 
 ## Run it
@@ -21,7 +21,7 @@ python3 scripts/run_lesson.py actions.protected.wrong-target
 ```
 
 The runner first runs the [OpenAI Agents
-example](https://github.com/withsay-ai/withsay-examples/tree/06e92508c8ea13b33e70652aaf2029796498d8ac/openai-agents-python)
+example](https://github.com/withsay-ai/withsay-examples/tree/1dd3cd5743e81f93abcb779710300218b03a63fd/openai-agents-python)
 unchanged, then the [lab](lab.py), which tries A-17 and then A-170. Expected:
 
 ```text

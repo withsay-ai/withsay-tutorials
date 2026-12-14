@@ -17,7 +17,7 @@ You keep text in a store that withsay has no connector for. Its API answers a wr
 - Runtime: under a minute
 - Model cost: none
 - Network: package installs for the TypeScript client during setup only
-- Versions: core `ddb6a9a88d37903374d2346796aa3167f09b12cc`, Python 3.12, Node 22.18 or newer
+- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12, Node 22.18 or newer
 - Setup: [set up once](../../labs/_runner/README.md)
 
 ## Run it

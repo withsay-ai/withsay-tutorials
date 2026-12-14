@@ -56,16 +56,6 @@ jobs:
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           command -v bwrap || (sudo apt-get update -q && sudo apt-get install -y -q bubblewrap)
           bwrap --ro-bind / / --dev /dev --proc /proc --unshare-all true
-      # The pinned release runs `/bin/kill -KILL -<group>`, which this runner's procps-ng 4.0.4 reads as -1 and which
-      # ends the runner itself. Stand in a /bin/kill that adds `--` on this throwaway machine. Remove with the pin.
-      - name: A /bin/kill that reads process groups
-        run: |
-          sudo mv /bin/kill /bin/kill.procps
-          printf '#!/bin/sh\n[ $# = 2 ] && exec /bin/kill.procps "$1" -- "$2"\nexec /bin/kill.procps "$@"\n' \
-            | sudo tee /bin/kill >/dev/null
-          sudo chmod 755 /bin/kill
-          out=$(LC_ALL=C /bin/kill -0 -1999999999 2>&1 || true)
-          echo "$out" | grep -q 'No such process'
       - id: binary
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
