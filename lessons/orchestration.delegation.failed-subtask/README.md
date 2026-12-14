@@ -60,9 +60,9 @@ def deliver(result, answer):
     return answer
 ```
 
-Two limits of this rule. An answer with no claims passes it. And `last_result` is the last check that completed: if
-the daemon does not answer on a later turn of the same thread, it still returns the earlier turn's result. The lab
-runs one turn in a new ledger.
+One limit of this rule: an answer with no claims passes it. A check that does not complete clears `last_result`: if
+the daemon does not answer on a later turn of the same thread, it returns `None` and `deliver` holds the answer. The
+lab runs one turn in a new ledger.
 
 A delegated refund that worked is `UNVERIFIABLE` too, so this rule holds it as well. To confirm delegated work, use
 your own record of the refund call. That is not demonstrated here.
