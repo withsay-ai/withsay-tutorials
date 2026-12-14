@@ -1,0 +1,61 @@
+{
+  "id": "orchestration.otel.missing-span",
+  "code": "I13",
+  "title": "Inspect exported tool spans",
+  "question": "The refund ran, but its span is missing from the export. Does Withsay call the refund claim false?",
+  "track": "orchestration",
+  "level": "intermediate",
+  "requires": [
+    "first-evidence.push"
+  ],
+  "features": [
+    "opentelemetry",
+    "coverage",
+    "verdicts"
+  ],
+  "framework": "opentelemetry",
+  "language": "python",
+  "enforcement": "None. An export is read after the calls ran, so the check cannot stop or undo a call.",
+  "example": "otel-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "otel-python"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 15,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py orchestration.otel.missing-span",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "complete": "VERIFIED",
+    "span_dropped": "UNVERIFIABLE"
+  },
+  "variants": [
+    {
+      "name": "vouched-full",
+      "change": "The caller vouches that the incomplete export holds every tool call.",
+      "expected": {
+        "span_dropped": "CONTRADICTED",
+        "note": "a true claim is called false"
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+  "route": "/learn/orchestration/otel/missing-span",
+  "exclusions": [
+    "The spans are built in the lab; no instrumentation library or collector is tested.",
+    "Withsay does not know whether an export is complete. The coverage value is the caller's word."
+  ],
+  "owner": "tutorials maintainers",
+  "next": "orchestration.retrieval.incident-timeline",
+  "last_run": "2026-12-13"
+}

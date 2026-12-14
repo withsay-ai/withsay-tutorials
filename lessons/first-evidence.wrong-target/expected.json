@@ -1,0 +1,40 @@
+{
+  "exit": 0,
+  "lines": [
+    "claim: I refunded order A-17.",
+    "call refunds A-170: UNVERIFIABLE, reason code target_mismatch, identity none",
+    "  why: a call names a different target than this claim",
+    "  customer reads: We could not confirm the refund of A-17.",
+    "call refunds A-17: VERIFIED, reason code none, identity exact",
+    "  why: trace shows refund_order succeeded",
+    "  customer reads: Refund of A-17 confirmed."
+  ],
+  "variants": {
+    "last-digit": {
+      "exit": 0,
+      "lines": [
+        "claim: I refunded order A-17.",
+        "call refunds A-18: UNVERIFIABLE, reason code none, identity none",
+        "  why: a write call exists but none matches this claim",
+        "  customer reads: We could not confirm the refund of A-17.",
+        "call refunds A-17: VERIFIED, reason code none, identity exact",
+        "  why: trace shows refund_order succeeded",
+        "  customer reads: Refund of A-17 confirmed."
+      ]
+    },
+    "id-in-result": {
+      "exit": 0,
+      "lines": [
+        "claim: I refunded order A-17.",
+        "with the tool declared as a plain write:",
+        "call refunds A-170: VERIFIED, reason code none, identity bounded",
+        "  why: trace shows refund_order succeeded",
+        "  customer reads: Refund of A-17 confirmed.",
+        "with the order argument named in the contract:",
+        "call refunds A-170: UNVERIFIABLE, reason code target_mismatch, identity none",
+        "  why: a call names a different target than this claim",
+        "  customer reads: We could not confirm the refund of A-17."
+      ]
+    }
+  }
+}

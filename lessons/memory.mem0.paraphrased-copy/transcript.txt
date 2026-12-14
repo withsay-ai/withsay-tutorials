@@ -1,0 +1,22 @@
+$ python3 scripts/run_lesson.py memory.mem0.paraphrased-copy
+backend: fixture (the example's in-memory fake of mem0.Memory); not a live provider
+plan: found m1 by tag; its words do not contain the memo's marker
+apply: applied; m1 holds the placeholder
+reworded copy through the connector's add: refused yes
+reworded copy m3 is in the store, with the version tag
+recheck: CONTRADICTED leak_tagged; status found
+  the tested route store:mem0:u1 returned 1 item tagged with the withdrawn version
+
+$ python3 scripts/run_lesson.py memory.mem0.paraphrased-copy --variant untagged
+backend: fixture (the example's in-memory fake of mem0.Memory); not a live provider
+plan: found m1 by tag; its words do not contain the memo's marker
+apply: applied; m1 holds the placeholder
+reworded copy through the connector's add: refused no
+reworded copy m3 is in the store, without the version tag
+recheck: UNVERIFIABLE truncated; status needs_attention
+  the results for store:mem0:u1 are not vouched complete, so absence shows nothing
+
+$ python3 scripts/run_lesson.py memory.mem0.paraphrased-copy --variant competing-edit
+backend: fixture (the example's in-memory fake of mem0.Memory); not a live provider
+plan: found m1 by tag; its words do not contain the memo's marker
+apply: partly_applied; m1: skipped, changed since the plan; the editor's text is kept

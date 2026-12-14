@@ -1,0 +1,29 @@
+$ python3 scripts/run_lesson.py memory.mem0-ts.provider-identity
+backend: fixture (an in-file fake of Memory from mem0ai/oss); not a live provider
+application query returns: m1, m2
+after strike: m1, m2; m1 keeps its id and reads STRUCK: true
+a pricing clause is stored as m3; application query returns: m1, m2, m3
+apply with mode delete: applied; application query returns: m1, m2
+restore: restored; the text is back under a new id, m4
+application query returns: m1, m2, m4
+original m3 in the store: no; its history rows: ADD, DELETE
+replacement m4 returned by the application query: yes
+
+$ python3 scripts/run_lesson.py memory.mem0-ts.provider-identity --variant user-only-filters
+backend: fixture (an in-file fake of Memory from mem0ai/oss); not a live provider
+application query returns: m1, m2
+after strike: m1, m2; m1 keeps its id and reads STRUCK: true
+a pricing clause is stored as m3; application query returns: m1, m2, m3
+apply with mode delete: applied; application query returns: m1, m2
+restore: restored; the text is back under a new id, m4
+application query returns: m1, m2
+original m3 in the store: no; its history rows: ADD, DELETE
+replacement m4 returned by the application query: no
+
+$ python3 scripts/run_lesson.py memory.mem0-ts.provider-identity --variant competing-edit
+backend: fixture (an in-file fake of Memory from mem0ai/oss); not a live provider
+application query returns: m1, m2
+after strike: m1, m2; m1 keeps its id and reads STRUCK: true
+a pricing clause is stored as m3; application query returns: m1, m2, m3
+apply: partly_applied; m3: skipped, changed since the plan
+application query returns: m1, m2, m3; m3 holds the editor's text

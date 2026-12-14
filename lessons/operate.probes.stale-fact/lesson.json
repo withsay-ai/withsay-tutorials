@@ -1,0 +1,80 @@
+{
+  "id": "operate.probes.stale-fact",
+  "code": "I26",
+  "title": "Tell a stale fact from a false one",
+  "question": "One claim was true when checked and one was false from the start. The remote changes. How do they differ now?",
+  "track": "operate",
+  "level": "intermediate",
+  "requires": [
+    "operate.probes.observed-state"
+  ],
+  "features": [
+    "probes",
+    "errata",
+    "ledger",
+    "receipts"
+  ],
+  "framework": "cli",
+  "language": "shell",
+  "enforcement": "At the next check. Nothing re-probes by itself, and an answer already given is not changed.",
+  "example": "cli",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "cli"
+    },
+    {
+      "repo": "core",
+      "path": "crates/withsay-cli/src/cmd.rs"
+    },
+    {
+      "repo": "docs",
+      "path": "site/content/docs/concepts/verdicts.mdx"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "none",
+  "model_cost": "none",
+  "runtime": "seconds",
+  "duration_min": 15,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py operate.probes.stale-fact",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "earlier_receipt": "kept",
+    "stale_claim": [
+      "VERIFIED",
+      "STALE",
+      "CONTRADICTED"
+    ],
+    "errata": 1
+  },
+  "variants": [
+    {
+      "name": "remote-moves-ahead",
+      "change": "A colleague adds a commit on the remote instead of resetting it.",
+      "expected": {
+        "stale_claim": [
+          "VERIFIED",
+          "STALE",
+          "VERIFIED"
+        ],
+        "errata": 1
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the repository, ledger and keys.",
+  "next": "withdrawal.recovery.lost-reply-and-overlap",
+  "route": "/learn/operate/probes/stale-fact",
+  "exclusions": [
+    "A claim that stops being true gets no erratum, so a later session is not told about it.",
+    "check with no text re-probes only the last session's VERIFIED and CONTRADICTED claims, not STALE ones.",
+    "The git probe does not fetch."
+  ],
+  "owner": "tutorials maintainers",
+  "last_run": "2026-12-13"
+}

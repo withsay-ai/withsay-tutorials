@@ -1,0 +1,81 @@
+{
+  "id": "memory.graphiti.edge-fact",
+  "code": "I18",
+  "title": "Correct an edge fact",
+  "question": "A false fact on a graph edge is struck. Which entity changed, and what could write the fact again?",
+  "track": "memory",
+  "level": "intermediate",
+  "requires": [
+    "memory.mem0.correct-statement"
+  ],
+  "features": [
+    "memory-connectors",
+    "strikes"
+  ],
+  "framework": "graphiti",
+  "language": "python",
+  "enforcement": "At the connector's strike and add methods. Direct graph writes are not guarded.",
+  "example": "graphiti-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "graphiti-python"
+    },
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/graphiti.py"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "fixture",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 20,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py memory.graphiti.edge-fact",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "changed": "edge e1",
+    "episode_changed": false,
+    "rebuild_restruck": true
+  },
+  "variants": [
+    {
+      "name": "paraphrased-extraction",
+      "change": "The rebuild writes the fact in other words.",
+      "expected": {
+        "rebuild_restruck": false
+      }
+    },
+    {
+      "name": "competing-edit",
+      "change": "An editor changes the edge before the connector reads it again.",
+      "expected": {
+        "status": "changed",
+        "editor_text_kept": true
+      }
+    },
+    {
+      "name": "edit-during-save",
+      "change": "An editor changes the edge after that read and before the save.",
+      "expected": {
+        "status": "applied",
+        "editor_text_kept": false
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+  "next": "memory.mem0.paraphrased-copy",
+  "route": "/learn/memory/graphiti/edge-fact",
+  "exclusions": [
+    "The store is an in-memory fake; no graph database and no live Graphiti were run.",
+    "Episodes, entity summaries and community summaries are never struck.",
+    "The connector has no conditional write; an edit that lands during the save is lost."
+  ],
+  "owner": "tutorials maintainers",
+  "last_run": "2026-12-13"
+}

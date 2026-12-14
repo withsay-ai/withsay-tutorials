@@ -1,0 +1,79 @@
+{
+  "id": "application-flows.prompt.rendered-copy",
+  "code": "I21",
+  "title": "Remove a clause from a template",
+  "question": "A retired clause is removed from a prompt template. Does a prompt rendered before that lose it too?",
+  "track": "application-flows",
+  "level": "intermediate",
+  "requires": [
+    "withdrawal.local-note"
+  ],
+  "features": [
+    "unlearn",
+    "revocation"
+  ],
+  "framework": "library",
+  "language": "python",
+  "enforcement": "At the template file, before the next render; and at the guard, if the host asks it before sending.",
+  "example": "unlearn-prompt-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "unlearn-prompt-python"
+    },
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/unlearn.py"
+    },
+    {
+      "repo": "docs",
+      "path": "site/content/docs/guides/prompt-app.mdx"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 20,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py application-flows.prompt.rendered-copy",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "next_render_holds_clause": false,
+    "rendered_copy_holds_clause": true,
+    "status": "found"
+  },
+  "variants": [
+    {
+      "name": "edit-only",
+      "change": "The operator edits the template by hand and makes no withholding.",
+      "expected": {
+        "rendered_copy_holds_clause": true,
+        "guard_flags_it": false
+      }
+    },
+    {
+      "name": "saved-copy-given",
+      "change": "The plan is also given the saved prompt file.",
+      "expected": {
+        "saved_file_holds_clause": false,
+        "memory_copy_holds_clause": true,
+        "status": "not_observed"
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the files, ledger and keys. A .venv can remain in the pinned example.",
+  "route": "/learn/application-flows/prompt/rendered-copy",
+  "exclusions": [
+    "The lab shows no model; the pinned example shows a scripted model that says the clause anyway.",
+    "A prompt already sent to a provider, and provider logs or caches, are not reached.",
+    "The guard matches the marker you give; a reworded clause is not caught."
+  ],
+  "owner": "tutorials maintainers",
+  "next": "application-flows.rag.memo-derivatives",
+  "last_run": "2026-12-13"
+}

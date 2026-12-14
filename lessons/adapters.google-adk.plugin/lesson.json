@@ -1,0 +1,88 @@
+{
+  "id": "adapters.google-adk.plugin",
+  "code": "I10",
+  "title": "Use an ADK plugin",
+  "question": "A refund fails and the model says it is done. What does the application receive, and what must it still check?",
+  "track": "adapters",
+  "level": "intermediate",
+  "requires": [
+    "first-evidence.push"
+  ],
+  "features": [
+    "framework-adapters",
+    "verdicts",
+    "errata",
+    "coverage"
+  ],
+  "framework": "google-adk",
+  "language": "python",
+  "enforcement": "Before a final answer becomes an event, where the plugin can send it back or raise.",
+  "example": "adk-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "adk-python"
+    },
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/adk.py"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 20,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py adapters.google-adk.plugin",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "verdict": "CONTRADICTED all_failed",
+    "false_claim_released": false
+  },
+  "variants": [
+    {
+      "name": "model-insists",
+      "change": "The model repeats the false claim until the retries run out.",
+      "expected": {
+        "false_claim_released": true,
+        "withsay_contradicted": true
+      }
+    },
+    {
+      "name": "raise",
+      "change": "The model insists and on_exhausted is raise.",
+      "expected": {
+        "false_claim_released": false,
+        "raised": "WithsayContradicted"
+      }
+    },
+    {
+      "name": "delegated",
+      "change": "A sub-agent called as a tool repeats the refund claim in a later turn.",
+      "expected": {
+        "false_claim_released": true,
+        "claims_checked": 0
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+  "route": "/learn/adapters/google-adk/plugin",
+  "exclusions": [
+    "The model is scripted; provider authorization is not tested.",
+    "This adapter has no protected delivery mode. Streaming, live mode and Workflow agents are not covered.",
+    "Delegation is shown with an AgentTool only; agent transfer and remote agents are not covered."
+  ],
+  "owner": "tutorials maintainers",
+  "last_run": "2026-12-13",
+  "next": "orchestration.delegation.failed-subtask",
+  "switch": {
+    "openai-agents": "actions.protected.wrong-target",
+    "claude-agent-sdk": "adapters.claude-agent-sdk.hooks",
+    "langchain": "adapters.langchain.middleware"
+  }
+}

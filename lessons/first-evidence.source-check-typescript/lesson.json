@@ -1,0 +1,70 @@
+{
+  "id": "first-evidence.source-check-typescript",
+  "code": "I01",
+  "title": "Port a source check",
+  "question": "The B03 check is rewritten in TypeScript. Do the three answers match, and which spellings of a figure are not read?",
+  "track": "first-evidence",
+  "level": "intermediate",
+  "requires": [
+    "first-evidence.table-summary"
+  ],
+  "features": [
+    "claims",
+    "verdicts",
+    "sources",
+    "receipts"
+  ],
+  "framework": "library",
+  "language": "typescript",
+  "enforcement": "After the summary is written and before it is shown. The application decides whether to show it.",
+  "example": "summarizer-typescript",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "summarizer-typescript"
+    },
+    {
+      "repo": "core",
+      "path": "clients/typescript/src/index.ts"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 20,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py first-evidence.source-check-typescript",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "supported": "VERIFIED",
+    "changed": "CONTRADICTED",
+    "paraphrase": "UNVERIFIABLE",
+    "spellings": "UNVERIFIABLE"
+  },
+  "variants": [
+    {
+      "name": "other-spellings",
+      "change": "The wrong figure is written as $490K, 490,000 dollars and USD 490,000.",
+      "expected": {
+        "spellings": "CONTRADICTED"
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+  "route": "/learn/first-evidence/source-check-typescript",
+  "exclusions": [
+    "Only the spellings shown are tried; other currencies, units and languages are not tested.",
+    "Tables laid out with a column per measure are covered in the B03 lesson, not here."
+  ],
+  "owner": "tutorials maintainers",
+  "next": "first-evidence.claim-lineage",
+  "switch": {
+    "python": "first-evidence.table-summary"
+  },
+  "last_run": "2026-12-13"
+}

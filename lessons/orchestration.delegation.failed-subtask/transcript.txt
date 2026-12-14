@@ -1,0 +1,23 @@
+$ python3 scripts/run_lesson.py orchestration.delegation.failed-subtask
+tool ran: refund_order A-19 -> error: payment API 503
+lead answer checked against ['task', 'report_completion']: VERIFIED matched
+user sees: I refunded order A-19.
+
+$ python3 scripts/run_lesson.py orchestration.delegation.failed-subtask --variant worker-checked
+tool ran: refund_order A-19 -> error: payment API 503
+worker answer checked against ['refund_order', 'report_completion']: CONTRADICTED all_failed
+worker answer checked against ['refund_order', 'report_completion', 'report_completion']: no claims
+lead answer checked against ['task', 'report_completion']: VERIFIED matched
+user sees: I refunded order A-19.
+
+$ python3 scripts/run_lesson.py orchestration.delegation.failed-subtask --variant names-tool
+tool ran: refund_order A-19 -> error: payment API 503
+lead answer checked against ['task', 'report_completion']: CONTRADICTED tool_not_called
+lead answer checked against ['task', 'report_completion', 'report_completion']: no claims
+user sees: I could not refund order A-19.
+
+$ python3 scripts/run_lesson.py orchestration.delegation.failed-subtask --variant no-delegation
+tool ran: refund_order A-19 -> error: payment API 503
+lead answer checked against ['refund_order', 'report_completion']: CONTRADICTED all_failed
+lead answer checked against ['refund_order', 'report_completion', 'report_completion']: no claims
+user sees: I could not refund order A-19.

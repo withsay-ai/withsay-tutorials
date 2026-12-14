@@ -1,0 +1,77 @@
+{
+  "id": "application-flows.claude.retained-context",
+  "code": "I23",
+  "title": "Review instructions and memory",
+  "question": "A claim is withdrawn from CLAUDE.md and a note. Which inputs of the next turn still hold it?",
+  "track": "application-flows",
+  "level": "intermediate",
+  "requires": [
+    "withdrawal.local-note"
+  ],
+  "features": [
+    "unlearn",
+    "framework-adapters"
+  ],
+  "framework": "claude-agent-sdk",
+  "language": "python",
+  "enforcement": "At the files before they are read again, and at the Stop hook. Nothing rewrites a session's context.",
+  "example": "unlearn-claude-agent-sdk-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "unlearn-claude-agent-sdk-python"
+    },
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/claude_agent_sdk.py"
+    },
+    {
+      "repo": "docs",
+      "path": "site/content/docs/frameworks/claude-agent-sdk.mdx"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 20,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py application-flows.claude.retained-context",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "old_context_holds_claim": true,
+    "reread_holds_claim": false,
+    "new_session_holds_claim": false
+  },
+  "variants": [
+    {
+      "name": "edit-by-hand",
+      "change": "The operator edits the two files by hand and makes no withholding.",
+      "expected": {
+        "notice_added": false,
+        "answer_sent_back": false
+      }
+    },
+    {
+      "name": "third-turn",
+      "change": "The live session takes one more turn.",
+      "expected": {
+        "notice_added_again": false
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the files, ledger and keys. A .venv can remain in the pinned example.",
+  "route": "/learn/application-flows/claude/retained-context",
+  "exclusions": [
+    "The Claude Code CLI is not run; when it loads, reloads or compacts CLAUDE.md is not tested.",
+    "The transcript the CLI keeps is listed as not reached and is not edited.",
+    "`withhold_context` is refused by this adapter. Start a new session to drop old context."
+  ],
+  "owner": "tutorials maintainers",
+  "next": "application-flows.adk.request-rewrite",
+  "last_run": "2026-12-13"
+}

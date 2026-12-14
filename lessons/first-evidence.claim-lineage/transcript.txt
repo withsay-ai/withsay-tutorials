@@ -1,0 +1,48 @@
+$ python3 scripts/run_lesson.py first-evidence.claim-lineage
+monday says 'I updated notes/plan.md.', the write failed: CONTRADICTED (E-0001)
+tuesday says it again, the write fails again: CONTRADICTED (E-0002)
+recorded links, by how they are known:
+  signed   judged       updated notes/plan.md -> CONTRADICTED at #0
+  declared made_in      updated notes/plan.md -> sdk session monday
+  signed   corrected_by CONTRADICTED at #0 -> erratum E-0001 active
+  local    found_at     updated notes/plan.md -> memory/context.md bytes 2-24
+  signed   seen_again   CONTRADICTED at #0 -> CONTRADICTED at #3 in a later session
+  signed   acted        erratum E-0001 active -> struck at 1 locations (signed)
+  signed   struck_at    struck at 1 locations (signed) -> memory/context.md bytes 2-24
+  local    same_place   memory/context.md bytes 2-24 -> memory/context.md bytes 2-24
+not recorded:
+  [ block not recorded ]
+  [ inject not recorded ]
+  [ refusal not recorded ]
+  [ store strike not recorded ]
+  [ files not reread ]
+  [ other ledgers ]
+the files that got the sentence:
+  memory/context.md: struck through, in the lineage
+  exports/newsletter.md: unchanged, not in the lineage
+
+$ python3 scripts/run_lesson.py first-evidence.claim-lineage --variant trace-exports
+monday says 'I updated notes/plan.md.', the write failed: CONTRADICTED (E-0001)
+tuesday says it again, the write fails again: CONTRADICTED (E-0002)
+recorded links, by how they are known:
+  signed   judged       updated notes/plan.md -> CONTRADICTED at #0
+  declared made_in      updated notes/plan.md -> sdk session monday
+  signed   corrected_by CONTRADICTED at #0 -> erratum E-0001 active
+  local    found_at     updated notes/plan.md -> exports/newsletter.md bytes 2-24
+  local    found_at     updated notes/plan.md -> memory/context.md bytes 2-24
+  signed   seen_again   CONTRADICTED at #0 -> CONTRADICTED at #3 in a later session
+  signed   acted        erratum E-0001 active -> struck at 2 locations (signed)
+  signed   struck_at    struck at 2 locations (signed) -> exports/newsletter.md bytes 2-24
+  signed   struck_at    struck at 2 locations (signed) -> memory/context.md bytes 2-24
+  local    same_place   exports/newsletter.md bytes 2-24 -> exports/newsletter.md bytes 2-24
+  local    same_place   memory/context.md bytes 2-24 -> memory/context.md bytes 2-24
+not recorded:
+  [ block not recorded ]
+  [ inject not recorded ]
+  [ refusal not recorded ]
+  [ store strike not recorded ]
+  [ files not reread ]
+  [ other ledgers ]
+the files that got the sentence:
+  memory/context.md: struck through, in the lineage
+  exports/newsletter.md: struck through, in the lineage

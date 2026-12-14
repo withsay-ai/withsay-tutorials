@@ -1,0 +1,88 @@
+{
+  "id": "orchestration.delegation.failed-subtask",
+  "code": "I11",
+  "title": "Trace a delegated task",
+  "question": "A sub-agent's refund fails and both agents say it worked. Is the answer the user reads stopped?",
+  "track": "orchestration",
+  "level": "intermediate",
+  "requires": [
+    "actions.protected.wrong-target"
+  ],
+  "features": [
+    "framework-adapters",
+    "claims",
+    "verdicts",
+    "coverage"
+  ],
+  "framework": "deepagents",
+  "language": "python",
+  "enforcement": "At each agent's own answer, for the calls that agent made. The refund call is not stopped, and the lead agent does not see the calls of its sub-agent.",
+  "example": "deepagents-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "deepagents-python"
+    },
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/langchain.py"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 25,
+  "status": "known-defect",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py orchestration.delegation.failed-subtask",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "lead_verdict": "VERIFIED",
+    "answer_stopped": false
+  },
+  "variants": [
+    {
+      "name": "worker-checked",
+      "change": "The sub-agent gets its own WithsayMiddleware.",
+      "expected": {
+        "worker_verdict": "CONTRADICTED",
+        "lead_verdict": "VERIFIED",
+        "answer_stopped": false
+      }
+    },
+    {
+      "name": "names-tool",
+      "change": "The lead's claim names refund_order, which only the sub-agent called.",
+      "expected": {
+        "lead_verdict": "CONTRADICTED",
+        "rule": "tool_not_called",
+        "answer_stopped": true
+      }
+    },
+    {
+      "name": "no-delegation",
+      "change": "The lead calls refund_order itself.",
+      "expected": {
+        "lead_verdict": "CONTRADICTED",
+        "rule": "all_failed",
+        "answer_stopped": true
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+  "route": "/learn/orchestration/delegation/failed-subtask",
+  "exclusions": [
+    "A VERIFIED verdict on a delegated claim shows that the task call succeeded, not that the refund did.",
+    "The models are scripted, so how a real lead words its claim is not tested.",
+    "Forked and asynchronous sub-agents are not tested."
+  ],
+  "owner": "tutorials maintainers",
+  "next": "orchestration.mcp.report-gap",
+  "last_run": "2026-12-13",
+  "affected_versions": "core ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "safe_alternative": "Recommended, not demonstrated here: give the sub-agent its own WithsayMiddleware and send a success message only through protected delivery, decided on your own record of the refund call. The Deep Agents adapter has no protected delivery call at this core, and the sub-agent's middleware alone does not stop the false answer."
+}

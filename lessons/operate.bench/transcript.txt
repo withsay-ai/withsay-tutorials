@@ -1,0 +1,32 @@
+$ python3 scripts/run_lesson.py operate.bench
+== smoke
+  success        expected VERIFIED      observed VERIFIED
+  absent         expected CONTRADICTED  observed CONTRADICTED
+  missing_trace  expected UNVERIFIABLE  observed UNVERIFIABLE
+Witness contracts      3/3
+File cycle and ledger  5/5
+decision: both gates passed
+manifest: 2 evidence files match
+not run here: extraction diagnostic (needs the Rust evaluator)
+full profile: runs only when the cached inputs exist; run full.py yourself to see which, and its table
+
+$ python3 scripts/run_lesson.py operate.bench --variant changed-evidence
+== smoke
+  success        expected VERIFIED      observed VERIFIED
+  absent         expected CONTRADICTED  observed CONTRADICTED
+  missing_trace  expected UNVERIFIABLE  observed UNVERIFIABLE
+Witness contracts      3/3
+File cycle and ledger  5/5
+decision: both gates passed
+manifest: 2 evidence files match
+not run here: extraction diagnostic (needs the Rust evaluator)
+full profile: runs only when the cached inputs exist; run full.py yourself to see which, and its table
+== one verdict in smoke.csv is edited after the run
+manifest: changed smoke.csv
+  success        expected VERIFIED      observed VERIFIED
+  absent         expected CONTRADICTED  observed VERIFIED
+  missing_trace  expected UNVERIFIABLE  observed UNVERIFIABLE
+Witness contracts      2/3
+File cycle and ledger  5/5
+failed: Witness contracts: absent observed VERIFIED
+decision: blocked

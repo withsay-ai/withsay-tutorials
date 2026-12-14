@@ -1,0 +1,57 @@
+$ python3 scripts/run_lesson.py application-flows.custom-adapter
+== python
+completed        apply=applied actions=applied,applied kept=0/2 verify=incomplete
+                 restore=restored kept=2/2
+accepted         apply=partly_applied actions=failed,failed kept=2/2 verify=found
+                 later, provider finishes: kept=0/2 show=partly_applied
+rejected         apply=partly_applied actions=failed,failed kept=2/2 verify=found
+partial          apply=partly_applied actions=applied,failed kept=1/2 verify=found
+lost-reply       apply=partly_applied actions=failed,failed kept=0/2 verify=needs_attention
+duplicate-retry  apply=applied retry=partly_applied replayed=yes provider-writes=2 show=applied
+delayed-index    apply=applied verify-before-reindex=found verify-after=incomplete
+daemon-up        decision=deliver reasons=- shown="Order A-17 was cancelled."
+daemon-down      decision=hold reasons=claim_not_verified,witness_unavailable shown="We could not confirm the requested change."
+== typescript
+completed        apply=applied actions=applied,applied kept=0/2 verify=incomplete
+                 restore=restored kept=2/2
+accepted         apply=partly_applied actions=failed,failed kept=2/2 verify=found
+                 later, provider finishes: kept=0/2 show=partly_applied
+rejected         apply=partly_applied actions=failed,failed kept=2/2 verify=found
+partial          apply=partly_applied actions=applied,failed kept=1/2 verify=found
+lost-reply       apply=partly_applied actions=failed,failed kept=0/2 verify=needs_attention
+duplicate-retry  apply=applied retry=partly_applied replayed=yes provider-writes=2 show=applied
+delayed-index    apply=applied verify-before-reindex=found verify-after=incomplete
+daemon-up        decision=deliver reasons=- shown="Order A-17 was cancelled."
+daemon-down      decision=hold reasons=claim_not_verified,witness_unavailable shown="We could not confirm the requested change."
+== unsupported by this adapter
+delete, vector column, a route marked complete, reconcile after a lost reply
+python and typescript rows: identical
+
+$ python3 scripts/run_lesson.py application-flows.custom-adapter --variant no-readback
+== python
+completed        apply=applied actions=applied,applied kept=0/2 verify=incomplete
+                 restore=restored kept=2/2
+accepted         apply=applied actions=applied,applied kept=2/2 verify=found
+                 later, provider finishes: kept=0/2 show=applied
+rejected         apply=partly_applied actions=failed,failed kept=2/2 verify=found
+partial          apply=partly_applied actions=applied,failed kept=1/2 verify=found
+lost-reply       apply=partly_applied actions=failed,failed kept=0/2 verify=needs_attention
+duplicate-retry  apply=applied retry=partly_applied replayed=yes provider-writes=2 show=applied
+delayed-index    apply=applied verify-before-reindex=found verify-after=incomplete
+daemon-up        decision=deliver reasons=- shown="Order A-17 was cancelled."
+daemon-down      decision=hold reasons=claim_not_verified,witness_unavailable shown="We could not confirm the requested change."
+== typescript
+completed        apply=applied actions=applied,applied kept=0/2 verify=incomplete
+                 restore=restored kept=2/2
+accepted         apply=applied actions=applied,applied kept=2/2 verify=found
+                 later, provider finishes: kept=0/2 show=applied
+rejected         apply=partly_applied actions=failed,failed kept=2/2 verify=found
+partial          apply=partly_applied actions=applied,failed kept=1/2 verify=found
+lost-reply       apply=partly_applied actions=failed,failed kept=0/2 verify=needs_attention
+duplicate-retry  apply=applied retry=partly_applied replayed=yes provider-writes=2 show=applied
+delayed-index    apply=applied verify-before-reindex=found verify-after=incomplete
+daemon-up        decision=deliver reasons=- shown="Order A-17 was cancelled."
+daemon-down      decision=hold reasons=claim_not_verified,witness_unavailable shown="We could not confirm the requested change."
+== unsupported by this adapter
+delete, vector column, a route marked complete, reconcile after a lost reply
+python and typescript rows: identical

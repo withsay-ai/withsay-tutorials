@@ -1,0 +1,76 @@
+{
+  "id": "first-evidence.table-summary",
+  "code": "B03",
+  "title": "Check a summary against a table",
+  "question": "A summary keeps its wording and changes one figure from the table. Which sentences can the check decide?",
+  "track": "first-evidence",
+  "level": "beginner",
+  "requires": [],
+  "features": [
+    "claims",
+    "verdicts",
+    "sources",
+    "receipts"
+  ],
+  "framework": "library",
+  "language": "python",
+  "enforcement": "After the summary is written and before it is shown. The application decides whether to show it.",
+  "example": "summarizer-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "summarizer-python"
+    },
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/client.py"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 15,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py first-evidence.table-summary",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "supported": "VERIFIED",
+    "changed": "CONTRADICTED",
+    "paraphrase": "UNVERIFIABLE"
+  },
+  "variants": [
+    {
+      "name": "neighbor-figure",
+      "change": "The changed figure is the other row's figure.",
+      "expected": {
+        "changed": "UNVERIFIABLE",
+        "rule": "ambiguous"
+      }
+    },
+    {
+      "name": "column-table",
+      "change": "The same data is a table with a region column and a revenue column.",
+      "expected": {
+        "all": "UNVERIFIABLE",
+        "rule": "absent"
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+  "route": "/learn/first-evidence/table-summary",
+  "exclusions": [
+    "A cell is not looked up by its row and column headers; only a row that itself holds the sentence's words is matched.",
+    "VERIFIED means found in the supplied source, not true."
+  ],
+  "owner": "tutorials maintainers",
+  "next": "first-evidence.source-check-typescript",
+  "switch": {
+    "typescript": "first-evidence.source-check-typescript"
+  },
+  "last_run": "2026-12-13"
+}

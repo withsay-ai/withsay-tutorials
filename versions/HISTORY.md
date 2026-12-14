@@ -10,7 +10,7 @@
 
 - A checkout of the pinned core with its submodules, detached at the pinned commits.
 - A `withsay` binary built from that checkout with Rust 1.95 or newer.
-- Python 3.12 and Node 22.
+- Python 3.12. TypeScript lessons need Node 22.18 or newer, and npm. CI uses Node 22.
 
 ## Deprecations
 

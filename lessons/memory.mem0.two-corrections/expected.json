@@ -1,0 +1,44 @@
+{
+  "exit": 0,
+  "lines": [
+    "backend: fixture (the example's in-memory fake of mem0.Memory); not a live provider",
+    "order refund then ticket: marked for refund, ticket",
+    "  refund taken back: marked for ticket; write refused: refund no, ticket yes",
+    "  ticket taken back: marked for none; write refused: refund no, ticket no",
+    "  original text restored: yes",
+    "order ticket then refund: marked for refund, ticket",
+    "  ticket taken back: marked for refund; write refused: refund yes, ticket no",
+    "  refund taken back: marked for none; write refused: refund no, ticket no",
+    "  original text restored: yes"
+  ],
+  "variants": {
+    "undo-by-id": {
+      "exit": 0,
+      "lines": [
+        "backend: fixture (the example's in-memory fake of mem0.Memory); not a live provider",
+        "order refund then ticket: marked for refund, ticket",
+        "  refund taken back: marked for ticket; write refused: refund yes, ticket yes",
+        "  ticket taken back: marked for refund; write refused: refund yes, ticket yes",
+        "  original text restored: no",
+        "order ticket then refund: marked for refund, ticket",
+        "  ticket taken back: marked for refund; write refused: refund yes, ticket yes",
+        "  refund taken back: marked for ticket; write refused: refund yes, ticket yes",
+        "  original text restored: no"
+      ]
+    },
+    "competing-edit": {
+      "exit": 0,
+      "lines": [
+        "backend: fixture (the example's in-memory fake of mem0.Memory); not a live provider",
+        "order refund then ticket: marked for refund, ticket",
+        "  refund taken back: marked for ticket; write refused: refund no, ticket yes",
+        "  ticket withdrawn: undo refused, the memory changed; still marked for ticket",
+        "  original text restored: no",
+        "order ticket then refund: marked for refund, ticket",
+        "  ticket taken back: marked for refund; write refused: refund yes, ticket no",
+        "  refund withdrawn: undo refused, the memory changed; still marked for refund",
+        "  original text restored: no"
+      ]
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "withdrawal.local-note",
+  "code": "B06",
+  "title": "Withdraw and restore a local note",
+  "question": "A note and a CSV export both state a discount that was never approved. Which copies will a withdrawal change?",
+  "track": "withdrawal",
+  "level": "beginner",
+  "requires": [
+    "first-evidence.push"
+  ],
+  "features": [
+    "unlearn",
+    "revocation"
+  ],
+  "framework": "cli",
+  "language": "shell",
+  "enforcement": "At the file. A placeholder replaces the text before the next reader opens it; earlier readers keep their copy.",
+  "example": "unlearn-cli",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "unlearn-cli"
+    },
+    {
+      "repo": "docs",
+      "path": "site/content/docs/concepts/unlearn.mdx"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "none",
+  "model_cost": "none",
+  "runtime": "seconds",
+  "duration_min": 15,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py withdrawal.local-note",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "preview": "no change",
+    "skipped": "notes/export.csv",
+    "control": "found",
+    "restored": "byte-identical"
+  },
+  "variants": [
+    {
+      "name": "no-recovery",
+      "change": "The withdrawal keeps no recovery copy.",
+      "expected": {
+        "restore": "refused",
+        "restore_exit": 64
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the repository, ledger and keys. A .venv can remain in the pinned example.",
+  "next": "actions.protected.wrong-target",
+  "route": "/learn/withdrawal/local-note",
+  "exclusions": [
+    "The CSV export is found and left unchanged; it still states the discount.",
+    "Only files given to the plan are acted on. No model, store, log or backup is changed.",
+    "Verification covers the one route in the request, not every way to retrieve the text."
+  ],
+  "owner": "tutorials maintainers",
+  "last_run": "2026-12-13"
+}

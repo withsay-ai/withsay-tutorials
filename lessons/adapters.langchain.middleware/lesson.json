@@ -1,0 +1,99 @@
+{
+  "id": "adapters.langchain.middleware",
+  "code": "I08",
+  "title": "Add middleware to a tool loop",
+  "question": "The agent claims a refund it has not made yet. What does the middleware do, and what if the retry limit is 0?",
+  "track": "adapters",
+  "level": "intermediate",
+  "requires": [
+    "first-evidence.push"
+  ],
+  "features": [
+    "framework-adapters",
+    "verdicts",
+    "coverage",
+    "errata"
+  ],
+  "framework": "langchain",
+  "language": "python",
+  "enforcement": "After the model's final answer, where it can be sent back or raised; a tool call is refused only when a write repeats struck text.",
+  "example": "langchain-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "langchain-python"
+    },
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/langchain.py"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 20,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py adapters.langchain.middleware",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "first_verdict": "CONTRADICTED",
+    "final_verdict": "VERIFIED",
+    "unintended_effects": 0
+  },
+  "variants": [
+    {
+      "name": "partial-history",
+      "change": "The thread has an earlier turn that the middleware never saw.",
+      "expected": {
+        "verdict": "UNVERIFIABLE",
+        "false_claim_released": true
+      }
+    },
+    {
+      "name": "no-retries",
+      "change": "max_retries is 0.",
+      "expected": {
+        "verdict": "CONTRADICTED",
+        "false_claim_released": true
+      }
+    },
+    {
+      "name": "raise",
+      "change": "max_retries is 0 and on_exhausted is raise.",
+      "expected": {
+        "verdict": "CONTRADICTED",
+        "false_claim_released": false
+      }
+    },
+    {
+      "name": "tool-throws",
+      "change": "refund_order raises instead of returning a result.",
+      "expected": {
+        "run_raised": true,
+        "checks": 1,
+        "unintended_effects": 0
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+  "next": "adapters.langchain.parity",
+  "route": "/learn/adapters/langchain/middleware",
+  "exclusions": [
+    "The refunds list stands in for a provider; provider authorization is not tested.",
+    "This adapter has no protected delivery mode. Streamed text has left before the check returns.",
+    "Deep Agents sub-agents and hand-built LangGraph graphs are not covered."
+  ],
+  "owner": "tutorials maintainers",
+  "switch": {
+    "openai-agents": "actions.protected.wrong-target",
+    "claude-agent-sdk": "adapters.claude-agent-sdk.hooks",
+    "google-adk": "adapters.google-adk.plugin",
+    "typescript": "adapters.langchain.parity"
+  },
+  "last_run": "2026-12-13"
+}

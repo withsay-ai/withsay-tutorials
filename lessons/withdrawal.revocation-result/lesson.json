@@ -1,0 +1,67 @@
+{
+  "id": "withdrawal.revocation-result",
+  "code": "B05",
+  "title": "Read a revocation result",
+  "question": "A store search stops returning a withdrawn agreement. Does that show the agreement is gone?",
+  "track": "withdrawal",
+  "level": "beginner",
+  "requires": [
+    "first-evidence.push"
+  ],
+  "features": [
+    "revocation",
+    "verdicts",
+    "receipts"
+  ],
+  "framework": "cli",
+  "language": "shell",
+  "enforcement": "Nowhere. The check reads what you hand it and signs a result; it stops and changes nothing.",
+  "example": "revocation-cli",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "revocation-cli"
+    },
+    {
+      "repo": "docs",
+      "path": "site/content/docs/concepts/revocation.mdx"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "none",
+  "model_cost": "none",
+  "runtime": "seconds",
+  "duration_min": 10,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py withdrawal.revocation-result",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "matching_route": "CONTRADICTED",
+    "fixed_route": "UNVERIFIABLE",
+    "untested_copy_holds_text": true
+  },
+  "variants": [
+    {
+      "name": "export-tested",
+      "change": "The export is handed to the second check as a route.",
+      "expected": {
+        "export_route": "CONTRADICTED",
+        "check_exit": 2
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the request files, ledger and keys.",
+  "next": "withdrawal.retrieval-route",
+  "route": "/learn/withdrawal/revocation-result",
+  "exclusions": [
+    "A result covers only the routes in the request. There is no exit code that means the source is gone.",
+    "Withsay calls no store and reads no export by itself; you hand it what each route returned.",
+    "The check changes and stops nothing."
+  ],
+  "owner": "tutorials maintainers",
+  "last_run": "2026-12-13"
+}

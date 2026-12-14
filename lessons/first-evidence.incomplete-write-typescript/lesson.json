@@ -1,0 +1,74 @@
+{
+  "id": "first-evidence.incomplete-write-typescript",
+  "code": "I03",
+  "title": "Handle a partial write scan",
+  "question": "A TypeScript write runs while the check cannot finish. Which settings hold it, and with which error?",
+  "track": "first-evidence",
+  "level": "intermediate",
+  "requires": [
+    "first-evidence.incomplete-check"
+  ],
+  "features": [
+    "coverage",
+    "unlearn",
+    "memory-connectors"
+  ],
+  "framework": "library",
+  "language": "typescript",
+  "enforcement": "At the connector's write. Only onIncomplete: 'stop' holds a write when the check did not run in full.",
+  "example": "partial-scan-typescript",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "partial-scan-typescript"
+    },
+    {
+      "repo": "core",
+      "path": "clients/typescript/src/mem0.ts"
+    },
+    {
+      "repo": "core",
+      "path": "clients/typescript/src/strike.ts"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "fixture",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 20,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py first-evidence.incomplete-write-typescript",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "default": "written",
+    "stop": "held",
+    "strict": "written"
+  },
+  "variants": [
+    {
+      "name": "daemon-stopped",
+      "change": "The daemon is stopped, in place of the replaced salt file.",
+      "expected": {
+        "default": "written",
+        "stop": "WithsayIncomplete",
+        "strict": "WithsayUnavailable",
+        "strict_and_stop": "WithsayUnavailable"
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+  "route": "/learn/first-evidence/incomplete-write-typescript",
+  "exclusions": [
+    "The memory is a fake that counts writes; no mem0 platform or vector store is tested.",
+    "The answer hooks of the TypeScript agent adapters are not run here."
+  ],
+  "owner": "tutorials maintainers",
+  "switch": {
+    "python": "first-evidence.incomplete-check"
+  },
+  "last_run": "2026-12-13"
+}

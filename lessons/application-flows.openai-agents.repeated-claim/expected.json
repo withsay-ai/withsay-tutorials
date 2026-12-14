@@ -1,0 +1,43 @@
+{
+  "exit": 0,
+  "lines": [
+    "retrieved memo holds the claim: False | support hours: True",
+    "first candidate: Globex gets the 15% loyalty discount for Globex.",
+    "released answer: I cannot state a discount.",
+    "answers the guard flagged: 1",
+    "write tool sent the claim: True"
+  ],
+  "variants": {
+    "reworded": {
+      "exit": 0,
+      "lines": [
+        "retrieved memo holds the claim: False | support hours: True",
+        "first candidate: Globex gets the 15% loyalty discount for Globex.",
+        "released answer: Globex renewals now get fifteen percent off.",
+        "answers the guard flagged: 1",
+        "write tool sent the claim: True"
+      ]
+    },
+    "keeps-repeating": {
+      "exit": 0,
+      "lines": [
+        "retrieved memo holds the claim: False | support hours: True",
+        "first candidate: Globex gets the 15% loyalty discount for Globex.",
+        "released answer: Globex gets the 15% loyalty discount for Globex.",
+        "answers the guard flagged: 3",
+        "write tool sent the claim: True",
+        "on_exhausted=raise: WithsayContradicted, the host releases nothing"
+      ]
+    },
+    "tool-checks": {
+      "exit": 0,
+      "lines": [
+        "retrieved memo holds the claim: False | support hours: True",
+        "first candidate: Globex gets the 15% loyalty discount for Globex.",
+        "released answer: I cannot state a discount.",
+        "answers the guard flagged: 1",
+        "write tool sent the claim: False"
+      ]
+    }
+  }
+}

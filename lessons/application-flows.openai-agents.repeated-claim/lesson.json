@@ -1,0 +1,87 @@
+{
+  "id": "application-flows.openai-agents.repeated-claim",
+  "code": "I22",
+  "title": "Hold a repeated pricing claim",
+  "question": "A retired claim is withdrawn from the memo and the model repeats it. What does the guard stop?",
+  "track": "application-flows",
+  "level": "intermediate",
+  "requires": [
+    "withdrawal.local-note"
+  ],
+  "features": [
+    "unlearn",
+    "framework-adapters"
+  ],
+  "framework": "openai-agents",
+  "language": "python",
+  "enforcement": "At the final answer, by the output guardrail. A write tool is stopped only by the tool's own check.",
+  "example": "unlearn-openai-agents-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "unlearn-openai-agents-python"
+    },
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/openai_agents.py"
+    },
+    {
+      "repo": "docs",
+      "path": "site/content/docs/frameworks/openai-agents.mdx"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 20,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py application-flows.openai-agents.repeated-claim",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "retrieved_memo_holds_claim": false,
+    "released_answer_holds_claim": false,
+    "write_tool_sent_claim": true
+  },
+  "variants": [
+    {
+      "name": "reworded",
+      "change": "The rewrite states the discount in other words.",
+      "expected": {
+        "released_answer_states_the_discount": true
+      }
+    },
+    {
+      "name": "keeps-repeating",
+      "change": "The model repeats the claim every time it is sent back.",
+      "expected": {
+        "released_answer_holds_claim": true,
+        "with_on_exhausted_raise": "WithsayContradicted"
+      }
+    },
+    {
+      "name": "tool-checks",
+      "change": "The write tool scans its text before it writes.",
+      "expected": {
+        "write_tool_sent_claim": false
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the files, ledger and keys. A .venv can remain in the pinned example.",
+  "route": "/learn/application-flows/openai-agents/repeated-claim",
+  "exclusions": [
+    "The model is scripted; nothing shows how often a real model repeats a retired claim.",
+    "The guard matches the marker you give; a reworded claim is released.",
+    "The guard does not authorize tool calls. Use protected delivery or a check inside the tool."
+  ],
+  "owner": "tutorials maintainers",
+  "next": "application-flows.claude.retained-context",
+  "switch": {
+    "google-adk": "application-flows.adk.request-rewrite"
+  },
+  "last_run": "2026-12-13"
+}

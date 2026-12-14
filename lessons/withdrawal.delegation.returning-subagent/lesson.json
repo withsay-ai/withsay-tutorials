@@ -1,0 +1,68 @@
+{
+  "id": "withdrawal.delegation.returning-subagent",
+  "code": "A03",
+  "title": "Check a returning sub-agent",
+  "question": "A withheld offer is sent back through a delegated task. Which edge stops it first?",
+  "track": "withdrawal",
+  "level": "advanced",
+  "requires": [
+    "withdrawal.local-note",
+    "orchestration.delegation.failed-subtask"
+  ],
+  "features": [
+    "unlearn",
+    "framework-adapters"
+  ],
+  "framework": "deepagents",
+  "language": "python",
+  "enforcement": "At each guarded agent's answer. Task arguments, a sub-agent's own memory and text already delivered are not stopped.",
+  "example": "unlearn-multiagent-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "unlearn-multiagent-python"
+    },
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/langchain.py"
+    },
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/unlearn.py"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 30,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py withdrawal.delegation.returning-subagent",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "first_blocked_edge": "worker answer",
+    "user_sees_offer": false
+  },
+  "variants": [
+    {
+      "name": "worker-unguarded",
+      "change": "The sub-agent has no WithsayMiddleware.",
+      "expected": {
+        "first_blocked_edge": "lead answer",
+        "user_sees_offer": false
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+  "route": "/learn/withdrawal/delegation/returning-subagent",
+  "exclusions": [
+    "A scripted model decides what each agent says; a real model can keep repeating until retries run out.",
+    "The sub-agent's own memory is neither searched nor changed."
+  ],
+  "owner": "tutorials maintainers",
+  "last_run": "2026-12-13"
+}

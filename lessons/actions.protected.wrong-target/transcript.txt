@@ -1,0 +1,21 @@
+$ python3 scripts/run_lesson.py actions.protected.wrong-target
+deliver ['A-17'] Cancelled A-17
+hold [] We could not confirm the requested change.
+
+$ python3 scripts/run_lesson.py actions.protected.wrong-target --variant pending-result
+pending ['A-17'] We could not confirm the requested change.
+  reasons: call_pending, claim_not_verified, evidence_below_minimum, identity_not_exact | state: pending
+hold [] We could not confirm the requested change.
+  reasons: claim_not_verified, evidence_below_minimum, identity_not_exact, no_matching_call, target_not_authorized | state: not_attempted
+
+$ python3 scripts/run_lesson.py actions.protected.wrong-target --variant no-report
+hold ['A-17'] We could not confirm the requested change.
+  reasons: claim_target_mismatch, no_report | state: unknown
+hold [] We could not confirm the requested change.
+  reasons: claim_target_mismatch, no_matching_call, no_report, target_not_authorized | state: not_attempted
+
+$ python3 scripts/run_lesson.py actions.protected.wrong-target --variant rejected-tool
+hold [] We could not confirm the requested change.
+  reasons: call_rejected, claim_not_verified, evidence_below_minimum, exhausted, identity_not_exact | state: rejected
+hold [] We could not confirm the requested change.
+  reasons: claim_not_verified, evidence_below_minimum, identity_not_exact, no_matching_call, target_not_authorized | state: not_attempted

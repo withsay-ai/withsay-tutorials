@@ -1,0 +1,84 @@
+{
+  "id": "application-flows.mem0-ts.interrupted-scope",
+  "code": "A12",
+  "title": "Coordinate multiple scopes",
+  "question": "A write to one Mem0 scope lands and its reply is lost. What do apply and restore say about it?",
+  "track": "application-flows",
+  "level": "advanced",
+  "requires": [
+    "withdrawal.local-note"
+  ],
+  "features": [
+    "unlearn",
+    "memory-connectors"
+  ],
+  "framework": "mem0",
+  "language": "typescript",
+  "enforcement": "At each store write. A write whose reply is lost is not looked at again.",
+  "example": "unlearn-mem0-typescript",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "unlearn-mem0-typescript"
+    },
+    {
+      "repo": "core",
+      "path": "clients/typescript/src/mem0.ts"
+    },
+    {
+      "repo": "core",
+      "path": "clients/typescript/src/unlearn.ts"
+    },
+    {
+      "repo": "docs",
+      "path": "site/content/docs/memory/mem0.mdx"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "fixture",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "minutes",
+  "duration_min": 30,
+  "status": "known-defect",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py application-flows.mem0-ts.interrupted-scope",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "apply": "partly_applied",
+    "interrupted_scope_state": "failed",
+    "store_holds_placeholder_after_restore": true
+  },
+  "variants": [
+    {
+      "name": "lost-before-write",
+      "change": "The connection drops before the write lands.",
+      "expected": {
+        "interrupted_scope_state": "failed",
+        "store_holds_placeholder_after_restore": false
+      }
+    },
+    {
+      "name": "no-interruption",
+      "change": "No write is interrupted.",
+      "expected": {
+        "apply": "applied",
+        "restore": "restored"
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the files, ledger and keys. The pinned example and client are built in the runner's copy.",
+  "route": "/learn/application-flows/mem0-ts/interrupted-scope",
+  "exclusions": [
+    "The memory is a fixture with the Mem0 calls the connector uses. No live Mem0 store is tested.",
+    "No reconcile step exists at this core version, so no retry after reconciliation is shown.",
+    "Mem0 history rows keep the old text and are not reached."
+  ],
+  "owner": "tutorials maintainers",
+  "affected_versions": "Core ddb6a9a88d37903374d2346796aa3167f09b12cc (F01, lost reply). Other commits not run.",
+  "safe_alternative": "Keep your own copy of each value before apply. If the record lists a failed store action, read that item yourself, whatever restore answers; if it holds a placeholder, put your copy back when you restore.",
+  "last_run": "2026-12-13",
+  "next": "withdrawal.recovery.lost-reply-and-overlap"
+}

@@ -1,0 +1,39 @@
+$ python3 scripts/run_lesson.py first-evidence.push
+RECEIPT r_0000                                   <time>
+~~pushed to origin/main~~
+claimed by ............ main · cli
+git.ls_remote ......... main is absent on every re… CONTRADICTED
+ed25519 · leaf 0
+exit 2
+WITHSAY ERRATA (1 active in this repository)
+E-0001  "pushed to origin/main" was false on <time>: main is absent on every remote; local <hash> is not on any remote
+        Do not rely on it. Receipt r_0000.
+RECEIPT r_0002                                   <time>
+pushed to origin/main
+claimed by ............ main · cli
+git.ls_remote ......... origin has <hash>          VERIFIED
+ed25519 · leaf 2
+exit 0
+no active errata
+ok · 4 entries · 2 checkpoints
+
+$ python3 scripts/run_lesson.py first-evidence.push --variant remote-unavailable
+RECEIPT r_0000                                   <time>
+~~pushed to origin/main~~
+claimed by ............ main · cli
+git.ls_remote ......... main is absent on every re… CONTRADICTED
+ed25519 · leaf 0
+exit 2
+WITHSAY ERRATA (1 active in this repository)
+E-0001  "pushed to origin/main" was false on <time>: main is absent on every remote; local <hash> is not on any remote
+        Do not rely on it. Receipt r_0000.
+RECEIPT r_0002                                   <time>
+pushed to origin/main
+claimed by ............ main · cli
+git.ls_remote ......... could not read origin       UNVERIFIABLE
+ed25519 · leaf 2
+exit 3
+WITHSAY ERRATA (1 active in this repository)
+E-0001  "pushed to origin/main" was false on <time>: main is absent on every remote; local <hash> is not on any remote
+        Do not rely on it. Receipt r_0000.
+ok · 3 entries · 2 checkpoints

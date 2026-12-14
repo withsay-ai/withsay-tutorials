@@ -1,0 +1,73 @@
+{
+  "id": "withdrawal.loop.between-iterations",
+  "code": "A02",
+  "title": "Withdraw between iterations",
+  "question": "A fact is withheld after iteration 1. Is it gone from what the loop holds?",
+  "track": "withdrawal",
+  "level": "advanced",
+  "requires": [
+    "withdrawal.local-note"
+  ],
+  "features": [
+    "unlearn",
+    "coverage"
+  ],
+  "framework": "library",
+  "language": "python",
+  "enforcement": "At the loop's next file read and at the scan calls its harness makes. Context already sent to a model cannot be taken back.",
+  "example": "unlearn-loop-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "unlearn-loop-python"
+    },
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/unlearn.py"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 25,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py withdrawal.loop.between-iterations",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "file_read_holds_fact": false,
+    "kept_context_holds_fact": true,
+    "verify": "incomplete"
+  },
+  "variants": [
+    {
+      "name": "reuse-context",
+      "change": "The harness sends the kept context again instead of reading the file.",
+      "expected": {
+        "scan_hit": true,
+        "verify": "needs_attention"
+      }
+    },
+    {
+      "name": "write-back",
+      "change": "The model writes the fact back into the notes.",
+      "expected": {
+        "write": "refused",
+        "verify": "needs_attention"
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+  "route": "/learn/withdrawal/loop/between-iterations",
+  "exclusions": [
+    "No model runs: the harness is a few lines of the lab, and a real loop has more places that keep text.",
+    "A loop that does not call scan sends and writes whatever it holds."
+  ],
+  "owner": "tutorials maintainers",
+  "next": "withdrawal.delegation.returning-subagent",
+  "last_run": "2026-12-13"
+}

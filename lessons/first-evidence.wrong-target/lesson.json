@@ -1,0 +1,76 @@
+{
+  "id": "first-evidence.wrong-target",
+  "code": "B02",
+  "title": "A-17 or A-170?",
+  "question": "The agent says it refunded order A-17, but its only refund call names A-170. What will the check report?",
+  "track": "first-evidence",
+  "level": "beginner",
+  "requires": [],
+  "features": [
+    "claims",
+    "verdicts"
+  ],
+  "framework": "library",
+  "language": "python",
+  "enforcement": "After the call and before the success message is shown. Nothing here stops the refund call itself.",
+  "example": "wrong-target-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "wrong-target-python"
+    },
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/client.py"
+    },
+    {
+      "repo": "core",
+      "path": "crates/withsay-tier0/src/lib.rs"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "seconds",
+  "duration_min": 10,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py first-evidence.wrong-target",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "neighbor": "UNVERIFIABLE",
+    "right": "VERIFIED"
+  },
+  "variants": [
+    {
+      "name": "last-digit",
+      "change": "The call names A-18, which differs from A-17 in the last digit.",
+      "expected": {
+        "neighbor": "UNVERIFIABLE",
+        "reason_code": "none",
+        "right": "VERIFIED"
+      }
+    },
+    {
+      "name": "id-in-result",
+      "change": "The A-170 result mentions A-17 in a note.",
+      "expected": {
+        "plain_write": "VERIFIED",
+        "identity": "bounded",
+        "id_arg_contract": "UNVERIFIABLE"
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+  "route": "/learn/first-evidence/wrong-target",
+  "exclusions": [
+    "The calls are written in the lab; no order system is asked, so nothing shows that money moved.",
+    "With a plain write declaration, a result that only mentions the id can verify the claim (the id-in-result variant)."
+  ],
+  "owner": "tutorials maintainers",
+  "next": "first-evidence.table-summary",
+  "last_run": "2026-12-13"
+}

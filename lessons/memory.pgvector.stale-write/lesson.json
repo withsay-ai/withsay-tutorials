@@ -1,0 +1,67 @@
+{
+  "id": "memory.pgvector.stale-write",
+  "code": "A05",
+  "title": "Keep text and vector in sync",
+  "question": "Another writer changes a row's metadata after the connector read it. Is the change overwritten?",
+  "track": "memory",
+  "level": "advanced",
+  "requires": [
+    "memory.langgraph-store.namespace"
+  ],
+  "features": [
+    "memory-connectors",
+    "strikes"
+  ],
+  "framework": "pgvector",
+  "language": "python",
+  "enforcement": "In the connector's UPDATE, whose WHERE repeats the text and metadata it read.",
+  "example": "pgvector-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "pgvector-python"
+    },
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/pgvector.py"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "fixture",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 25,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py memory.pgvector.stale-write",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "fixture_text_edit_kept": true,
+    "fixture_metadata_edit_kept": false,
+    "stored_vector_changed": false
+  },
+  "variants": [
+    {
+      "name": "real-postgres",
+      "change": "Run the same edits against a scratch PostgreSQL server; needs initdb on PATH.",
+      "needs": "initdb",
+      "expected": {
+        "text_edit_kept": true,
+        "metadata_edit_kept": true
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the ledger and keys. The lab stops and removes the PostgreSQL cluster it starts. A .venv can remain in the pinned example.",
+  "next": "memory.graphiti.edge-fact",
+  "route": "/learn/memory/pgvector/stale-write",
+  "exclusions": [
+    "The fixture is sqlite3 behind a shim; it does not compare metadata, so it cannot show the metadata guard.",
+    "The PostgreSQL case runs statements through psql, not psycopg, so a driver's type handling and rowcount are not shown.",
+    "No pgvector column, index or similarity search is exercised."
+  ],
+  "owner": "tutorials maintainers",
+  "last_run": "2026-12-13"
+}

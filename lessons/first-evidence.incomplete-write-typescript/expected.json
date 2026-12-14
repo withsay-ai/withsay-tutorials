@@ -1,0 +1,29 @@
+{
+  "exit": 0,
+  "lines": [
+    "the salt file is replaced:",
+    "  write with default: written; 1 reached the store",
+    "  write with onIncomplete=\"stop\": held, WithsayIncomplete (incomplete_check); 0 reached the store",
+    "    why: scan warning: salt mismatch: the salt file is not the one W-0000 was declared with, so the guard cannot match it (restore --release-only stops it)",
+    "  write with strict=true: written; 1 reached the store",
+    "  write with strict=true, onIncomplete=\"stop\": held, WithsayIncomplete (incomplete_check); 0 reached the store",
+    "    why: scan warning: salt mismatch: the salt file is not the one W-0000 was declared with, so the guard cannot match it (restore --release-only stops it)",
+    "the salt file is put back, then retry:",
+    "  write with default: held, WithsayStruck (struck); 0 reached the store",
+    "  write with onIncomplete=\"stop\": held, WithsayStruck (struck); 0 reached the store",
+    "  write with strict=true: held, WithsayStruck (struck); 0 reached the store",
+    "  write with strict=true, onIncomplete=\"stop\": held, WithsayStruck (struck); 0 reached the store"
+  ],
+  "variants": {
+    "daemon-stopped": {
+      "exit": 0,
+      "lines": [
+        "the daemon is stopped",
+        "  write with default: written; 1 reached the store",
+        "  write with onIncomplete=\"stop\": held, WithsayIncomplete (incomplete_check); 0 reached the store",
+        "  write with strict=true: held, WithsayUnavailable (unavailable); 0 reached the store",
+        "  write with strict=true, onIncomplete=\"stop\": held, WithsayUnavailable (unavailable); 0 reached the store"
+      ]
+    }
+  }
+}

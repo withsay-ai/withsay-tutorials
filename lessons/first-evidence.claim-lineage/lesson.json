@@ -1,0 +1,63 @@
+{
+  "id": "first-evidence.claim-lineage",
+  "code": "B04",
+  "title": "Follow a claim through a ledger",
+  "question": "A false claim is repeated a day later and copied into two files. Which links did the ledger record, and how?",
+  "track": "first-evidence",
+  "level": "beginner",
+  "requires": [],
+  "features": [
+    "claims",
+    "errata",
+    "strikes",
+    "lineage",
+    "ledger"
+  ],
+  "framework": "library",
+  "language": "python",
+  "enforcement": "After the claim is recorded. Strikes change the traced files only; lineage is read only and blocks nothing.",
+  "example": "lineage-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "lineage-python"
+    },
+    {
+      "repo": "docs",
+      "path": "design/lineage.md"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 15,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py first-evidence.claim-lineage",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "newsletter": "unchanged, not in the lineage"
+  },
+  "variants": [
+    {
+      "name": "trace-exports",
+      "change": "The exports folder is added to the trace paths.",
+      "expected": {
+        "newsletter": "struck through, in the lineage"
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+  "route": "/learn/first-evidence/claim-lineage",
+  "exclusions": [
+    "A link is what the ledger recorded, not proof that one statement caused another.",
+    "Files outside the trace paths, other ledgers and model memory are not searched."
+  ],
+  "owner": "tutorials maintainers",
+  "next": "first-evidence.incomplete-check",
+  "last_run": "2026-12-13"
+}

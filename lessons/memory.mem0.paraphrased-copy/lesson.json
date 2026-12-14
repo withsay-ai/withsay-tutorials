@@ -1,0 +1,79 @@
+{
+  "id": "memory.mem0.paraphrased-copy",
+  "code": "A06",
+  "title": "Trace a paraphrased copy",
+  "question": "A withheld memo is written back in other words. What still finds the copy?",
+  "track": "memory",
+  "level": "advanced",
+  "requires": [
+    "memory.mem0.correct-statement",
+    "withdrawal.local-note"
+  ],
+  "features": [
+    "memory-connectors",
+    "unlearn",
+    "revocation"
+  ],
+  "framework": "mem0",
+  "language": "python",
+  "enforcement": "At the connector's add, by version tag. Writes that go around it are only seen by a recheck.",
+  "example": "version-recheck-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "version-recheck-python"
+    },
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/mem0.py"
+    },
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/unlearn.py"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "fixture",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 25,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py memory.mem0.paraphrased-copy",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "tagged_copy_refused_at_add": true,
+    "tagged_copy_recheck": "CONTRADICTED"
+  },
+  "variants": [
+    {
+      "name": "untagged",
+      "change": "Write the same reworded copy without the version tag.",
+      "expected": {
+        "tagged_copy_refused_at_add": false,
+        "recheck": "UNVERIFIABLE"
+      }
+    },
+    {
+      "name": "competing-edit",
+      "change": "An editor changes the memory between the plan and the apply.",
+      "expected": {
+        "status": "partly_applied",
+        "editor_text_kept": true
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+  "route": "/learn/memory/mem0/paraphrased-copy",
+  "exclusions": [
+    "The store is an in-memory fake; no live or open-source Mem0 store was run.",
+    "A paraphrase without the tag is not detected, and no result here shows that no such copy exists.",
+    "Mem0 offers no conditional write here: an edit that lands between the connector's read and its write is lost.",
+    "Lost replies and overlapping holds are not exercised; the pinned version has known defects in both."
+  ],
+  "owner": "tutorials maintainers",
+  "last_run": "2026-12-13"
+}

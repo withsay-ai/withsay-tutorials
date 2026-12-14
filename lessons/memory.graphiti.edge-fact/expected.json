@@ -1,0 +1,40 @@
+{
+  "exit": 0,
+  "lines": [
+    "backend: fixture (the example's in-memory fake of graphiti_core.Graphiti); not a live provider",
+    "strike: changed edge e1; its fact and embedding are rewritten; edge e2 unchanged",
+    "episode ep-1, named by e1: unchanged, still says 'Call notes: Order A-17 was refunded on Monday.'",
+    "same episode through the connector's add_episode: refused yes",
+    "a direct rebuild from ep-1 writes edge e3: Order A-17 was refunded on Monday.",
+    "strike again: 1 changed; e3 marked: yes"
+  ],
+  "variants": {
+    "paraphrased-extraction": {
+      "exit": 0,
+      "lines": [
+        "backend: fixture (the example's in-memory fake of graphiti_core.Graphiti); not a live provider",
+        "strike: changed edge e1; its fact and embedding are rewritten; edge e2 unchanged",
+        "episode ep-1, named by e1: unchanged, still says 'Call notes: Order A-17 was refunded on Monday.'",
+        "same episode through the connector's add_episode: refused yes",
+        "a direct rebuild from ep-1 writes edge e3: A-17 got its money back on Monday.",
+        "strike again: 0 changed; e3 marked: no"
+      ]
+    },
+    "competing-edit": {
+      "exit": 0,
+      "lines": [
+        "backend: fixture (the example's in-memory fake of graphiti_core.Graphiti); not a live provider",
+        "strike of e1: not applied, changed",
+        "editor's fact on e1: kept"
+      ]
+    },
+    "edit-during-save": {
+      "exit": 0,
+      "lines": [
+        "backend: fixture (the example's in-memory fake of graphiti_core.Graphiti); not a live provider",
+        "strike of e1: applied",
+        "editor's fact on e1: lost"
+      ]
+    }
+  }
+}

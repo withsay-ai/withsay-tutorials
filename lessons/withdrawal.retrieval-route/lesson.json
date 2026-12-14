@@ -1,0 +1,79 @@
+{
+  "id": "withdrawal.retrieval-route",
+  "code": "I19",
+  "title": "Add a retrieval route",
+  "question": "Your store is corrected, your checkpoint is rebuilt and one archive is down. What can you report?",
+  "track": "withdrawal",
+  "level": "intermediate",
+  "requires": [
+    "withdrawal.revocation-result"
+  ],
+  "features": [
+    "revocation",
+    "verdicts",
+    "receipts"
+  ],
+  "framework": "library",
+  "language": "python",
+  "enforcement": "Nowhere. The application decides what to do with the result; the check stops and changes nothing.",
+  "example": "revocation-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "revocation-python"
+    },
+    {
+      "repo": "docs",
+      "path": "site/content/docs/concepts/revocation.mdx"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "scripted-local",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 20,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py withdrawal.retrieval-route",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "store_after_fix": "not observed",
+    "old_checkpoint": "leak",
+    "unreachable_route": "untested",
+    "status": "incomplete"
+  },
+  "variants": [
+    {
+      "name": "no-control",
+      "change": "The store holds no control note.",
+      "expected": {
+        "store_after_fix": "incomplete",
+        "rule": "route_unproven"
+      }
+    },
+    {
+      "name": "page-limit",
+      "change": "The application search returns one row per query.",
+      "expected": {
+        "store_after_fix": "incomplete",
+        "rule": "truncated"
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory. A .venv can remain in the pinned example.",
+  "next": "withdrawal.route-coverage-js",
+  "switch": {
+    "typescript": "withdrawal.route-coverage-js"
+  },
+  "route": "/learn/withdrawal/retrieval-route",
+  "exclusions": [
+    "complete is the application's own vouch; Withsay cannot tell that a search was cut.",
+    "The daemon never queries a store. It checks what the application sends.",
+    "The database, the checkpoint and the unreachable archive are stand-ins in the lab, not a vector store."
+  ],
+  "owner": "tutorials maintainers",
+  "last_run": "2026-12-13"
+}

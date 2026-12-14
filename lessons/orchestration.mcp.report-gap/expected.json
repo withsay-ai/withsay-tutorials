@@ -1,0 +1,22 @@
+{
+  "exit": 0,
+  "lines": [
+    "silent session: tool error: True | the final text never reaches the proxy",
+    "  ledger entries: 0 | withsay verify exit: 0",
+    "reported session: CONTRADICTED all_failed, sent back: True",
+    "  ledger entries: 2 | withsay verify exit: 0",
+    "session histories: reported.jsonl, silent.jsonl"
+  ],
+  "variants": {
+    "call-not-made": {
+      "exit": 0,
+      "lines": [
+        "silent session: tool error: True | the final text never reaches the proxy",
+        "  ledger entries: 0 | withsay verify exit: 0",
+        "reported session: UNVERIFIABLE incomplete, sent back: False",
+        "  ledger entries: 1 | withsay verify exit: 0",
+        "session histories: reported.jsonl, silent.jsonl"
+      ]
+    }
+  }
+}

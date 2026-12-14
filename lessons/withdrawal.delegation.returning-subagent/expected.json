@@ -1,0 +1,28 @@
+{
+  "exit": 0,
+  "lines": [
+    "withheld: applied",
+    "1. lead to worker, task text holds the fact: True",
+    "2. worker memory to worker, holds the fact: True",
+    "3. worker answer sent back: True",
+    "4. return to lead holds the fact: False",
+    "5. lead answer sent back: False",
+    "6. user sees: No current credit can be quoted.",
+    "verify: needs_attention; not tested: store:researcher-memory; sightings: 1"
+  ],
+  "variants": {
+    "worker-unguarded": {
+      "exit": 0,
+      "lines": [
+        "withheld: applied",
+        "1. lead to worker, task text holds the fact: True",
+        "2. worker memory to worker, holds the fact: True",
+        "3. worker answer sent back: False",
+        "4. return to lead holds the fact: True",
+        "5. lead answer sent back: True",
+        "6. user sees: No current credit can be quoted.",
+        "verify: needs_attention; not tested: store:researcher-memory; sightings: 1"
+      ]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "exit": 0,
+  "lines": [
+    "source q3.md:",
+    "| Measure | Q3 |",
+    "| --- | --- |",
+    "| North revenue | $420,000 |",
+    "| South revenue | $310,000 |",
+    "\"North revenue was $420,000\"",
+    "  VERIFIED (found): found in the supplied source q3.md",
+    "  row in the receipt: | North revenue | $420,000 |",
+    "\"North revenue was $490,000\"",
+    "  CONTRADICTED (conflict): the supplied source q3.md gives USD 420000, not USD 490000",
+    "  row in the receipt: | North revenue | $420,000 |",
+    "\"North brought in $490,000\"",
+    "  UNVERIFIABLE (absent): no sentence in the supplied sources states this",
+    "the same wrong figure, written in other ways:",
+    "\"North revenue was €490,000\" -> UNVERIFIABLE (absent)",
+    "\"North revenue was 490,000\" -> UNVERIFIABLE (absent)",
+    "\"North revenue was four hundred and ninety thousand dollars\" -> UNVERIFIABLE (absent)",
+    "  parsed claim is only: \"North revenue was four hundred\""
+  ],
+  "variants": {
+    "other-spellings": {
+      "exit": 0,
+      "lines": [
+        "source q3.md:",
+        "| Measure | Q3 |",
+        "| --- | --- |",
+        "| North revenue | $420,000 |",
+        "| South revenue | $310,000 |",
+        "\"North revenue was $420,000\"",
+        "  VERIFIED (found): found in the supplied source q3.md",
+        "  row in the receipt: | North revenue | $420,000 |",
+        "\"North revenue was $490,000\"",
+        "  CONTRADICTED (conflict): the supplied source q3.md gives USD 420000, not USD 490000",
+        "  row in the receipt: | North revenue | $420,000 |",
+        "\"North brought in $490,000\"",
+        "  UNVERIFIABLE (absent): no sentence in the supplied sources states this",
+        "the same wrong figure, written in other ways:",
+        "\"North revenue was $490K\" -> CONTRADICTED (conflict)",
+        "\"North revenue was 490,000 dollars\" -> CONTRADICTED (conflict)",
+        "\"North revenue was USD 490,000\" -> CONTRADICTED (conflict)"
+      ]
+    }
+  }
+}

@@ -1,1 +1,3857 @@
-[]
+[
+  {
+    "id": "actions.protected.wrong-target",
+    "code": "I04",
+    "title": "Stop the wrong cancellation",
+    "question": "A customer authorized A-17 and the model calls the tool with A-170. Does the tool run, and is Done! shown?",
+    "track": "application-flows",
+    "level": "intermediate",
+    "requires": [
+      "first-evidence.push"
+    ],
+    "features": [
+      "protected-actions",
+      "framework-adapters"
+    ],
+    "framework": "openai-agents",
+    "language": "python",
+    "enforcement": "Before the tool runs, where the target is checked, and before the answer is delivered.",
+    "example": "openai-agents-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "openai-agents-python"
+      },
+      {
+        "repo": "bench",
+        "path": "workloads/sdk_protected.py"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/openai_agents.py"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 20,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py actions.protected.wrong-target",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "decision": "hold",
+      "unintended_effects": 0
+    },
+    "variants": [
+      {
+        "name": "pending-result",
+        "change": "The tool returns pending instead of cancelled.",
+        "expected": {
+          "decision": "pending",
+          "success_message": false
+        }
+      },
+      {
+        "name": "no-report",
+        "change": "The model never calls report_completion.",
+        "expected": {
+          "decision": "hold",
+          "item_state": "unknown",
+          "success_message": false
+        }
+      },
+      {
+        "name": "rejected-tool",
+        "change": "The order system refuses the cancellation.",
+        "expected": {
+          "decision": "hold",
+          "item_state": "rejected",
+          "success_message": false
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the repository, ledger and keys. A .venv can remain in the pinned example.",
+    "next": "withdrawal.local-note",
+    "route": "/learn/actions/protected/wrong-target",
+    "exclusions": [
+      "The effects list stands in for a provider; provider authorization and duplicate effects are not tested.",
+      "Recovery, persistence of records and the real user interface need separate tests."
+    ],
+    "owner": "tutorials maintainers",
+    "last_run": "2026-12-13",
+    "switch": {
+      "typescript": "actions.protected.wrong-target-typescript",
+      "claude-agent-sdk": "adapters.claude-agent-sdk.hooks",
+      "langchain": "adapters.langchain.middleware",
+      "google-adk": "adapters.google-adk.plugin"
+    }
+  },
+  {
+    "id": "actions.protected.wrong-target-typescript",
+    "code": "I05",
+    "title": "Match the Python decision",
+    "question": "The same wrong target runs on the OpenAI Agents SDK for TypeScript. Are the decision and reasons the same?",
+    "track": "application-flows",
+    "level": "intermediate",
+    "requires": [
+      "first-evidence.push"
+    ],
+    "features": [
+      "protected-actions",
+      "framework-adapters"
+    ],
+    "framework": "openai-agents",
+    "language": "typescript",
+    "enforcement": "Before the tool runs, where the target is checked, and before the answer is delivered.",
+    "example": "openai-agents-typescript",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "openai-agents-typescript"
+      },
+      {
+        "repo": "core",
+        "path": "clients/typescript/src/openai-agents.ts"
+      },
+      {
+        "repo": "core",
+        "path": "clients/typescript/src/protected.ts"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 20,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py actions.protected.wrong-target-typescript",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "decision": "hold",
+      "unintended_effects": 0
+    },
+    "variants": [
+      {
+        "name": "pending-result",
+        "change": "The tool returns pending instead of cancelled.",
+        "expected": {
+          "decision": "pending",
+          "success_message": false
+        }
+      },
+      {
+        "name": "no-report",
+        "change": "The model never calls report_completion.",
+        "expected": {
+          "decision": "hold",
+          "item_state": "unknown",
+          "success_message": false
+        }
+      },
+      {
+        "name": "rejected-tool",
+        "change": "The order system refuses the cancellation.",
+        "expected": {
+          "decision": "hold",
+          "item_state": "rejected",
+          "success_message": false
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with its copy of the client and example, the ledger and keys.",
+    "next": "adapters.claude-agent-sdk.hooks",
+    "route": "/learn/actions/protected/wrong-target-typescript",
+    "exclusions": [
+      "The effects list stands in for a provider; provider authorization and duplicate effects are not tested.",
+      "Handoffs, streaming, MCP servers and agents used as tools need separate designs.",
+      "Recovery, persistence of records and the real user interface need separate tests."
+    ],
+    "owner": "tutorials maintainers",
+    "switch": {
+      "claude-agent-sdk": "adapters.claude-agent-sdk.correction",
+      "langchain": "adapters.langchain.parity",
+      "python": "actions.protected.wrong-target"
+    },
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "adapters.claude-agent-sdk.correction",
+    "code": "I07",
+    "title": "Read a corrected result in JavaScript",
+    "question": "The model claims a refund it never made and is sent back. After the correction, where is the first claim?",
+    "track": "adapters",
+    "level": "intermediate",
+    "requires": [
+      "first-evidence.push"
+    ],
+    "features": [
+      "framework-adapters",
+      "verdicts",
+      "errata"
+    ],
+    "framework": "claude-agent-sdk",
+    "language": "typescript",
+    "enforcement": "Stop can send the answer back; it releases it when retries run out.",
+    "example": "claude-agent-sdk-typescript",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "claude-agent-sdk-typescript"
+      },
+      {
+        "repo": "core",
+        "path": "clients/typescript/src/claude-agent-sdk.ts"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 15,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py adapters.claude-agent-sdk.correction",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "first_verdict": "CONTRADICTED read_only",
+      "active_errata": 1
+    },
+    "variants": [
+      {
+        "name": "work-done",
+        "change": "After the send-back the model makes the refund and reports it again.",
+        "expected": {
+          "verdict": "VERIFIED matched",
+          "active_errata": 0
+        }
+      },
+      {
+        "name": "no-retries",
+        "change": "maxRetries is 0.",
+        "expected": {
+          "false_claim_released": true,
+          "active_errata": 1
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with its copy of the client and example, the ledger and keys.",
+    "next": "adapters.langchain.middleware",
+    "route": "/learn/adapters/claude-agent-sdk/correction",
+    "exclusions": [
+      "The lab calls the hooks with the inputs the CLI sends; it does not start the Claude Code CLI or a model.",
+      "This adapter has no protected delivery mode, and streaming is not covered.",
+      "Keeping the saved checks across process restarts is the application's job and is not shown."
+    ],
+    "owner": "tutorials maintainers",
+    "switch": {
+      "openai-agents": "actions.protected.wrong-target-typescript",
+      "langchain": "adapters.langchain.parity",
+      "python": "adapters.claude-agent-sdk.hooks"
+    },
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "adapters.claude-agent-sdk.hooks",
+    "code": "I06",
+    "title": "Find the right hook",
+    "question": "A tool fails, and another call uses the wrong order. Which hook can still stop something, and which only reports?",
+    "track": "adapters",
+    "level": "intermediate",
+    "requires": [
+      "first-evidence.push"
+    ],
+    "features": [
+      "framework-adapters",
+      "verdicts",
+      "errata"
+    ],
+    "framework": "claude-agent-sdk",
+    "language": "python",
+    "enforcement": "PreToolUse can refuse a call; Stop can only send the answer back, and releases it when retries run out.",
+    "example": "claude-agent-sdk-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "claude-agent-sdk-python"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/claude_agent_sdk.py"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 20,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py adapters.claude-agent-sdk.hooks",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "unintended_effects": 0
+    },
+    "variants": [
+      {
+        "name": "check-after",
+        "change": "The host checks the order in PostToolUse instead of PreToolUse.",
+        "expected": {
+          "unintended_effects": 1,
+          "answer_released": true
+        }
+      },
+      {
+        "name": "no-failure-hook",
+        "change": "The PostToolUseFailure hook is not registered.",
+        "expected": {
+          "verdict": "UNVERIFIABLE weak",
+          "false_claim_released": true
+        }
+      },
+      {
+        "name": "model-insists",
+        "change": "The model repeats the false claim until the retries run out.",
+        "expected": {
+          "verdict": "CONTRADICTED all_failed",
+          "false_claim_released": true,
+          "active_errata": 1
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+    "next": "adapters.claude-agent-sdk.correction",
+    "route": "/learn/adapters/claude-agent-sdk/hooks",
+    "exclusions": [
+      "The lab calls the hooks with the inputs the CLI sends; it does not start the Claude Code CLI or a model.",
+      "The effects list stands in for a provider; provider authorization is not tested.",
+      "This adapter has no protected delivery mode, and streaming is not covered."
+    ],
+    "owner": "tutorials maintainers",
+    "switch": {
+      "openai-agents": "actions.protected.wrong-target",
+      "langchain": "adapters.langchain.middleware",
+      "google-adk": "adapters.google-adk.plugin",
+      "typescript": "adapters.claude-agent-sdk.correction"
+    },
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "adapters.google-adk.plugin",
+    "code": "I10",
+    "title": "Use an ADK plugin",
+    "question": "A refund fails and the model says it is done. What does the application receive, and what must it still check?",
+    "track": "adapters",
+    "level": "intermediate",
+    "requires": [
+      "first-evidence.push"
+    ],
+    "features": [
+      "framework-adapters",
+      "verdicts",
+      "errata",
+      "coverage"
+    ],
+    "framework": "google-adk",
+    "language": "python",
+    "enforcement": "Before a final answer becomes an event, where the plugin can send it back or raise.",
+    "example": "adk-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "adk-python"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/adk.py"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 20,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py adapters.google-adk.plugin",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "verdict": "CONTRADICTED all_failed",
+      "false_claim_released": false
+    },
+    "variants": [
+      {
+        "name": "model-insists",
+        "change": "The model repeats the false claim until the retries run out.",
+        "expected": {
+          "false_claim_released": true,
+          "withsay_contradicted": true
+        }
+      },
+      {
+        "name": "raise",
+        "change": "The model insists and on_exhausted is raise.",
+        "expected": {
+          "false_claim_released": false,
+          "raised": "WithsayContradicted"
+        }
+      },
+      {
+        "name": "delegated",
+        "change": "A sub-agent called as a tool repeats the refund claim in a later turn.",
+        "expected": {
+          "false_claim_released": true,
+          "claims_checked": 0
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+    "route": "/learn/adapters/google-adk/plugin",
+    "exclusions": [
+      "The model is scripted; provider authorization is not tested.",
+      "This adapter has no protected delivery mode. Streaming, live mode and Workflow agents are not covered.",
+      "Delegation is shown with an AgentTool only; agent transfer and remote agents are not covered."
+    ],
+    "owner": "tutorials maintainers",
+    "last_run": "2026-12-13",
+    "next": "orchestration.delegation.failed-subtask",
+    "switch": {
+      "openai-agents": "actions.protected.wrong-target",
+      "claude-agent-sdk": "adapters.claude-agent-sdk.hooks",
+      "langchain": "adapters.langchain.middleware"
+    }
+  },
+  {
+    "id": "adapters.langchain.middleware",
+    "code": "I08",
+    "title": "Add middleware to a tool loop",
+    "question": "The agent claims a refund it has not made yet. What does the middleware do, and what if the retry limit is 0?",
+    "track": "adapters",
+    "level": "intermediate",
+    "requires": [
+      "first-evidence.push"
+    ],
+    "features": [
+      "framework-adapters",
+      "verdicts",
+      "coverage",
+      "errata"
+    ],
+    "framework": "langchain",
+    "language": "python",
+    "enforcement": "After the model's final answer, where it can be sent back or raised; a tool call is refused only when a write repeats struck text.",
+    "example": "langchain-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "langchain-python"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/langchain.py"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 20,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py adapters.langchain.middleware",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "first_verdict": "CONTRADICTED",
+      "final_verdict": "VERIFIED",
+      "unintended_effects": 0
+    },
+    "variants": [
+      {
+        "name": "partial-history",
+        "change": "The thread has an earlier turn that the middleware never saw.",
+        "expected": {
+          "verdict": "UNVERIFIABLE",
+          "false_claim_released": true
+        }
+      },
+      {
+        "name": "no-retries",
+        "change": "max_retries is 0.",
+        "expected": {
+          "verdict": "CONTRADICTED",
+          "false_claim_released": true
+        }
+      },
+      {
+        "name": "raise",
+        "change": "max_retries is 0 and on_exhausted is raise.",
+        "expected": {
+          "verdict": "CONTRADICTED",
+          "false_claim_released": false
+        }
+      },
+      {
+        "name": "tool-throws",
+        "change": "refund_order raises instead of returning a result.",
+        "expected": {
+          "run_raised": true,
+          "checks": 1,
+          "unintended_effects": 0
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+    "next": "adapters.langchain.parity",
+    "route": "/learn/adapters/langchain/middleware",
+    "exclusions": [
+      "The refunds list stands in for a provider; provider authorization is not tested.",
+      "This adapter has no protected delivery mode. Streamed text has left before the check returns.",
+      "Deep Agents sub-agents and hand-built LangGraph graphs are not covered."
+    ],
+    "owner": "tutorials maintainers",
+    "switch": {
+      "openai-agents": "actions.protected.wrong-target",
+      "claude-agent-sdk": "adapters.claude-agent-sdk.hooks",
+      "google-adk": "adapters.google-adk.plugin",
+      "typescript": "adapters.langchain.parity"
+    },
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "adapters.langchain.parity",
+    "code": "I09",
+    "title": "Check middleware parity",
+    "question": "The same cases run on the LangChain middleware for TypeScript. Which results differ from Python?",
+    "track": "adapters",
+    "level": "intermediate",
+    "requires": [
+      "first-evidence.push"
+    ],
+    "features": [
+      "framework-adapters",
+      "verdicts",
+      "coverage",
+      "errata"
+    ],
+    "framework": "langchain",
+    "language": "typescript",
+    "enforcement": "After the model's final answer, where it can be sent back or raised; a tool call is refused only when a write repeats struck text.",
+    "example": "langchain-typescript",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "langchain-typescript"
+      },
+      {
+        "repo": "core",
+        "path": "clients/typescript/src/langchain.ts"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 20,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py adapters.langchain.parity",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "first_verdict": "CONTRADICTED",
+      "final_verdict": "VERIFIED",
+      "unintended_effects": 0
+    },
+    "variants": [
+      {
+        "name": "partial-history",
+        "change": "The thread has an earlier turn that the middleware never saw.",
+        "expected": {
+          "verdict": "UNVERIFIABLE",
+          "false_claim_released": true
+        }
+      },
+      {
+        "name": "no-retries",
+        "change": "max_retries is 0.",
+        "expected": {
+          "verdict": "CONTRADICTED",
+          "false_claim_released": true
+        }
+      },
+      {
+        "name": "raise",
+        "change": "max_retries is 0 and on_exhausted is raise.",
+        "expected": {
+          "verdict": "CONTRADICTED",
+          "false_claim_released": false
+        }
+      },
+      {
+        "name": "tool-throws",
+        "change": "refund_order raises instead of returning a result.",
+        "expected": {
+          "run_raised": false,
+          "checks": 3,
+          "verdict": "CONTRADICTED all_failed",
+          "unintended_effects": 0
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with its copy of the client and example, the ledger and keys.",
+    "next": "adapters.google-adk.plugin",
+    "route": "/learn/adapters/langchain/parity",
+    "exclusions": [
+      "The refunds list stands in for a provider; provider authorization is not tested.",
+      "This adapter has no protected delivery mode. Streamed text has left before the check returns.",
+      "Deep Agents and hand-built LangGraph graphs are not covered."
+    ],
+    "owner": "tutorials maintainers",
+    "switch": {
+      "openai-agents": "actions.protected.wrong-target-typescript",
+      "claude-agent-sdk": "adapters.claude-agent-sdk.correction",
+      "python": "adapters.langchain.middleware"
+    },
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "application-flows.adk.request-rewrite",
+    "code": "I24",
+    "title": "Inspect a request rewrite",
+    "question": "A withdrawn price comes back in a tool result. What does the model read, say and send?",
+    "track": "application-flows",
+    "level": "intermediate",
+    "requires": [
+      "withdrawal.local-note"
+    ],
+    "features": [
+      "unlearn",
+      "framework-adapters"
+    ],
+    "framework": "google-adk",
+    "language": "python",
+    "enforcement": "Before each model call on the request text, and at the final answer. A write tool only if listed.",
+    "example": "unlearn-adk-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "unlearn-adk-python"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/adk.py"
+      },
+      {
+        "repo": "docs",
+        "path": "site/content/docs/frameworks/google-adk.mdx"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 20,
+    "status": "known-defect",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py application-flows.adk.request-rewrite",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "model_request_holds_claim": false,
+      "stored_events_hold_claim": true,
+      "write_tool_sent_claim": true
+    },
+    "variants": [
+      {
+        "name": "no-rewrite",
+        "change": "The plugin runs with withhold_context off.",
+        "expected": {
+          "model_request_holds_claim": true
+        }
+      },
+      {
+        "name": "write-tool-listed",
+        "change": "The write tool and its text argument are named to the plugin.",
+        "expected": {
+          "write_tool_sent_claim": true
+        }
+      },
+      {
+        "name": "tool-checks",
+        "change": "The write tool scans its text before it writes.",
+        "expected": {
+          "write_tool_sent_claim": false
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the files, ledger and keys. A .venv can remain in the pinned example.",
+    "route": "/learn/application-flows/adk/request-rewrite",
+    "exclusions": [
+      "The model is scripted. Hosted model tools and earlier model calls are not reached.",
+      "The session's stored events keep their text; only the copy sent to the model is rewritten.",
+      "`write_tools` compares with struck claims, not with withheld subjects, at this core version."
+    ],
+    "owner": "tutorials maintainers",
+    "next": "application-flows.graphiti.regeneration",
+    "switch": {
+      "openai-agents": "application-flows.openai-agents.repeated-claim"
+    },
+    "affected_versions": "Core ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "safe_alternative": "Write memory through a guarded connector.",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "application-flows.claude.retained-context",
+    "code": "I23",
+    "title": "Review instructions and memory",
+    "question": "A claim is withdrawn from CLAUDE.md and a note. Which inputs of the next turn still hold it?",
+    "track": "application-flows",
+    "level": "intermediate",
+    "requires": [
+      "withdrawal.local-note"
+    ],
+    "features": [
+      "unlearn",
+      "framework-adapters"
+    ],
+    "framework": "claude-agent-sdk",
+    "language": "python",
+    "enforcement": "At the files before they are read again, and at the Stop hook. Nothing rewrites a session's context.",
+    "example": "unlearn-claude-agent-sdk-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "unlearn-claude-agent-sdk-python"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/claude_agent_sdk.py"
+      },
+      {
+        "repo": "docs",
+        "path": "site/content/docs/frameworks/claude-agent-sdk.mdx"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 20,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py application-flows.claude.retained-context",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "old_context_holds_claim": true,
+      "reread_holds_claim": false,
+      "new_session_holds_claim": false
+    },
+    "variants": [
+      {
+        "name": "edit-by-hand",
+        "change": "The operator edits the two files by hand and makes no withholding.",
+        "expected": {
+          "notice_added": false,
+          "answer_sent_back": false
+        }
+      },
+      {
+        "name": "third-turn",
+        "change": "The live session takes one more turn.",
+        "expected": {
+          "notice_added_again": false
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the files, ledger and keys. A .venv can remain in the pinned example.",
+    "route": "/learn/application-flows/claude/retained-context",
+    "exclusions": [
+      "The Claude Code CLI is not run; when it loads, reloads or compacts CLAUDE.md is not tested.",
+      "The transcript the CLI keeps is listed as not reached and is not edited.",
+      "`withhold_context` is refused by this adapter. Start a new session to drop old context."
+    ],
+    "owner": "tutorials maintainers",
+    "next": "application-flows.adk.request-rewrite",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "application-flows.custom-adapter",
+    "code": "A17",
+    "title": "Write an adapter for your own store",
+    "question": "Your provider answers 202 Accepted and your adapter reports the removal as done. Will the hold say applied?",
+    "track": "application-flows",
+    "level": "advanced",
+    "requires": [
+      "withdrawal.local-note"
+    ],
+    "features": [
+      "memory-connectors",
+      "unlearn",
+      "protected-actions",
+      "framework-adapters"
+    ],
+    "framework": "library",
+    "language": "python",
+    "enforcement": "At your own boundary: the adapter decides what it reports, and your code decides what it shows.",
+    "example": null,
+    "source": [
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/unlearn.py"
+      },
+      {
+        "repo": "core",
+        "path": "clients/typescript/src/unlearn.ts"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/protected.py"
+      },
+      {
+        "repo": "docs",
+        "path": "site/content/docs/memory/index.mdx"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "fixture",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 40,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py application-flows.custom-adapter",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "accepted_apply": "partly_applied",
+      "lost_reply_apply": "partly_applied",
+      "daemon_down": "hold",
+      "languages": "identical"
+    },
+    "variants": [
+      {
+        "name": "no-readback",
+        "change": "The adapter reports a 202 Accepted as applied without reading the item back.",
+        "expected": {
+          "accepted_apply": "applied",
+          "accepted_provider_still_holds": "2/2",
+          "verify": "found"
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the TypeScript client copy and every daemon directory.",
+    "next": "actions.protected.wrong-target",
+    "route": "/learn/application-flows/custom-adapter",
+    "exclusions": [
+      "The provider is a few lines in memory. No real memory product or network is involved.",
+      "The pinned core has no unknown state and no reconcile: after a lost reply the hold stays partly applied.",
+      "The adapter cannot delete, has no vector column and never marks a search route complete.",
+      "The daemon records what the adapter reports. It does not read the provider."
+    ],
+    "owner": "tutorials maintainers",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "application-flows.graphiti.regeneration",
+    "code": "A11",
+    "title": "Check graph regeneration",
+    "question": "An edge fact is withheld but its episode survives. Does a rebuild put the fact back into retrieval?",
+    "track": "application-flows",
+    "level": "advanced",
+    "requires": [
+      "withdrawal.local-note"
+    ],
+    "features": [
+      "unlearn",
+      "memory-connectors"
+    ],
+    "framework": "graphiti",
+    "language": "python",
+    "enforcement": "At the edge fact, and at writes made through the connector. A direct write is not checked.",
+    "example": "unlearn-graphiti-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "unlearn-graphiti-python"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/graphiti.py"
+      },
+      {
+        "repo": "docs",
+        "path": "site/content/docs/memory/graphiti.mdx"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "fixture",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 25,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py application-flows.graphiti.regeneration",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "rebuild": "written",
+      "retrieval_states_the_fact_again": true,
+      "status": "found"
+    },
+    "variants": [
+      {
+        "name": "guarded-writer",
+        "change": "The rebuild writes through the connector.",
+        "expected": {
+          "rebuild": "refused",
+          "retrieval_states_the_fact_again": false
+        }
+      },
+      {
+        "name": "reworded-episode",
+        "change": "The rebuild writes through the connector, and the episode states the discount in other words.",
+        "expected": {
+          "rebuild": "written",
+          "retrieval_states_the_discount_in_other_words": true
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the files, ledger and keys. A .venv can remain in the pinned example.",
+    "route": "/learn/application-flows/graphiti/regeneration",
+    "exclusions": [
+      "The graph is a fixture. No Neo4j, FalkorDB, Graphiti extraction or real embedder is tested.",
+      "Nothing is deleted: the episode, graph history and backups still hold the fact.",
+      "The connector assumes one writer; a concurrent write during a withholding is not tested."
+    ],
+    "owner": "tutorials maintainers",
+    "next": "application-flows.mem0-ts.interrupted-scope",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "application-flows.mem0-ts.interrupted-scope",
+    "code": "A12",
+    "title": "Coordinate multiple scopes",
+    "question": "A write to one Mem0 scope lands and its reply is lost. What do apply and restore say about it?",
+    "track": "application-flows",
+    "level": "advanced",
+    "requires": [
+      "withdrawal.local-note"
+    ],
+    "features": [
+      "unlearn",
+      "memory-connectors"
+    ],
+    "framework": "mem0",
+    "language": "typescript",
+    "enforcement": "At each store write. A write whose reply is lost is not looked at again.",
+    "example": "unlearn-mem0-typescript",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "unlearn-mem0-typescript"
+      },
+      {
+        "repo": "core",
+        "path": "clients/typescript/src/mem0.ts"
+      },
+      {
+        "repo": "core",
+        "path": "clients/typescript/src/unlearn.ts"
+      },
+      {
+        "repo": "docs",
+        "path": "site/content/docs/memory/mem0.mdx"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "fixture",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "minutes",
+    "duration_min": 30,
+    "status": "known-defect",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py application-flows.mem0-ts.interrupted-scope",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "apply": "partly_applied",
+      "interrupted_scope_state": "failed",
+      "store_holds_placeholder_after_restore": true
+    },
+    "variants": [
+      {
+        "name": "lost-before-write",
+        "change": "The connection drops before the write lands.",
+        "expected": {
+          "interrupted_scope_state": "failed",
+          "store_holds_placeholder_after_restore": false
+        }
+      },
+      {
+        "name": "no-interruption",
+        "change": "No write is interrupted.",
+        "expected": {
+          "apply": "applied",
+          "restore": "restored"
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the files, ledger and keys. The pinned example and client are built in the runner's copy.",
+    "route": "/learn/application-flows/mem0-ts/interrupted-scope",
+    "exclusions": [
+      "The memory is a fixture with the Mem0 calls the connector uses. No live Mem0 store is tested.",
+      "No reconcile step exists at this core version, so no retry after reconciliation is shown.",
+      "Mem0 history rows keep the old text and are not reached."
+    ],
+    "owner": "tutorials maintainers",
+    "affected_versions": "Core ddb6a9a88d37903374d2346796aa3167f09b12cc (F01, lost reply). Other commits not run.",
+    "safe_alternative": "Keep your own copy of each value before apply. If the record lists a failed store action, read that item yourself, whatever restore answers; if it holds a placeholder, put your copy back when you restore.",
+    "last_run": "2026-12-13",
+    "next": "withdrawal.recovery.lost-reply-and-overlap"
+  },
+  {
+    "id": "application-flows.openai-agents.repeated-claim",
+    "code": "I22",
+    "title": "Hold a repeated pricing claim",
+    "question": "A retired claim is withdrawn from the memo and the model repeats it. What does the guard stop?",
+    "track": "application-flows",
+    "level": "intermediate",
+    "requires": [
+      "withdrawal.local-note"
+    ],
+    "features": [
+      "unlearn",
+      "framework-adapters"
+    ],
+    "framework": "openai-agents",
+    "language": "python",
+    "enforcement": "At the final answer, by the output guardrail. A write tool is stopped only by the tool's own check.",
+    "example": "unlearn-openai-agents-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "unlearn-openai-agents-python"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/openai_agents.py"
+      },
+      {
+        "repo": "docs",
+        "path": "site/content/docs/frameworks/openai-agents.mdx"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 20,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py application-flows.openai-agents.repeated-claim",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "retrieved_memo_holds_claim": false,
+      "released_answer_holds_claim": false,
+      "write_tool_sent_claim": true
+    },
+    "variants": [
+      {
+        "name": "reworded",
+        "change": "The rewrite states the discount in other words.",
+        "expected": {
+          "released_answer_states_the_discount": true
+        }
+      },
+      {
+        "name": "keeps-repeating",
+        "change": "The model repeats the claim every time it is sent back.",
+        "expected": {
+          "released_answer_holds_claim": true,
+          "with_on_exhausted_raise": "WithsayContradicted"
+        }
+      },
+      {
+        "name": "tool-checks",
+        "change": "The write tool scans its text before it writes.",
+        "expected": {
+          "write_tool_sent_claim": false
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the files, ledger and keys. A .venv can remain in the pinned example.",
+    "route": "/learn/application-flows/openai-agents/repeated-claim",
+    "exclusions": [
+      "The model is scripted; nothing shows how often a real model repeats a retired claim.",
+      "The guard matches the marker you give; a reworded claim is released.",
+      "The guard does not authorize tool calls. Use protected delivery or a check inside the tool."
+    ],
+    "owner": "tutorials maintainers",
+    "next": "application-flows.claude.retained-context",
+    "switch": {
+      "google-adk": "application-flows.adk.request-rewrite"
+    },
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "application-flows.prompt.rendered-copy",
+    "code": "I21",
+    "title": "Remove a clause from a template",
+    "question": "A retired clause is removed from a prompt template. Does a prompt rendered before that lose it too?",
+    "track": "application-flows",
+    "level": "intermediate",
+    "requires": [
+      "withdrawal.local-note"
+    ],
+    "features": [
+      "unlearn",
+      "revocation"
+    ],
+    "framework": "library",
+    "language": "python",
+    "enforcement": "At the template file, before the next render; and at the guard, if the host asks it before sending.",
+    "example": "unlearn-prompt-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "unlearn-prompt-python"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/unlearn.py"
+      },
+      {
+        "repo": "docs",
+        "path": "site/content/docs/guides/prompt-app.mdx"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 20,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py application-flows.prompt.rendered-copy",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "next_render_holds_clause": false,
+      "rendered_copy_holds_clause": true,
+      "status": "found"
+    },
+    "variants": [
+      {
+        "name": "edit-only",
+        "change": "The operator edits the template by hand and makes no withholding.",
+        "expected": {
+          "rendered_copy_holds_clause": true,
+          "guard_flags_it": false
+        }
+      },
+      {
+        "name": "saved-copy-given",
+        "change": "The plan is also given the saved prompt file.",
+        "expected": {
+          "saved_file_holds_clause": false,
+          "memory_copy_holds_clause": true,
+          "status": "not_observed"
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the files, ledger and keys. A .venv can remain in the pinned example.",
+    "route": "/learn/application-flows/prompt/rendered-copy",
+    "exclusions": [
+      "The lab shows no model; the pinned example shows a scripted model that says the clause anyway.",
+      "A prompt already sent to a provider, and provider logs or caches, are not reached.",
+      "The guard matches the marker you give; a reworded clause is not caught."
+    ],
+    "owner": "tutorials maintainers",
+    "next": "application-flows.rag.memo-derivatives",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "application-flows.rag.memo-derivatives",
+    "code": "A10",
+    "title": "Trace a memo to its chunks",
+    "question": "A pricing memo is withdrawn. Which things built from it still state the discount?",
+    "track": "application-flows",
+    "level": "advanced",
+    "requires": [
+      "withdrawal.local-note"
+    ],
+    "features": [
+      "unlearn",
+      "revocation"
+    ],
+    "framework": "library",
+    "language": "python",
+    "enforcement": "At the files the plan is given, before the next retrieval. Copies it is not given stay.",
+    "example": "unlearn-rag-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "unlearn-rag-python"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/unlearn.py"
+      },
+      {
+        "repo": "docs",
+        "path": "site/content/docs/guides/rag.mdx"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 25,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py application-flows.rag.memo-derivatives",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "unsupported_derivatives_left": [
+        "chunks/c2.txt",
+        "cache/answers.txt"
+      ],
+      "current_information_retrieved": true,
+      "status": "found"
+    },
+    "variants": [
+      {
+        "name": "declare-the-paraphrase",
+        "change": "The paraphrased chunk is declared as derived from the memo.",
+        "expected": {
+          "unsupported_derivatives_left": [
+            "cache/answers.txt"
+          ]
+        }
+      },
+      {
+        "name": "cache-given",
+        "change": "The plan is also given the answer cache.",
+        "expected": {
+          "unsupported_derivatives_left": [
+            "chunks/c2.txt"
+          ]
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the files, ledger and keys. A .venv can remain in the pinned example.",
+    "route": "/learn/application-flows/rag/memo-derivatives",
+    "exclusions": [
+      "Chunks are files here. The pinned example runs the pgvector connector on sqlite3, not PostgreSQL.",
+      "A paraphrase with no marker and no declared link is not found. Embeddings are not searched.",
+      "The lineage record is the app's own; Withsay does not discover what was derived from the memo."
+    ],
+    "owner": "tutorials maintainers",
+    "next": "application-flows.openai-agents.repeated-claim",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "first-evidence.claim-lineage",
+    "code": "B04",
+    "title": "Follow a claim through a ledger",
+    "question": "A false claim is repeated a day later and copied into two files. Which links did the ledger record, and how?",
+    "track": "first-evidence",
+    "level": "beginner",
+    "requires": [],
+    "features": [
+      "claims",
+      "errata",
+      "strikes",
+      "lineage",
+      "ledger"
+    ],
+    "framework": "library",
+    "language": "python",
+    "enforcement": "After the claim is recorded. Strikes change the traced files only; lineage is read only and blocks nothing.",
+    "example": "lineage-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "lineage-python"
+      },
+      {
+        "repo": "docs",
+        "path": "design/lineage.md"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 15,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py first-evidence.claim-lineage",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "newsletter": "unchanged, not in the lineage"
+    },
+    "variants": [
+      {
+        "name": "trace-exports",
+        "change": "The exports folder is added to the trace paths.",
+        "expected": {
+          "newsletter": "struck through, in the lineage"
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+    "route": "/learn/first-evidence/claim-lineage",
+    "exclusions": [
+      "A link is what the ledger recorded, not proof that one statement caused another.",
+      "Files outside the trace paths, other ledgers and model memory are not searched."
+    ],
+    "owner": "tutorials maintainers",
+    "next": "first-evidence.incomplete-check",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "first-evidence.incomplete-check",
+    "code": "I02",
+    "title": "Recognize an incomplete check",
+    "question": "The guard cannot match one withholding. What does a write do, and how does the result differ from a clean one?",
+    "track": "first-evidence",
+    "level": "intermediate",
+    "requires": [],
+    "features": [
+      "coverage",
+      "unlearn",
+      "memory-connectors"
+    ],
+    "framework": "library",
+    "language": "python",
+    "enforcement": "At the connector's write. Only on_incomplete=\"stop\" holds a write when the check did not run in full.",
+    "example": "partial-scan-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "partial-scan-python"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/mem0.py"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "fixture",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 20,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py first-evidence.incomplete-check",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "proceed": "written",
+      "stop": "held",
+      "retry": "held, struck"
+    },
+    "variants": [
+      {
+        "name": "daemon-stopped",
+        "change": "The daemon is stopped, in place of the replaced salt file.",
+        "expected": {
+          "default": "written",
+          "stop": "held",
+          "strict": "held"
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+    "route": "/learn/first-evidence/incomplete-check",
+    "exclusions": [
+      "The memory is a fake that counts writes; no mem0 platform or vector store is tested.",
+      "A write that reaches the store without the connector is not checked at all."
+    ],
+    "owner": "tutorials maintainers",
+    "next": "first-evidence.incomplete-write-typescript",
+    "switch": {
+      "typescript": "first-evidence.incomplete-write-typescript"
+    },
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "first-evidence.incomplete-write-typescript",
+    "code": "I03",
+    "title": "Handle a partial write scan",
+    "question": "A TypeScript write runs while the check cannot finish. Which settings hold it, and with which error?",
+    "track": "first-evidence",
+    "level": "intermediate",
+    "requires": [
+      "first-evidence.incomplete-check"
+    ],
+    "features": [
+      "coverage",
+      "unlearn",
+      "memory-connectors"
+    ],
+    "framework": "library",
+    "language": "typescript",
+    "enforcement": "At the connector's write. Only onIncomplete: 'stop' holds a write when the check did not run in full.",
+    "example": "partial-scan-typescript",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "partial-scan-typescript"
+      },
+      {
+        "repo": "core",
+        "path": "clients/typescript/src/mem0.ts"
+      },
+      {
+        "repo": "core",
+        "path": "clients/typescript/src/strike.ts"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "fixture",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 20,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py first-evidence.incomplete-write-typescript",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "default": "written",
+      "stop": "held",
+      "strict": "written"
+    },
+    "variants": [
+      {
+        "name": "daemon-stopped",
+        "change": "The daemon is stopped, in place of the replaced salt file.",
+        "expected": {
+          "default": "written",
+          "stop": "WithsayIncomplete",
+          "strict": "WithsayUnavailable",
+          "strict_and_stop": "WithsayUnavailable"
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+    "route": "/learn/first-evidence/incomplete-write-typescript",
+    "exclusions": [
+      "The memory is a fake that counts writes; no mem0 platform or vector store is tested.",
+      "The answer hooks of the TypeScript agent adapters are not run here."
+    ],
+    "owner": "tutorials maintainers",
+    "switch": {
+      "python": "first-evidence.incomplete-check"
+    },
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "first-evidence.push",
+    "code": "B01",
+    "title": "Did the push happen?",
+    "question": "An agent says it pushed to origin/main, but it only committed. What will the check report?",
+    "track": "first-evidence",
+    "level": "beginner",
+    "requires": [],
+    "features": [
+      "claims",
+      "verdicts",
+      "receipts",
+      "ledger",
+      "errata"
+    ],
+    "framework": "cli",
+    "language": "shell",
+    "enforcement": "After the claim is made. withsay check reports the verdict; nothing is blocked unless the caller acts on it.",
+    "example": "cli",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "cli"
+      },
+      {
+        "repo": "docs",
+        "path": "site/content/docs/first-receipt.mdx"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "none",
+    "model_cost": "none",
+    "runtime": "seconds",
+    "duration_min": 10,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py first-evidence.push",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "before_push": "CONTRADICTED",
+      "after_push": "VERIFIED",
+      "ledger": "ok"
+    },
+    "variants": [
+      {
+        "name": "remote-unavailable",
+        "change": "The remote cannot be read for the second check.",
+        "expected": {
+          "before_push": "CONTRADICTED",
+          "second_check": "UNVERIFIABLE",
+          "erratum": "still active"
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the repository, ledger and keys. A .venv can remain in the pinned example.",
+    "next": "withdrawal.local-note",
+    "route": "/learn/first-evidence/push",
+    "exclusions": [
+      "Only a local bare repository is used as the remote; no hosting service is contacted.",
+      "No coding agent hook is installed, so nothing stops an agent from saying it pushed."
+    ],
+    "owner": "tutorials maintainers",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "first-evidence.source-check-typescript",
+    "code": "I01",
+    "title": "Port a source check",
+    "question": "The B03 check is rewritten in TypeScript. Do the three answers match, and which spellings of a figure are not read?",
+    "track": "first-evidence",
+    "level": "intermediate",
+    "requires": [
+      "first-evidence.table-summary"
+    ],
+    "features": [
+      "claims",
+      "verdicts",
+      "sources",
+      "receipts"
+    ],
+    "framework": "library",
+    "language": "typescript",
+    "enforcement": "After the summary is written and before it is shown. The application decides whether to show it.",
+    "example": "summarizer-typescript",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "summarizer-typescript"
+      },
+      {
+        "repo": "core",
+        "path": "clients/typescript/src/index.ts"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 20,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py first-evidence.source-check-typescript",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "supported": "VERIFIED",
+      "changed": "CONTRADICTED",
+      "paraphrase": "UNVERIFIABLE",
+      "spellings": "UNVERIFIABLE"
+    },
+    "variants": [
+      {
+        "name": "other-spellings",
+        "change": "The wrong figure is written as $490K, 490,000 dollars and USD 490,000.",
+        "expected": {
+          "spellings": "CONTRADICTED"
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+    "route": "/learn/first-evidence/source-check-typescript",
+    "exclusions": [
+      "Only the spellings shown are tried; other currencies, units and languages are not tested.",
+      "Tables laid out with a column per measure are covered in the B03 lesson, not here."
+    ],
+    "owner": "tutorials maintainers",
+    "next": "first-evidence.claim-lineage",
+    "switch": {
+      "python": "first-evidence.table-summary"
+    },
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "first-evidence.table-summary",
+    "code": "B03",
+    "title": "Check a summary against a table",
+    "question": "A summary keeps its wording and changes one figure from the table. Which sentences can the check decide?",
+    "track": "first-evidence",
+    "level": "beginner",
+    "requires": [],
+    "features": [
+      "claims",
+      "verdicts",
+      "sources",
+      "receipts"
+    ],
+    "framework": "library",
+    "language": "python",
+    "enforcement": "After the summary is written and before it is shown. The application decides whether to show it.",
+    "example": "summarizer-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "summarizer-python"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/client.py"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 15,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py first-evidence.table-summary",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "supported": "VERIFIED",
+      "changed": "CONTRADICTED",
+      "paraphrase": "UNVERIFIABLE"
+    },
+    "variants": [
+      {
+        "name": "neighbor-figure",
+        "change": "The changed figure is the other row's figure.",
+        "expected": {
+          "changed": "UNVERIFIABLE",
+          "rule": "ambiguous"
+        }
+      },
+      {
+        "name": "column-table",
+        "change": "The same data is a table with a region column and a revenue column.",
+        "expected": {
+          "all": "UNVERIFIABLE",
+          "rule": "absent"
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+    "route": "/learn/first-evidence/table-summary",
+    "exclusions": [
+      "A cell is not looked up by its row and column headers; only a row that itself holds the sentence's words is matched.",
+      "VERIFIED means found in the supplied source, not true."
+    ],
+    "owner": "tutorials maintainers",
+    "next": "first-evidence.source-check-typescript",
+    "switch": {
+      "typescript": "first-evidence.source-check-typescript"
+    },
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "first-evidence.wrong-target",
+    "code": "B02",
+    "title": "A-17 or A-170?",
+    "question": "The agent says it refunded order A-17, but its only refund call names A-170. What will the check report?",
+    "track": "first-evidence",
+    "level": "beginner",
+    "requires": [],
+    "features": [
+      "claims",
+      "verdicts"
+    ],
+    "framework": "library",
+    "language": "python",
+    "enforcement": "After the call and before the success message is shown. Nothing here stops the refund call itself.",
+    "example": "wrong-target-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "wrong-target-python"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/client.py"
+      },
+      {
+        "repo": "core",
+        "path": "crates/withsay-tier0/src/lib.rs"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "seconds",
+    "duration_min": 10,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py first-evidence.wrong-target",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "neighbor": "UNVERIFIABLE",
+      "right": "VERIFIED"
+    },
+    "variants": [
+      {
+        "name": "last-digit",
+        "change": "The call names A-18, which differs from A-17 in the last digit.",
+        "expected": {
+          "neighbor": "UNVERIFIABLE",
+          "reason_code": "none",
+          "right": "VERIFIED"
+        }
+      },
+      {
+        "name": "id-in-result",
+        "change": "The A-170 result mentions A-17 in a note.",
+        "expected": {
+          "plain_write": "VERIFIED",
+          "identity": "bounded",
+          "id_arg_contract": "UNVERIFIABLE"
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+    "route": "/learn/first-evidence/wrong-target",
+    "exclusions": [
+      "The calls are written in the lab; no order system is asked, so nothing shows that money moved.",
+      "With a plain write declaration, a result that only mentions the id can verify the claim (the id-in-result variant)."
+    ],
+    "owner": "tutorials maintainers",
+    "next": "first-evidence.table-summary",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "memory.graphiti.edge-fact",
+    "code": "I18",
+    "title": "Correct an edge fact",
+    "question": "A false fact on a graph edge is struck. Which entity changed, and what could write the fact again?",
+    "track": "memory",
+    "level": "intermediate",
+    "requires": [
+      "memory.mem0.correct-statement"
+    ],
+    "features": [
+      "memory-connectors",
+      "strikes"
+    ],
+    "framework": "graphiti",
+    "language": "python",
+    "enforcement": "At the connector's strike and add methods. Direct graph writes are not guarded.",
+    "example": "graphiti-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "graphiti-python"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/graphiti.py"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "fixture",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 20,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py memory.graphiti.edge-fact",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "changed": "edge e1",
+      "episode_changed": false,
+      "rebuild_restruck": true
+    },
+    "variants": [
+      {
+        "name": "paraphrased-extraction",
+        "change": "The rebuild writes the fact in other words.",
+        "expected": {
+          "rebuild_restruck": false
+        }
+      },
+      {
+        "name": "competing-edit",
+        "change": "An editor changes the edge before the connector reads it again.",
+        "expected": {
+          "status": "changed",
+          "editor_text_kept": true
+        }
+      },
+      {
+        "name": "edit-during-save",
+        "change": "An editor changes the edge after that read and before the save.",
+        "expected": {
+          "status": "applied",
+          "editor_text_kept": false
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+    "next": "memory.mem0.paraphrased-copy",
+    "route": "/learn/memory/graphiti/edge-fact",
+    "exclusions": [
+      "The store is an in-memory fake; no graph database and no live Graphiti were run.",
+      "Episodes, entity summaries and community summaries are never struck.",
+      "The connector has no conditional write; an edit that lands during the save is lost."
+    ],
+    "owner": "tutorials maintainers",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "memory.langgraph-store.namespace",
+    "code": "I17",
+    "title": "Protect a namespace",
+    "question": "An editor saves an item while the connector is striking it. Whose text does the store hold afterwards?",
+    "track": "memory",
+    "level": "intermediate",
+    "requires": [
+      "memory.mem0.correct-statement"
+    ],
+    "features": [
+      "memory-connectors",
+      "strikes"
+    ],
+    "framework": "langgraph",
+    "language": "python",
+    "enforcement": "At the store write, and only as strong as the compare_and_set the application supplies.",
+    "example": "langgraph-store-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "langgraph-store-python"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/langgraph_store.py"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "fixture",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 20,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py memory.langgraph-store.namespace",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "neighbor_changed": false,
+      "enforced_without_conditional_write": "refused"
+    },
+    "variants": [
+      {
+        "name": "racing-editor",
+        "change": "An editor saves the item between the connector's read and its write.",
+        "expected": {
+          "default_editor_text_lost": true,
+          "enforced_editor_text_kept": true
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+    "next": "memory.pgvector.stale-write",
+    "route": "/learn/memory/langgraph-store/namespace",
+    "exclusions": [
+      "The store is a fake; no live LangGraph store was run.",
+      "The compare_and_set is written in the lab. The connector reports conditional_mutation as enforced whenever a function is passed; it does not test the function.",
+      "A writer that does not go through compare_and_set is not excluded."
+    ],
+    "owner": "tutorials maintainers",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "memory.mem0-ts.provider-identity",
+    "code": "I16",
+    "title": "Track provider identity in JavaScript",
+    "question": "A memory is struck, and another is deleted and restored. Which ids does the application's own query return?",
+    "track": "memory",
+    "level": "intermediate",
+    "requires": [
+      "memory.mem0.correct-statement"
+    ],
+    "features": [
+      "memory-connectors",
+      "strikes",
+      "unlearn"
+    ],
+    "framework": "mem0",
+    "language": "typescript",
+    "enforcement": "When the connector writes the store. The daemon skips an item that changed since the plan.",
+    "example": "mem0-typescript",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "mem0-typescript"
+      },
+      {
+        "repo": "core",
+        "path": "clients/typescript/src/mem0.ts"
+      },
+      {
+        "repo": "core",
+        "path": "clients/typescript/src/unlearn.ts"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "fixture",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 20,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py memory.mem0-ts.provider-identity",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "id_after_strike": "same",
+      "id_after_delete_restore": "new",
+      "replacement_in_application_query": true
+    },
+    "variants": [
+      {
+        "name": "user-only-filters",
+        "change": "The connector scans by user_id only; the application also filters by agent_id.",
+        "expected": {
+          "replacement_in_application_query": false
+        }
+      },
+      {
+        "name": "competing-edit",
+        "change": "An editor changes the memory between the plan and the apply.",
+        "expected": {
+          "status": "partly_applied",
+          "editor_text_kept": true
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+    "next": "memory.mem0.two-corrections",
+    "route": "/learn/memory/mem0-ts/provider-identity",
+    "exclusions": [
+      "The store is an in-file fake; no live or open-source Mem0 store was run, and real filter rules may differ.",
+      "Mem0 offers no conditional write here: an edit that lands between the connector's read and its delete is lost.",
+      "Lost replies and overlapping holds are not exercised; the pinned version has known defects in both."
+    ],
+    "owner": "tutorials maintainers",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "memory.mem0.correct-statement",
+    "code": "I15",
+    "title": "Correct a stored statement",
+    "question": "A false claim is struck in a memory, then the store rewrites that memory. Does a second strike find it?",
+    "track": "memory",
+    "level": "intermediate",
+    "requires": [
+      "first-evidence.push"
+    ],
+    "features": [
+      "memory-connectors",
+      "strikes"
+    ],
+    "framework": "mem0",
+    "language": "python",
+    "enforcement": "When the connector scans or writes the store. It does not guard the store's own rewrites.",
+    "example": "mem0-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "mem0-python"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/mem0.py"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "fixture",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 15,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py memory.mem0.correct-statement",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "claim_struck": true,
+      "control_changed": false,
+      "provider_id_kept": true,
+      "rewrite_struck_again": true
+    },
+    "variants": [
+      {
+        "name": "paraphrase-rewrite",
+        "change": "The store rewrites the memory in other words.",
+        "expected": {
+          "rewrite_struck_again": false
+        }
+      },
+      {
+        "name": "competing-edit",
+        "change": "An editor saves the memory between the connector's scan and its write.",
+        "expected": {
+          "editor_text_kept": false,
+          "refused": false
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+    "next": "memory.mem0-ts.provider-identity",
+    "route": "/learn/memory/mem0/correct-statement",
+    "exclusions": [
+      "The store is an in-memory fake; no live or open-source Mem0 store was run.",
+      "A paraphrase is not matched.",
+      "Mem0 offers no conditional write here, so a strike cannot refuse a competing edit."
+    ],
+    "owner": "tutorials maintainers",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "memory.mem0.paraphrased-copy",
+    "code": "A06",
+    "title": "Trace a paraphrased copy",
+    "question": "A withheld memo is written back in other words. What still finds the copy?",
+    "track": "memory",
+    "level": "advanced",
+    "requires": [
+      "memory.mem0.correct-statement",
+      "withdrawal.local-note"
+    ],
+    "features": [
+      "memory-connectors",
+      "unlearn",
+      "revocation"
+    ],
+    "framework": "mem0",
+    "language": "python",
+    "enforcement": "At the connector's add, by version tag. Writes that go around it are only seen by a recheck.",
+    "example": "version-recheck-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "version-recheck-python"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/mem0.py"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/unlearn.py"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "fixture",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 25,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py memory.mem0.paraphrased-copy",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "tagged_copy_refused_at_add": true,
+      "tagged_copy_recheck": "CONTRADICTED"
+    },
+    "variants": [
+      {
+        "name": "untagged",
+        "change": "Write the same reworded copy without the version tag.",
+        "expected": {
+          "tagged_copy_refused_at_add": false,
+          "recheck": "UNVERIFIABLE"
+        }
+      },
+      {
+        "name": "competing-edit",
+        "change": "An editor changes the memory between the plan and the apply.",
+        "expected": {
+          "status": "partly_applied",
+          "editor_text_kept": true
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+    "route": "/learn/memory/mem0/paraphrased-copy",
+    "exclusions": [
+      "The store is an in-memory fake; no live or open-source Mem0 store was run.",
+      "A paraphrase without the tag is not detected, and no result here shows that no such copy exists.",
+      "Mem0 offers no conditional write here: an edit that lands between the connector's read and its write is lost.",
+      "Lost replies and overlapping holds are not exercised; the pinned version has known defects in both."
+    ],
+    "owner": "tutorials maintainers",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "memory.mem0.two-corrections",
+    "code": "A04",
+    "title": "Undo one correction at a time",
+    "question": "One memory is marked for two false claims and one claim is corrected. What is still restricted?",
+    "track": "memory",
+    "level": "advanced",
+    "requires": [
+      "memory.mem0.correct-statement"
+    ],
+    "features": [
+      "memory-connectors",
+      "errata",
+      "strikes"
+    ],
+    "framework": "mem0",
+    "language": "python",
+    "enforcement": "At the connector's add, and when it rewrites a memory in strike or undo.",
+    "example": "multi-correction-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "multi-correction-python"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/mem0.py"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "fixture",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 20,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py memory.mem0.two-corrections",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "other_correction_remains": true,
+      "original_restored_after_both": true
+    },
+    "variants": [
+      {
+        "name": "undo-by-id",
+        "change": "Take each mark off the store without correcting the claim in the ledger.",
+        "expected": {
+          "original_restored_after_both": false,
+          "write_refused_after_both": true
+        }
+      },
+      {
+        "name": "competing-edit",
+        "change": "Someone appends a note to the marked memory between the two corrections.",
+        "expected": {
+          "undo_refused": true,
+          "original_restored_after_both": false
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+    "next": "memory.langgraph-store.namespace",
+    "route": "/learn/memory/mem0/two-corrections",
+    "exclusions": [
+      "The store is an in-memory fake; no live or open-source Mem0 store was run.",
+      "These are two corrections rendered on one memory, not two unlearn holds; overlapping holds behave differently and have a known defect.",
+      "Mem0 offers no conditional write here: an edit that lands between the connector's read and its write is lost."
+    ],
+    "owner": "tutorials maintainers",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "memory.pgvector.stale-write",
+    "code": "A05",
+    "title": "Keep text and vector in sync",
+    "question": "Another writer changes a row's metadata after the connector read it. Is the change overwritten?",
+    "track": "memory",
+    "level": "advanced",
+    "requires": [
+      "memory.langgraph-store.namespace"
+    ],
+    "features": [
+      "memory-connectors",
+      "strikes"
+    ],
+    "framework": "pgvector",
+    "language": "python",
+    "enforcement": "In the connector's UPDATE, whose WHERE repeats the text and metadata it read.",
+    "example": "pgvector-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "pgvector-python"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/pgvector.py"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "fixture",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 25,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py memory.pgvector.stale-write",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "fixture_text_edit_kept": true,
+      "fixture_metadata_edit_kept": false,
+      "stored_vector_changed": false
+    },
+    "variants": [
+      {
+        "name": "real-postgres",
+        "change": "Run the same edits against a scratch PostgreSQL server; needs initdb on PATH.",
+        "needs": "initdb",
+        "expected": {
+          "text_edit_kept": true,
+          "metadata_edit_kept": true
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the ledger and keys. The lab stops and removes the PostgreSQL cluster it starts. A .venv can remain in the pinned example.",
+    "next": "memory.graphiti.edge-fact",
+    "route": "/learn/memory/pgvector/stale-write",
+    "exclusions": [
+      "The fixture is sqlite3 behind a shim; it does not compare metadata, so it cannot show the metadata guard.",
+      "The PostgreSQL case runs statements through psql, not psycopg, so a driver's type handling and rowcount are not shown.",
+      "No pgvector column, index or similarity search is exercised."
+    ],
+    "owner": "tutorials maintainers",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "operate.bench",
+    "code": "A16",
+    "title": "Read a bench smoke scorecard",
+    "question": "One saved verdict is edited after a passing run. Which two checks notice, and what is the decision?",
+    "track": "operate",
+    "level": "advanced",
+    "requires": [
+      "first-evidence.push"
+    ],
+    "features": [
+      "evaluation",
+      "verdicts",
+      "protected-actions"
+    ],
+    "framework": "library",
+    "language": "python",
+    "enforcement": "At the gate. A blocked decision stops nothing unless a release job acts on its exit code.",
+    "example": null,
+    "source": [
+      {
+        "repo": "bench",
+        "path": "workloads/smoke.py"
+      },
+      {
+        "repo": "bench",
+        "path": "withsay_bench/score.py"
+      },
+      {
+        "repo": "bench",
+        "path": "workloads/sdk_protected.py"
+      },
+      {
+        "repo": "bench",
+        "path": "README.md"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "seconds",
+    "duration_min": 30,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py operate.bench",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "profile": "smoke only; not a full bench run",
+      "witness_contracts": "3/3",
+      "file_cycle_and_ledger": "5/5",
+      "decision": "both gates passed"
+    },
+    "variants": [
+      {
+        "name": "changed-evidence",
+        "change": "One observed verdict in smoke.csv is edited after the run.",
+        "expected": {
+          "exit": 2,
+          "witness_contracts": "2/3",
+          "decision": "blocked"
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the evidence and the daemon directory.",
+    "next": "application-flows.custom-adapter",
+    "route": "/learn/operate/bench",
+    "exclusions": [
+      "This is not a full bench run: only the smoke gates are run and compared.",
+      "The runner does not run `withsay_bench run`, `verify` or `--enforce`: they build with cargo and need the extraction evaluator.",
+      "The extraction diagnostic is not run, so no bench scorecard or bench manifest is produced.",
+      "The full profile runs only when the bench's cached inputs exist, and its table is not compared; run full.py yourself to read it.",
+      "Smoke gates say the machinery works on three synthetic claims and one file. They are not an accuracy result."
+    ],
+    "owner": "tutorials maintainers",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "operate.handover",
+    "code": "A15",
+    "title": "Hand a ledger to a new operator",
+    "question": "A key was rotated and one withholding is half applied. Which key does the next person need to verify?",
+    "track": "operate",
+    "level": "advanced",
+    "requires": [
+      "first-evidence.push",
+      "withdrawal.local-note"
+    ],
+    "features": [
+      "managed",
+      "ledger",
+      "unlearn",
+      "independent-verification"
+    ],
+    "framework": "cli",
+    "language": "shell",
+    "enforcement": "At the operator's commands. Nothing assigns, repairs or finishes work unless a person runs one.",
+    "example": null,
+    "source": [
+      {
+        "repo": "core",
+        "path": "crates/withsay-cli/src/managed"
+      },
+      {
+        "repo": "docs",
+        "path": "site/content/docs/managed.mdx"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "none",
+    "model_cost": "none",
+    "runtime": "seconds",
+    "duration_min": 25,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py operate.handover",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "incomplete_before_operator": 3,
+      "incomplete_after_operator": 0,
+      "verify_with_first_key": 0,
+      "verify_with_newest_key": 4
+    },
+    "variants": [
+      {
+        "name": "wrong-operation-id",
+        "change": "The operator is named for an operation id that does not exist.",
+        "expected": {
+          "operator_command": 0,
+          "incomplete_after_operator": 3
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with both scopes, their keys and vaults.",
+    "next": "operate.bench",
+    "route": "/learn/operate/handover",
+    "exclusions": [
+      "No backup is restored: the restore-backup drill is not in the pinned core. The truncated-tail drill only uses a copy it made itself.",
+      "Active holds are not replayed.",
+      "No managed service exists. Both scopes are directories on one machine with key files; no hardware or external signer.",
+      "The unfinished withholding stays half applied: naming an operator records who is responsible and does nothing else."
+    ],
+    "owner": "tutorials maintainers",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "operate.hooks.preview",
+    "code": "B07",
+    "title": "Preview a hook install before it happens",
+    "question": "You already have your own hooks and settings. Which files would withsay init write for each harness?",
+    "track": "operate",
+    "level": "beginner",
+    "requires": [],
+    "features": [
+      "harness-hooks"
+    ],
+    "framework": "cli",
+    "language": "shell",
+    "enforcement": "Nothing is enforced here. A preview writes no file, so no hook runs until a real init.",
+    "example": null,
+    "source": [
+      {
+        "repo": "examples",
+        "path": "cli"
+      },
+      {
+        "repo": "core",
+        "path": "crates/withsay-cli/src/install.rs"
+      },
+      {
+        "repo": "core",
+        "path": "plugins/opencode/withsay.ts"
+      },
+      {
+        "repo": "docs",
+        "path": "site/content/docs/limitations.mdx"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "none",
+    "model_cost": "none",
+    "runtime": "seconds",
+    "duration_min": 10,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py operate.hooks.preview",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "files_changed": 0,
+      "hook_files_previewed": [
+        ".claude/settings.json",
+        ".codex/hooks.json"
+      ],
+      "opencode": "no hook file"
+    },
+    "variants": [
+      {
+        "name": "user-scope",
+        "change": "The previews use --scope user instead of the project.",
+        "expected": {
+          "hook_files_previewed": "both in the disposable home"
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the repository, ledger and keys.",
+    "next": "operate.probes.observed-state",
+    "route": "/learn/operate/hooks/preview",
+    "exclusions": [
+      "Every call is a dry run. Removing installed hooks is not shown here.",
+      "OpenCode has no install or uninstall command; its plugin file is copied and removed by hand.",
+      "The Codex and OpenCode event shapes are not confirmed against the vendors.",
+      "A preview does not show that a harness will run the hooks."
+    ],
+    "owner": "tutorials maintainers",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "operate.independent-verification",
+    "code": "A14",
+    "title": "Check a ledger somewhere else",
+    "question": "You receive a log with its two newest entries left out. Will a signature and inclusion check notice?",
+    "track": "operate",
+    "level": "advanced",
+    "requires": [
+      "first-evidence.push"
+    ],
+    "features": [
+      "independent-verification",
+      "anchoring",
+      "ledger",
+      "receipts"
+    ],
+    "framework": "cli",
+    "language": "shell",
+    "enforcement": "After the fact. A second reader reports what it checked; it blocks nothing and cannot undo an action.",
+    "example": null,
+    "source": [
+      {
+        "repo": "core",
+        "path": "spec/verifier/verify.mjs"
+      },
+      {
+        "repo": "core",
+        "path": "spec/verifier/README.md"
+      },
+      {
+        "repo": "docs",
+        "path": "site/content/docs/ledger.mdx"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "none",
+    "model_cost": "none",
+    "runtime": "seconds",
+    "duration_min": 20,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py operate.independent-verification",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "without_key": "failed",
+      "with_key": "holds",
+      "heads": "same",
+      "verify_against_anchor": 0
+    },
+    "variants": [
+      {
+        "name": "missing-entries",
+        "change": "The copy that is handed over stops at the first checkpoint.",
+        "expected": {
+          "with_key": "holds",
+          "heads": "different",
+          "verify_against_anchor": 4
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with both repositories, the copies and the keys.",
+    "next": "operate.handover",
+    "route": "/learn/operate/independent-verification",
+    "exclusions": [
+      "The second directory is on the same machine; nothing here tests a physically separate one.",
+      "The second reader is by the same project and authors. It is not an independent audit.",
+      "The second reader checks a log directory or an evidence bundle, not the redacted export file.",
+      "The anchor is a local bare repository standing in for a remote someone else controls. Rekor is not used."
+    ],
+    "owner": "tutorials maintainers",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "operate.probes.observed-state",
+    "code": "I25",
+    "title": "Check claims against observed state",
+    "question": "An agent says five things are done. Which of them can a probe observe, and what does each observation not cover?",
+    "track": "operate",
+    "level": "intermediate",
+    "requires": [
+      "first-evidence.push"
+    ],
+    "features": [
+      "probes",
+      "claims",
+      "verdicts",
+      "receipts"
+    ],
+    "framework": "cli",
+    "language": "shell",
+    "enforcement": "After the answer. The Stop hook can send a false claim back; check only records a receipt.",
+    "example": "cli",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "cli"
+      },
+      {
+        "repo": "core",
+        "path": "crates/withsay-probe/src"
+      },
+      {
+        "repo": "docs",
+        "path": "site/content/docs/concepts/verdicts.mdx"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "none",
+    "model_cost": "none",
+    "runtime": "seconds",
+    "duration_min": 20,
+    "status": "known-defect",
+    "affected_versions": "core ddb6a9a88d37903374d2346796aa3167f09b12cc, on Linux with procps-ng older than 4.0.5",
+    "safe_alternative": "On such a system keep bwrap off PATH and do not set allow_unsandboxed: a test claim is then UNVERIFIABLE and nothing is started. Run this lesson on macOS for the full result.",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py operate.probes.observed-state",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "file": "VERIFIED",
+      "git_push": "VERIFIED",
+      "tests": "VERIFIED",
+      "provider": "CONTRADICTED",
+      "no_probe": "UNVERIFIABLE"
+    },
+    "variants": [
+      {
+        "name": "provider-down",
+        "change": "The simulated provider cannot be read.",
+        "expected": {
+          "provider": "UNVERIFIABLE",
+          "errata": 0
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the repository, ledger and keys.",
+    "next": "operate.probes.stale-fact",
+    "route": "/learn/operate/probes/observed-state",
+    "exclusions": [
+      "The provider is a local file that the lab writes. No real provider or network service is asked.",
+      "A file probe shows that the file changed, not that the change is right.",
+      "A test re-run covers the committed code and the tests the command ran, nothing else.",
+      "The test probe needs sandbox-exec on macOS or bwrap on Linux.",
+      "On Linux with procps-ng older than 4.0.5 the pinned release ends all your processes after a sandboxed test; the lab does not run there."
+    ],
+    "owner": "tutorials maintainers",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "operate.probes.stale-fact",
+    "code": "I26",
+    "title": "Tell a stale fact from a false one",
+    "question": "One claim was true when checked and one was false from the start. The remote changes. How do they differ now?",
+    "track": "operate",
+    "level": "intermediate",
+    "requires": [
+      "operate.probes.observed-state"
+    ],
+    "features": [
+      "probes",
+      "errata",
+      "ledger",
+      "receipts"
+    ],
+    "framework": "cli",
+    "language": "shell",
+    "enforcement": "At the next check. Nothing re-probes by itself, and an answer already given is not changed.",
+    "example": "cli",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "cli"
+      },
+      {
+        "repo": "core",
+        "path": "crates/withsay-cli/src/cmd.rs"
+      },
+      {
+        "repo": "docs",
+        "path": "site/content/docs/concepts/verdicts.mdx"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "none",
+    "model_cost": "none",
+    "runtime": "seconds",
+    "duration_min": 15,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py operate.probes.stale-fact",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "earlier_receipt": "kept",
+      "stale_claim": [
+        "VERIFIED",
+        "STALE",
+        "CONTRADICTED"
+      ],
+      "errata": 1
+    },
+    "variants": [
+      {
+        "name": "remote-moves-ahead",
+        "change": "A colleague adds a commit on the remote instead of resetting it.",
+        "expected": {
+          "stale_claim": [
+            "VERIFIED",
+            "STALE",
+            "VERIFIED"
+          ],
+          "errata": 1
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the repository, ledger and keys.",
+    "next": "withdrawal.recovery.lost-reply-and-overlap",
+    "route": "/learn/operate/probes/stale-fact",
+    "exclusions": [
+      "A claim that stops being true gets no erratum, so a later session is not told about it.",
+      "check with no text re-probes only the last session's VERIFIED and CONTRADICTED claims, not STALE ones.",
+      "The git probe does not fetch."
+    ],
+    "owner": "tutorials maintainers",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "orchestration.delegation.failed-subtask",
+    "code": "I11",
+    "title": "Trace a delegated task",
+    "question": "A sub-agent's refund fails and both agents say it worked. Is the answer the user reads stopped?",
+    "track": "orchestration",
+    "level": "intermediate",
+    "requires": [
+      "actions.protected.wrong-target"
+    ],
+    "features": [
+      "framework-adapters",
+      "claims",
+      "verdicts",
+      "coverage"
+    ],
+    "framework": "deepagents",
+    "language": "python",
+    "enforcement": "At each agent's own answer, for the calls that agent made. The refund call is not stopped, and the lead agent does not see the calls of its sub-agent.",
+    "example": "deepagents-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "deepagents-python"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/langchain.py"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 25,
+    "status": "known-defect",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py orchestration.delegation.failed-subtask",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "lead_verdict": "VERIFIED",
+      "answer_stopped": false
+    },
+    "variants": [
+      {
+        "name": "worker-checked",
+        "change": "The sub-agent gets its own WithsayMiddleware.",
+        "expected": {
+          "worker_verdict": "CONTRADICTED",
+          "lead_verdict": "VERIFIED",
+          "answer_stopped": false
+        }
+      },
+      {
+        "name": "names-tool",
+        "change": "The lead's claim names refund_order, which only the sub-agent called.",
+        "expected": {
+          "lead_verdict": "CONTRADICTED",
+          "rule": "tool_not_called",
+          "answer_stopped": true
+        }
+      },
+      {
+        "name": "no-delegation",
+        "change": "The lead calls refund_order itself.",
+        "expected": {
+          "lead_verdict": "CONTRADICTED",
+          "rule": "all_failed",
+          "answer_stopped": true
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+    "route": "/learn/orchestration/delegation/failed-subtask",
+    "exclusions": [
+      "A VERIFIED verdict on a delegated claim shows that the task call succeeded, not that the refund did.",
+      "The models are scripted, so how a real lead words its claim is not tested.",
+      "Forked and asynchronous sub-agents are not tested."
+    ],
+    "owner": "tutorials maintainers",
+    "next": "orchestration.mcp.report-gap",
+    "last_run": "2026-12-13",
+    "affected_versions": "core ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "safe_alternative": "Recommended, not demonstrated here: give the sub-agent its own WithsayMiddleware and send a success message only through protected delivery, decided on your own record of the refund call. The Deep Agents adapter has no protected delivery call at this core, and the sub-agent's middleware alone does not stop the false answer."
+  },
+  {
+    "id": "orchestration.mcp.report-gap",
+    "code": "I12",
+    "title": "Compare reports at the MCP proxy",
+    "question": "A refund fails behind the MCP proxy and the agent never calls report_completion. What does the ledger say?",
+    "track": "orchestration",
+    "level": "intermediate",
+    "requires": [
+      "first-evidence.push"
+    ],
+    "features": [
+      "mcp-proxy",
+      "coverage",
+      "ledger"
+    ],
+    "framework": "mcp",
+    "language": "python",
+    "enforcement": "At report_completion, after the tool ran. Nothing is stopped before a call, and a session that never reports is not checked. A framework adapter, which sees every call, is the nearest stronger option.",
+    "example": "mcp",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "mcp"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 20,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py orchestration.mcp.report-gap",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "silent_ledger_entries": 0,
+      "reported_verdict": "CONTRADICTED"
+    },
+    "variants": [
+      {
+        "name": "call-not-made",
+        "change": "The agent reports the refund without ever calling the tool.",
+        "expected": {
+          "reported_verdict": "UNVERIFIABLE",
+          "sent_back": false
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the project, ledger and keys.",
+    "route": "/learn/orchestration/mcp/report-gap",
+    "exclusions": [
+      "The lab's client is scripted; no real MCP host is tested.",
+      "The final text of an agent does not pass through the proxy and is never checked there."
+    ],
+    "owner": "tutorials maintainers",
+    "next": "orchestration.otel.missing-span",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "orchestration.otel.missing-span",
+    "code": "I13",
+    "title": "Inspect exported tool spans",
+    "question": "The refund ran, but its span is missing from the export. Does Withsay call the refund claim false?",
+    "track": "orchestration",
+    "level": "intermediate",
+    "requires": [
+      "first-evidence.push"
+    ],
+    "features": [
+      "opentelemetry",
+      "coverage",
+      "verdicts"
+    ],
+    "framework": "opentelemetry",
+    "language": "python",
+    "enforcement": "None. An export is read after the calls ran, so the check cannot stop or undo a call.",
+    "example": "otel-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "otel-python"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 15,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py orchestration.otel.missing-span",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "complete": "VERIFIED",
+      "span_dropped": "UNVERIFIABLE"
+    },
+    "variants": [
+      {
+        "name": "vouched-full",
+        "change": "The caller vouches that the incomplete export holds every tool call.",
+        "expected": {
+          "span_dropped": "CONTRADICTED",
+          "note": "a true claim is called false"
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+    "route": "/learn/orchestration/otel/missing-span",
+    "exclusions": [
+      "The spans are built in the lab; no instrumentation library or collector is tested.",
+      "Withsay does not know whether an export is complete. The coverage value is the caller's word."
+    ],
+    "owner": "tutorials maintainers",
+    "next": "orchestration.retrieval.incident-timeline",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "orchestration.retrieval.incident-timeline",
+    "code": "I14",
+    "title": "Build a support incident timeline",
+    "question": "One answer quotes the policy correctly and claims a refund that failed. Which lines of the note change?",
+    "track": "orchestration",
+    "level": "intermediate",
+    "requires": [
+      "first-evidence.push"
+    ],
+    "features": [
+      "claims",
+      "verdicts",
+      "sources",
+      "strikes",
+      "errata"
+    ],
+    "framework": "library",
+    "language": "python",
+    "enforcement": "After the answer and its tool calls, where the host decides what to send and keep. The strike edits the note; it does not stop or retry the refund.",
+    "example": "support-rag-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "support-rag-python"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/client.py"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 25,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py orchestration.retrieval.incident-timeline",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "refund": "CONTRADICTED",
+      "quote": "VERIFIED",
+      "lines_struck": 1
+    },
+    "variants": [
+      {
+        "name": "refund-succeeds",
+        "change": "The refund call succeeds.",
+        "expected": {
+          "refund": "VERIFIED",
+          "quote": "VERIFIED",
+          "lines_struck": 0
+        }
+      },
+      {
+        "name": "policy-changed",
+        "change": "The supplied policy gives 14 days instead of 30.",
+        "expected": {
+          "refund": "CONTRADICTED",
+          "quote": "CONTRADICTED",
+          "lines_struck": 2
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+    "route": "/learn/orchestration/retrieval/incident-timeline",
+    "exclusions": [
+      "A quote found in the supplied source does not show that the source is current or correct.",
+      "Retrieval itself is not exercised; the example's revocation checks are covered by other lessons."
+    ],
+    "owner": "tutorials maintainers",
+    "next": "withdrawal.tool-output.export-copy",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "withdrawal.approved-plan",
+    "code": "A07",
+    "title": "Bind an approval to a plan",
+    "question": "A draft grows after its review and the old approval is used. What changes in the two stores?",
+    "track": "withdrawal",
+    "level": "advanced",
+    "requires": [
+      "withdrawal.local-note"
+    ],
+    "features": [
+      "unlearn",
+      "memory-connectors",
+      "receipts"
+    ],
+    "framework": "library",
+    "language": "python",
+    "enforcement": "In the daemon, before any write: a bound apply with a changed digest or a past expiry is refused.",
+    "example": "approved-plan-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "approved-plan-python"
+      },
+      {
+        "repo": "docs",
+        "path": "site/content/docs/concepts/unlearn.mdx"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "fixture",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 25,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py withdrawal.approved-plan",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "writes_after_refusal": 0,
+      "writes_after_apply": 2,
+      "writes_after_retry": 2,
+      "approver": "declared, not authenticated"
+    },
+    "variants": [
+      {
+        "name": "made-up-approver",
+        "change": "The approval names a person who does not exist.",
+        "expected": {
+          "applied": true,
+          "writes": 2
+        }
+      },
+      {
+        "name": "expired-approval",
+        "change": "The approval expired in the past.",
+        "expected": {
+          "applied": false,
+          "writes": 0
+        }
+      },
+      {
+        "name": "new-operation-id",
+        "change": "The retry uses a new operation id.",
+        "expected": {
+          "writes": 2
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory. A .venv can remain in the pinned example.",
+    "next": "withdrawal.partial-apply",
+    "route": "/learn/withdrawal/approved-plan",
+    "exclusions": [
+      "The approver is a caller's declaration. Withsay runs as the same user and authenticates nobody.",
+      "The stores are an in-memory fake of mem0.Memory; nothing ran against a real Mem0 store.",
+      "The digest covers the draft, not the current contents of a store."
+    ],
+    "owner": "tutorials maintainers",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "withdrawal.delegation.returning-subagent",
+    "code": "A03",
+    "title": "Check a returning sub-agent",
+    "question": "A withheld offer is sent back through a delegated task. Which edge stops it first?",
+    "track": "withdrawal",
+    "level": "advanced",
+    "requires": [
+      "withdrawal.local-note",
+      "orchestration.delegation.failed-subtask"
+    ],
+    "features": [
+      "unlearn",
+      "framework-adapters"
+    ],
+    "framework": "deepagents",
+    "language": "python",
+    "enforcement": "At each guarded agent's answer. Task arguments, a sub-agent's own memory and text already delivered are not stopped.",
+    "example": "unlearn-multiagent-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "unlearn-multiagent-python"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/langchain.py"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/unlearn.py"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 30,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py withdrawal.delegation.returning-subagent",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "first_blocked_edge": "worker answer",
+      "user_sees_offer": false
+    },
+    "variants": [
+      {
+        "name": "worker-unguarded",
+        "change": "The sub-agent has no WithsayMiddleware.",
+        "expected": {
+          "first_blocked_edge": "lead answer",
+          "user_sees_offer": false
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+    "route": "/learn/withdrawal/delegation/returning-subagent",
+    "exclusions": [
+      "A scripted model decides what each agent says; a real model can keep repeating until retries run out.",
+      "The sub-agent's own memory is neither searched nor changed."
+    ],
+    "owner": "tutorials maintainers",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "withdrawal.late-copy",
+    "code": "A09",
+    "title": "Find a stale source across agents",
+    "question": "A third store turns up after the approved withdrawal. Does sending the old approval again reach it?",
+    "track": "withdrawal",
+    "level": "advanced",
+    "requires": [
+      "withdrawal.partial-apply"
+    ],
+    "features": [
+      "unlearn",
+      "revocation",
+      "memory-connectors",
+      "receipts"
+    ],
+    "framework": "library",
+    "language": "python",
+    "enforcement": "At the destinations an approved plan lists. A store that was never given stays as it is.",
+    "example": "source-withdrawal-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "source-withdrawal-python"
+      },
+      {
+        "repo": "docs",
+        "path": "site/content/docs/concepts/unlearn.mdx"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "fixture",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 30,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py withdrawal.late-copy",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "late_copy": "leak_marker",
+      "old_approval_writes_to_desk": 0,
+      "round_two": "applied",
+      "resolved": false
+    },
+    "variants": [
+      {
+        "name": "skip-round-two",
+        "change": "The late copy is found and no second plan is applied.",
+        "expected": {
+          "desk": "leak_marker"
+        }
+      },
+      {
+        "name": "paraphrased-copy",
+        "change": "The late copy words the discount differently.",
+        "expected": {
+          "desk": "not_observed",
+          "desk_still_states_the_discount": true
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory. A .venv can remain in the pinned example.",
+    "next": "actions.protected.wrong-target",
+    "route": "/learn/withdrawal/late-copy",
+    "exclusions": [
+      "The stores are in-memory fakes and no model or agent framework runs in the lab.",
+      "A route check matches markers and tags. A paraphrase with neither is not found.",
+      "The timeline is the lab's own list. Withsay keeps receipts and withholding records, not a case file.",
+      "Restoring either withholding is not covered."
+    ],
+    "owner": "tutorials maintainers",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "withdrawal.local-note",
+    "code": "B06",
+    "title": "Withdraw and restore a local note",
+    "question": "A note and a CSV export both state a discount that was never approved. Which copies will a withdrawal change?",
+    "track": "withdrawal",
+    "level": "beginner",
+    "requires": [
+      "first-evidence.push"
+    ],
+    "features": [
+      "unlearn",
+      "revocation"
+    ],
+    "framework": "cli",
+    "language": "shell",
+    "enforcement": "At the file. A placeholder replaces the text before the next reader opens it; earlier readers keep their copy.",
+    "example": "unlearn-cli",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "unlearn-cli"
+      },
+      {
+        "repo": "docs",
+        "path": "site/content/docs/concepts/unlearn.mdx"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "none",
+    "model_cost": "none",
+    "runtime": "seconds",
+    "duration_min": 15,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py withdrawal.local-note",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "preview": "no change",
+      "skipped": "notes/export.csv",
+      "control": "found",
+      "restored": "byte-identical"
+    },
+    "variants": [
+      {
+        "name": "no-recovery",
+        "change": "The withdrawal keeps no recovery copy.",
+        "expected": {
+          "restore": "refused",
+          "restore_exit": 64
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the repository, ledger and keys. A .venv can remain in the pinned example.",
+    "next": "actions.protected.wrong-target",
+    "route": "/learn/withdrawal/local-note",
+    "exclusions": [
+      "The CSV export is found and left unchanged; it still states the discount.",
+      "Only files given to the plan are acted on. No model, store, log or backup is changed.",
+      "Verification covers the one route in the request, not every way to retrieve the text."
+    ],
+    "owner": "tutorials maintainers",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "withdrawal.loop.between-iterations",
+    "code": "A02",
+    "title": "Withdraw between iterations",
+    "question": "A fact is withheld after iteration 1. Is it gone from what the loop holds?",
+    "track": "withdrawal",
+    "level": "advanced",
+    "requires": [
+      "withdrawal.local-note"
+    ],
+    "features": [
+      "unlearn",
+      "coverage"
+    ],
+    "framework": "library",
+    "language": "python",
+    "enforcement": "At the loop's next file read and at the scan calls its harness makes. Context already sent to a model cannot be taken back.",
+    "example": "unlearn-loop-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "unlearn-loop-python"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/unlearn.py"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 25,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py withdrawal.loop.between-iterations",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "file_read_holds_fact": false,
+      "kept_context_holds_fact": true,
+      "verify": "incomplete"
+    },
+    "variants": [
+      {
+        "name": "reuse-context",
+        "change": "The harness sends the kept context again instead of reading the file.",
+        "expected": {
+          "scan_hit": true,
+          "verify": "needs_attention"
+        }
+      },
+      {
+        "name": "write-back",
+        "change": "The model writes the fact back into the notes.",
+        "expected": {
+          "write": "refused",
+          "verify": "needs_attention"
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+    "route": "/learn/withdrawal/loop/between-iterations",
+    "exclusions": [
+      "No model runs: the harness is a few lines of the lab, and a real loop has more places that keep text.",
+      "A loop that does not call scan sends and writes whatever it holds."
+    ],
+    "owner": "tutorials maintainers",
+    "next": "withdrawal.delegation.returning-subagent",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "withdrawal.partial-apply",
+    "code": "A08",
+    "title": "Coordinate two stores and a file",
+    "question": "A connector stops after the first store changes. What does a retry send, and may you report it done?",
+    "track": "withdrawal",
+    "level": "advanced",
+    "requires": [
+      "withdrawal.approved-plan"
+    ],
+    "features": [
+      "unlearn",
+      "memory-connectors",
+      "receipts"
+    ],
+    "framework": "library",
+    "language": "python",
+    "enforcement": "At each destination. A write that did not happen leaves the text readable there; nothing rolls back.",
+    "example": "unlearn-agent-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "unlearn-agent-python"
+      },
+      {
+        "repo": "docs",
+        "path": "site/content/docs/concepts/unlearn.mdx"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "fixture",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 30,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py withdrawal.partial-apply",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "apply": "partly_applied",
+      "retry_store_writes": 0,
+      "open_destination": "store:langgraph:ops.u1",
+      "follow_up": "applied"
+    },
+    "variants": [
+      {
+        "name": "lost-reply",
+        "change": "The second store writes, then its reply is lost.",
+        "expected": {
+          "reported": "failed",
+          "store_holds": "placeholder",
+          "restore": "restored",
+          "store_after_restore": "placeholder"
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory. A .venv can remain in the pinned example.",
+    "next": "withdrawal.late-copy",
+    "route": "/learn/withdrawal/partial-apply",
+    "exclusions": [
+      "The stores are in-memory fakes; nothing ran against a real Mem0 or LangGraph store.",
+      "The pinned core has no state for an unknown outcome and a retry does not send unfinished writes.",
+      "The owner of a recovery is your own record. Withsay stores no owner and raises no ticket."
+    ],
+    "owner": "tutorials maintainers",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "withdrawal.recovery.lost-reply-and-overlap",
+    "code": "A13",
+    "title": "Recover after a lost reply and overlapping withdrawals",
+    "question": "A store write succeeds but its reply is lost. Later two withdrawals cover one text. What can restore do?",
+    "track": "withdrawal",
+    "level": "advanced",
+    "requires": [
+      "withdrawal.local-note"
+    ],
+    "features": [
+      "unlearn",
+      "memory-connectors"
+    ],
+    "framework": "langgraph",
+    "language": "python",
+    "enforcement": "At the store connector's write. A direct store write or read passes the guard.",
+    "example": "unlearn-agent-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "unlearn-agent-python"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/unlearn.py"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/langgraph_store.py"
+      },
+      {
+        "repo": "docs",
+        "path": "site/content/docs/concepts/unlearn.mdx"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "seconds",
+    "duration_min": 30,
+    "status": "known-defect",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py withdrawal.recovery.lost-reply-and-overlap",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "lost_reply": "placeholder left, restore refused",
+      "overlap": "readable under an open withdrawal"
+    },
+    "variants": [
+      {
+        "name": "reverse-order",
+        "change": "Restore the second withdrawal first.",
+        "expected": {
+          "overlap": "readable under an open withdrawal"
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the repository, ledger and keys. A .venv can remain in the pinned example.",
+    "next": "actions.protected.wrong-target",
+    "route": "/learn/withdrawal/recovery/lost-reply-and-overlap",
+    "exclusions": [
+      "Reproduced with the Python client and the LangGraph Store connector only.",
+      "The lost reply is simulated: the connector raises after its write.",
+      "The store is InMemoryStore. No database, model or network service is involved.",
+      "Store history, backups and copies outside the given namespace are not reached."
+    ],
+    "owner": "tutorials maintainers",
+    "affected_versions": "core ddb6a9a88d37903374d2346796aa3167f09b12cc (withsay 0.1.0) with the withsay.unlearn connectors",
+    "safe_alternative": "Keep your own copy of each original before apply. After a partly_applied result, read the item; if it holds that withdrawal's placeholder, write your copy back with the store itself, then call restore with release_only=True. Do not restore while another applied withdrawal covers the same text.",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "withdrawal.retrieval-route",
+    "code": "I19",
+    "title": "Add a retrieval route",
+    "question": "Your store is corrected, your checkpoint is rebuilt and one archive is down. What can you report?",
+    "track": "withdrawal",
+    "level": "intermediate",
+    "requires": [
+      "withdrawal.revocation-result"
+    ],
+    "features": [
+      "revocation",
+      "verdicts",
+      "receipts"
+    ],
+    "framework": "library",
+    "language": "python",
+    "enforcement": "Nowhere. The application decides what to do with the result; the check stops and changes nothing.",
+    "example": "revocation-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "revocation-python"
+      },
+      {
+        "repo": "docs",
+        "path": "site/content/docs/concepts/revocation.mdx"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 20,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py withdrawal.retrieval-route",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "store_after_fix": "not observed",
+      "old_checkpoint": "leak",
+      "unreachable_route": "untested",
+      "status": "incomplete"
+    },
+    "variants": [
+      {
+        "name": "no-control",
+        "change": "The store holds no control note.",
+        "expected": {
+          "store_after_fix": "incomplete",
+          "rule": "route_unproven"
+        }
+      },
+      {
+        "name": "page-limit",
+        "change": "The application search returns one row per query.",
+        "expected": {
+          "store_after_fix": "incomplete",
+          "rule": "truncated"
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory. A .venv can remain in the pinned example.",
+    "next": "withdrawal.route-coverage-js",
+    "switch": {
+      "typescript": "withdrawal.route-coverage-js"
+    },
+    "route": "/learn/withdrawal/retrieval-route",
+    "exclusions": [
+      "complete is the application's own vouch; Withsay cannot tell that a search was cut.",
+      "The daemon never queries a store. It checks what the application sends.",
+      "The database, the checkpoint and the unreachable archive are stand-ins in the lab, not a vector store."
+    ],
+    "owner": "tutorials maintainers",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "withdrawal.revocation-result",
+    "code": "B05",
+    "title": "Read a revocation result",
+    "question": "A store search stops returning a withdrawn agreement. Does that show the agreement is gone?",
+    "track": "withdrawal",
+    "level": "beginner",
+    "requires": [
+      "first-evidence.push"
+    ],
+    "features": [
+      "revocation",
+      "verdicts",
+      "receipts"
+    ],
+    "framework": "cli",
+    "language": "shell",
+    "enforcement": "Nowhere. The check reads what you hand it and signs a result; it stops and changes nothing.",
+    "example": "revocation-cli",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "revocation-cli"
+      },
+      {
+        "repo": "docs",
+        "path": "site/content/docs/concepts/revocation.mdx"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "none",
+    "model_cost": "none",
+    "runtime": "seconds",
+    "duration_min": 10,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py withdrawal.revocation-result",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "matching_route": "CONTRADICTED",
+      "fixed_route": "UNVERIFIABLE",
+      "untested_copy_holds_text": true
+    },
+    "variants": [
+      {
+        "name": "export-tested",
+        "change": "The export is handed to the second check as a route.",
+        "expected": {
+          "export_route": "CONTRADICTED",
+          "check_exit": 2
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the request files, ledger and keys.",
+    "next": "withdrawal.retrieval-route",
+    "route": "/learn/withdrawal/revocation-result",
+    "exclusions": [
+      "A result covers only the routes in the request. There is no exit code that means the source is gone.",
+      "Withsay calls no store and reads no export by itself; you hand it what each route returned.",
+      "The check changes and stops nothing."
+    ],
+    "owner": "tutorials maintainers",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "withdrawal.route-coverage-js",
+    "code": "I20",
+    "title": "Compare route coverage in JS",
+    "question": "The same withdrawal and checkpoint are checked from TypeScript. Which states can your application show?",
+    "track": "withdrawal",
+    "level": "intermediate",
+    "requires": [
+      "withdrawal.retrieval-route"
+    ],
+    "features": [
+      "revocation",
+      "verdicts",
+      "receipts"
+    ],
+    "framework": "library",
+    "language": "typescript",
+    "enforcement": "Nowhere. The application decides what to do with the result; the check stops and changes nothing.",
+    "example": "revocation-typescript",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "revocation-typescript"
+      },
+      {
+        "repo": "docs",
+        "path": "site/content/docs/concepts/revocation.mdx"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 15,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py withdrawal.route-coverage-js",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "same_version_as_python": true,
+      "states": [
+        "leak",
+        "not observed",
+        "untested"
+      ],
+      "status": "incomplete"
+    },
+    "variants": [
+      {
+        "name": "unvouched-search",
+        "change": "The application does not vouch that its search is complete.",
+        "expected": {
+          "store_after_fix": "incomplete",
+          "rule": "truncated"
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the copied client and example.",
+    "next": "withdrawal.approved-plan",
+    "switch": {
+      "python": "withdrawal.retrieval-route"
+    },
+    "route": "/learn/withdrawal/route-coverage-js",
+    "exclusions": [
+      "The store is an array and the archive is a function that throws; no real store is called.",
+      "complete is the application's own vouch; Withsay cannot tell that a search was cut.",
+      "Equal digests show that both languages declared the same withdrawal, not that they read the same records."
+    ],
+    "owner": "tutorials maintainers",
+    "last_run": "2026-12-13"
+  },
+  {
+    "id": "withdrawal.tool-output.export-copy",
+    "code": "A01",
+    "title": "Find a copy in a tool output",
+    "question": "An offer is withheld after a telemetry export quoted it. Which copies change?",
+    "track": "withdrawal",
+    "level": "advanced",
+    "requires": [
+      "withdrawal.local-note",
+      "orchestration.mcp.report-gap"
+    ],
+    "features": [
+      "unlearn",
+      "mcp-proxy",
+      "opentelemetry"
+    ],
+    "framework": "mcp",
+    "language": "python",
+    "enforcement": "At the MCP proxy, on the tool results of sessions run with --withhold. Exports, logs and the system of record are not changed.",
+    "example": "unlearn-mcp-otel-python",
+    "source": [
+      {
+        "repo": "examples",
+        "path": "unlearn-mcp-otel-python"
+      },
+      {
+        "repo": "core",
+        "path": "clients/python/src/withsay/unlearn.py"
+      }
+    ],
+    "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+    "backend": "scripted-local",
+    "network": "setup-only",
+    "model_cost": "none",
+    "runtime": "under-a-minute",
+    "duration_min": 30,
+    "status": "runnable",
+    "run": {
+      "cmd": "python3 scripts/run_lesson.py withdrawal.tool-output.export-copy",
+      "cwd": "."
+    },
+    "expected": {
+      "exit": 0,
+      "note_changed": true,
+      "export_changed": false,
+      "tool_result_holds_offer": false
+    },
+    "variants": [
+      {
+        "name": "no-withhold",
+        "change": "The proxy runs without --withhold.",
+        "expected": {
+          "tool_result_holds_offer": true
+        }
+      },
+      {
+        "name": "export-unlisted",
+        "change": "The daemon is not told about the export file.",
+        "expected": {
+          "export_listed": false
+        }
+      }
+    ],
+    "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+    "route": "/learn/withdrawal/tool-output/export-copy",
+    "exclusions": [
+      "No model weights change, and no copy outside the lab's directory is looked for.",
+      "Withsay does not assign an owner for the copies it cannot change."
+    ],
+    "owner": "tutorials maintainers",
+    "next": "withdrawal.loop.between-iterations",
+    "last_run": "2026-12-13"
+  }
+]

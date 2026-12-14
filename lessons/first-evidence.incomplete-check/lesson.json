@@ -1,0 +1,68 @@
+{
+  "id": "first-evidence.incomplete-check",
+  "code": "I02",
+  "title": "Recognize an incomplete check",
+  "question": "The guard cannot match one withholding. What does a write do, and how does the result differ from a clean one?",
+  "track": "first-evidence",
+  "level": "intermediate",
+  "requires": [],
+  "features": [
+    "coverage",
+    "unlearn",
+    "memory-connectors"
+  ],
+  "framework": "library",
+  "language": "python",
+  "enforcement": "At the connector's write. Only on_incomplete=\"stop\" holds a write when the check did not run in full.",
+  "example": "partial-scan-python",
+  "source": [
+    {
+      "repo": "examples",
+      "path": "partial-scan-python"
+    },
+    {
+      "repo": "core",
+      "path": "clients/python/src/withsay/mem0.py"
+    }
+  ],
+  "core": "ddb6a9a88d37903374d2346796aa3167f09b12cc",
+  "backend": "fixture",
+  "network": "setup-only",
+  "model_cost": "none",
+  "runtime": "under-a-minute",
+  "duration_min": 20,
+  "status": "runnable",
+  "run": {
+    "cmd": "python3 scripts/run_lesson.py first-evidence.incomplete-check",
+    "cwd": "."
+  },
+  "expected": {
+    "exit": 0,
+    "proceed": "written",
+    "stop": "held",
+    "retry": "held, struck"
+  },
+  "variants": [
+    {
+      "name": "daemon-stopped",
+      "change": "The daemon is stopped, in place of the replaced salt file.",
+      "expected": {
+        "default": "written",
+        "stop": "held",
+        "strict": "held"
+      }
+    }
+  ],
+  "cleanup": "The runner removes its temporary directory, with the ledger and keys. A .venv can remain in the pinned example.",
+  "route": "/learn/first-evidence/incomplete-check",
+  "exclusions": [
+    "The memory is a fake that counts writes; no mem0 platform or vector store is tested.",
+    "A write that reaches the store without the connector is not checked at all."
+  ],
+  "owner": "tutorials maintainers",
+  "next": "first-evidence.incomplete-write-typescript",
+  "switch": {
+    "typescript": "first-evidence.incomplete-write-typescript"
+  },
+  "last_run": "2026-12-13"
+}
