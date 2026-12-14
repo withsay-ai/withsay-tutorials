@@ -23,10 +23,9 @@ user <-(5 answer check)- lead
 1.3.2
 - Setup: [set up once](../../labs/_runner/README.md)
 
-> **Known defects at this core.** A connector write whose reply is lost can be reported as failed although it
-> happened (F01). Restoring one of two overlapping withholdings can put back text the other still covers (F02). This
-> lesson uses one withholding and never restores. After a failed write, read the stored text yourself, and do not
-> restore while another withholding covers the same text.
+> Before core 6b53022 this lesson warned of two recovery defects, with a lost reply and with overlapping
+> withholdings (fixed). It loses no reply and never restores. [Recover after a lost reply and overlapping
+> withdrawals](../withdrawal.recovery.lost-reply-and-overlap/README.md) runs both cases.
 
 ## Run it
 

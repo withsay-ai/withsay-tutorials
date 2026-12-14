@@ -45,8 +45,9 @@ The adapters do not all stop the same things. Of these lessons, only the OpenAI 
 | prompts, chunks and caches | [Trace a memo to its chunks](lessons/application-flows.rag.memo-derivatives/README.md) |
 | a store of your own | [Write an adapter for your own store](lessons/application-flows.custom-adapter/README.md) |
 
-Read the warning at the top of a withdrawal lesson. The pinned core has two known recovery defects, shown in
-[Recover after a lost reply](lessons/withdrawal.recovery.lost-reply-and-overlap/README.md).
+A withdrawal write whose reply is lost is recorded `unknown` until `reconcile` reads the store. While two withholdings
+cover the same item, restoring one puts nothing back.
+[Recover after a lost reply](lessons/withdrawal.recovery.lost-reply-and-overlap/README.md) runs both cases.
 
 ## Three levels
 
