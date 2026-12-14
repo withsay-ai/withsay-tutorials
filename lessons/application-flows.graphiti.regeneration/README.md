@@ -13,7 +13,7 @@ edges from episodes. The job writes straight into the graph.
 - Runtime: under a minute, longer the first time
 - Model cost: none; no model is called and no fact is extracted by a model
 - Network: package installs during setup only
-- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12
+- Versions: core `98497f7eb046dcb0feb15f13fe29bc483dea3db0`, Python 3.12
 - Backend: fixture. Nothing here is Graphiti, Neo4j or a real embedder.
 - Setup: [set up once](../../labs/_runner/README.md)
 
@@ -24,7 +24,7 @@ python3 scripts/run_lesson.py application-flows.graphiti.regeneration
 ```
 
 The runner first runs the [Graphiti
-example](https://github.com/withsay-ai/withsay-examples/tree/1dd3cd5743e81f93abcb779710300218b03a63fd/unlearn-graphiti-python)
+example](https://github.com/withsay-ai/withsay-examples/tree/63568c22f4419c7c0e951211c7077b026c9ad319/unlearn-graphiti-python)
 unchanged, then the [lab](lab.py), which reuses the example's fake graph classes. Expected:
 
 ```text

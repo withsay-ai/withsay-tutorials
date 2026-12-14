@@ -28,7 +28,7 @@ The lessons run the bench's smoke gates only: three claims and one file. That ca
 promotion decision, run the full profile as the [bench's instructions][bench] describe, and say which gates passed and
 with what denominators.
 
-[bench]: https://github.com/withsay-ai/withsay-bench/blob/9468329ec1ae7809edca7b93999afc7925267198/README.md
+[bench]: https://github.com/withsay-ai/withsay-bench/blob/53f16ce521921464431e7e2bd2d0d3ed176429d1/README.md
 
 <details><summary>A complete answer names</summary>
 

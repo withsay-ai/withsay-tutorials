@@ -19,7 +19,7 @@ otel.jsonl          (export written before the withholding)
 - Runtime: under a minute, longer the first time
 - Model cost: none; the client is scripted and the lab starts no model
 - Network: package installs during setup only
-- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12
+- Versions: core `98497f7eb046dcb0feb15f13fe29bc483dea3db0`, Python 3.12
 - Setup: [set up once](../../labs/_runner/README.md)
 
 > Before core 6b53022 this lesson warned of two recovery defects, with a lost reply and with overlapping
@@ -32,7 +32,7 @@ otel.jsonl          (export written before the withholding)
 python3 scripts/run_lesson.py withdrawal.tool-output.export-copy
 ```
 
-The runner first runs the [unlearn-mcp-otel-python example](https://github.com/withsay-ai/withsay-examples/tree/1dd3cd5743e81f93abcb779710300218b03a63fd/unlearn-mcp-otel-python) unchanged, then the [lab](lab.py). Expected from
+The runner first runs the [unlearn-mcp-otel-python example](https://github.com/withsay-ai/withsay-examples/tree/63568c22f4419c7c0e951211c7077b026c9ad319/unlearn-mcp-otel-python) unchanged, then the [lab](lab.py). Expected from
 the lab:
 
 ```text

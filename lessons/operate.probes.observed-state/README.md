@@ -12,7 +12,7 @@ deployment provider is simulated by a status file that says `failed`.
 - Runtime: seconds
 - Model cost: none
 - Network: none
-- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12
+- Versions: core `98497f7eb046dcb0feb15f13fe29bc483dea3db0`, Python 3.12
 - Needs: `sandbox-exec` (macOS) or `bwrap` (Linux); the test probe runs only in a sandbox, so this lesson needs one
 - **Known defect, affected version:** core `ddb6a9a` on Linux with procps-ng older than 4.0.5 (Ubuntu 24.04 ships
   4.0.4) can end every process you own after a sandboxed test. The pinned core has the fix.

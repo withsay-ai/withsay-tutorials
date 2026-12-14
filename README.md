@@ -18,8 +18,8 @@ thing. You need no account, nothing is sent home, and a lesson is complete when 
 "Read a bench smoke scorecard" reproduces the bench's smoke gates only: three claims and one file. It is not a full
 bench run. The [bench's own instructions][bench] say how to do one.
 
-[scorecard]: https://github.com/withsay-ai/withsay-bench/blob/9468329ec1ae7809edca7b93999afc7925267198/docs/RESULTS.md
-[bench]: https://github.com/withsay-ai/withsay-bench/blob/9468329ec1ae7809edca7b93999afc7925267198/README.md
+[scorecard]: https://github.com/withsay-ai/withsay-bench/blob/53f16ce521921464431e7e2bd2d0d3ed176429d1/docs/RESULTS.md
+[bench]: https://github.com/withsay-ai/withsay-bench/blob/53f16ce521921464431e7e2bd2d0d3ed176429d1/README.md
 
 ### Connect my framework
 

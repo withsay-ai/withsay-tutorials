@@ -21,7 +21,7 @@ what?
 - Runtime: under a minute, longer the first time
 - Model cost: none; both models are scripted
 - Network: package installs during setup only
-- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12, Deep Agents 0.7.49, LangChain 1.6.0, LangGraph
+- Versions: core `98497f7eb046dcb0feb15f13fe29bc483dea3db0`, Python 3.12, Deep Agents 0.7.49, LangChain 1.6.0, LangGraph
 1.3.2
 - Setup: [set up once](../../labs/_runner/README.md)
 
@@ -31,7 +31,7 @@ what?
 python3 scripts/run_lesson.py orchestration.delegation.failed-subtask
 ```
 
-The runner first runs the [deepagents-python example](https://github.com/withsay-ai/withsay-examples/tree/1dd3cd5743e81f93abcb779710300218b03a63fd/deepagents-python) unchanged, then the [lab](lab.py). Expected from
+The runner first runs the [deepagents-python example](https://github.com/withsay-ai/withsay-examples/tree/63568c22f4419c7c0e951211c7077b026c9ad319/deepagents-python) unchanged, then the [lab](lab.py). Expected from
 the lab:
 
 ```text

@@ -12,7 +12,7 @@ sample and a copy of the log. The reviewer has a second program and a clean dire
 - Runtime: seconds
 - Model cost: none
 - Network: none
-- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12, Node 22 or newer (the second reader)
+- Versions: core `98497f7eb046dcb0feb15f13fe29bc483dea3db0`, Python 3.12, Node 22 or newer (the second reader)
 - Setup: [set up once](../../labs/_runner/README.md)
 
 ## Run it
