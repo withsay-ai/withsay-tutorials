@@ -3,8 +3,9 @@
 # and one claim nothing can observe.
 set -eu
 # The pinned release ends a sandboxed test with `/bin/kill -KILL -<group>`. procps-ng before 4.0.5 reads that as -1:
-# every process you own. Signal 0 sends nothing, so this asks safely: such a kill succeeds for a group nobody has.
-if [ "$(uname -s)" = Linux ] && /bin/kill -0 -1999999999 2>/dev/null; then
+# every process you own. Signal 0 sends nothing, so ask safely about a group nobody has, and go on only if the
+# answer is that there is no such group. (The exit status is not enough: the faulty kill fails too.)
+if [ "$(uname -s)" = Linux ] && ! LC_ALL=C /bin/kill -0 -1999999999 2>&1 | grep -q 'No such process'; then
   echo "not run: this system's /bin/kill would end all your processes after the sandboxed test (see README.md)" >&2
   exit 1
 fi

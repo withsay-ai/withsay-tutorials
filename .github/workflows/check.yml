@@ -64,7 +64,8 @@ jobs:
           printf '#!/bin/sh\n[ $# = 2 ] && exec /bin/kill.procps "$1" -- "$2"\nexec /bin/kill.procps "$@"\n' \
             | sudo tee /bin/kill >/dev/null
           sudo chmod 755 /bin/kill
-          ! /bin/kill -0 -1999999999
+          out=$(LC_ALL=C /bin/kill -0 -1999999999 2>&1 || true)
+          echo "$out" | grep -q 'No such process'
       - id: binary
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:

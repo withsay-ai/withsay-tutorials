@@ -2642,7 +2642,9 @@
     "model_cost": "none",
     "runtime": "seconds",
     "duration_min": 20,
-    "status": "runnable",
+    "status": "known-defect",
+    "affected_versions": "core ddb6a9a88d37903374d2346796aa3167f09b12cc, on Linux with procps-ng older than 4.0.5",
+    "safe_alternative": "On such a system keep bwrap off PATH and do not set allow_unsandboxed: a test claim is then UNVERIFIABLE and nothing is started. Run this lesson on macOS for the full result.",
     "run": {
       "cmd": "python3 scripts/run_lesson.py operate.probes.observed-state",
       "cwd": "."
