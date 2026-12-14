@@ -45,7 +45,7 @@ report (`basis: caller_reported`); it does not ask your provider.
 A common wrong reading: `verify=incomplete` is not a failure and not a clean bill. Your adapter cannot prove that a
 search returned everything, so it never marks the route complete, and the best answer is "not shown empty".
 
-## What to do with an unknown action
+**What to do with an unknown action:**
 
 1. Keep the hold. Do not release it, and do not apply again under a new `operation_id` (the
    [core runbook](https://github.com/withsay-ai/withsay-docs/blob/37f9ba81380376a4d85fc7a24018be66b53c9d23/ops/RUNBOOK.md) says the same).
@@ -56,8 +56,8 @@ search returned everything, so it never marks the route complete, and the best a
 4. A restore write with no reply is `unknown` too. In the `lost-reply` case `restore` answers `partly_restored` with
    both items back, and a second `reconcile` settles it as `restored`.
 
-If `read` cannot tell, the action stays unknown. The runbook covers declaring an outcome by hand; this lesson does not
-run that.
+For an action that `read` cannot settle, the runbook covers declaring an outcome by hand. This lesson does not run
+that.
 
 Name what your adapter cannot do. This one replaces text only: no delete, no vector column and no complete search.
 Where you need those, keep the hold open and check the store by other means.

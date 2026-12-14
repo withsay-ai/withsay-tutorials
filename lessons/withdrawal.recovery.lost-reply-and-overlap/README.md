@@ -16,8 +16,7 @@ second, the same text is under two withdrawals and one of them is restored.
 - Setup: [set up once](../../labs/_runner/README.md)
 
 > Before core 6b53022 this lesson reproduced two recovery defects: a lost reply left a placeholder that restore could
-> not put back, and restoring one of two withdrawals made the text readable (fixed). The earlier pin, core `ddb6a9a`,
-> has both.
+> not put back, and restoring one of two withdrawals made the text readable (fixed).
 
 ## Run it
 

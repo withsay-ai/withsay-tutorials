@@ -13,7 +13,8 @@ In every run the price is back at the end. The first two rows share a state and 
 is the step that reads the store. So after a partial apply:
 
 1. Keep the withholding id and the operation id.
-2. Call `reconcile(client, id, connectors)` before you restore.
+2. Call `reconcile(client, id, connectors)` before you restore (the
+   [recovery lesson](../withdrawal.recovery.lost-reply-and-overlap/README.md) runs that order).
 3. Then restore. If you restored first, restore again after `reconcile`: it finishes the apply, so it can write the
    placeholder into a scope that still held the price.
 
