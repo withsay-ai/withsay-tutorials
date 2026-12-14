@@ -71,7 +71,7 @@
   "exclusions": [
     "The store is an in-file fake; no live or open-source Mem0 store was run, and real filter rules may differ.",
     "Mem0 offers no conditional write here: an edit that lands between the connector's read and its delete is lost.",
-    "Lost replies and overlapping holds are not exercised; the pinned version has known defects in both."
+    "Lost replies and overlapping holds are not exercised."
   ],
   "owner": "tutorials maintainers",
   "last_run": "2026-12-13"

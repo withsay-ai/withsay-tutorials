@@ -40,8 +40,9 @@ The field that explains the result: the error's class and `code`. `incomplete_ch
 A common wrong reading: `strict: true` does not mean "only checked writes". It re-raises daemon errors, and here the
 daemon answered.
 
-This pinned version has known defects when a reply is lost during an unlearn operation, and when two withholdings
-overlap. This lesson does neither; do not treat it as a test of those paths.
+This lesson tries neither a lost reply during an unlearn operation nor two overlapping withholdings. [Recover after a
+lost reply and overlapping withdrawals](../withdrawal.recovery.lost-reply-and-overlap/README.md) tries both, in Python
+with a LangGraph Store.
 
 ## Change one thing
 

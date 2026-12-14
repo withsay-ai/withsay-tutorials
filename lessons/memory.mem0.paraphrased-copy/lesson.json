@@ -72,7 +72,7 @@
     "The store is an in-memory fake; no live or open-source Mem0 store was run.",
     "A paraphrase without the tag is not detected, and no result here shows that no such copy exists.",
     "Mem0 offers no conditional write here: an edit that lands between the connector's read and its write is lost.",
-    "Lost replies and overlapping holds are not exercised; the pinned version has known defects in both."
+    "Lost replies and overlapping holds are not exercised."
   ],
   "owner": "tutorials maintainers",
   "last_run": "2026-12-13"

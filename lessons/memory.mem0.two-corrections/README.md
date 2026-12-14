@@ -14,9 +14,8 @@ corrections. Then the agent really does one of the two. **Predict:** what is sti
 - Network: package installs during setup only
 - Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12
 - Setup: [set up once](../../labs/_runner/README.md)
-- Known defect at this version: unlearn holds are a different mechanism. Restoring one of two holds on the same text
-  can leave a placeholder behind or make the text readable while the other hold is active, so keep one active hold per
-  item. This lesson uses corrections only.
+- Unlearn holds are a different mechanism, and this lesson uses corrections only. Restoring one of two holds on the same
+  text puts nothing back while the other is active. Before core 6b53022 this was a defect (fixed).
 
 ## Run it
 
