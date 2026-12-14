@@ -13,7 +13,7 @@ is struck. A second memory, a pricing clause, is deleted by a hold and later res
 - Runtime: under a minute, longer the first time
 - Model cost: none
 - Network: package installs during setup only
-- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Node 22.18 or later; the transcript
+- Versions: core `98497f7eb046dcb0feb15f13fe29bc483dea3db0`, Node 22.18 or later; the transcript
   was recorded with Node 26
 - Setup: [set up once](../../labs/_runner/README.md)
 - If the reply to an apply or restore is lost, the action is `unknown`: run `reconcile` before you act again. Restoring
@@ -27,7 +27,7 @@ python3 scripts/run_lesson.py memory.mem0-ts.provider-identity
 ```
 
 The runner first runs the [Mem0 TypeScript
-example](https://github.com/withsay-ai/withsay-examples/tree/1dd3cd5743e81f93abcb779710300218b03a63fd/mem0-typescript)
+example](https://github.com/withsay-ai/withsay-examples/tree/63568c22f4419c7c0e951211c7077b026c9ad319/mem0-typescript)
 unchanged, then the [lab](lab.ts). Expected:
 
 ```text

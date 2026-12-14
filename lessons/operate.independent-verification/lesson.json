@@ -32,7 +32,7 @@
       "path": "site/content/docs/ledger.mdx"
     }
   ],
-  "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+  "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
   "backend": "scripted-local",
   "network": "none",
   "model_cost": "none",

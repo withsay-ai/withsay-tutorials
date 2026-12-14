@@ -16,7 +16,7 @@ You keep text in a store that withsay has no connector for. Its API answers a wr
 - Runtime: under a minute
 - Model cost: none
 - Network: package installs for the TypeScript client during setup only
-- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12, Node 22.18 or newer
+- Versions: core `98497f7eb046dcb0feb15f13fe29bc483dea3db0`, Python 3.12, Node 22.18 or newer
 - Setup: [set up once](../../labs/_runner/README.md)
 
 ## Run it
@@ -48,7 +48,7 @@ search returned everything, so it never marks the route complete, and the best a
 **What to do with an unknown action:**
 
 1. Keep the hold. Do not release it, and do not apply again under a new `operation_id` (the
-   [core runbook](https://github.com/withsay-ai/withsay-docs/blob/37f9ba81380376a4d85fc7a24018be66b53c9d23/ops/RUNBOOK.md) says the same).
+   [core runbook](https://github.com/withsay-ai/withsay-docs/blob/d51c6684411e6b1264eead688dacb3e629a22e88/ops/RUNBOOK.md) says the same).
 2. Call `reconcile(client, id, connectors)`. It asks your adapter's `read` what the item holds. The placeholder
    settles the action as `applied` with no write. The original text means `remove` is called again.
 3. So wait until the provider has finished what it queued. In the `accepted` case, `reconcile` at once sends both

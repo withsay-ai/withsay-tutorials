@@ -16,7 +16,7 @@ The write to `sales` succeeds, but the connection drops before the reply arrives
 - Runtime: minutes; the runner builds the TypeScript client in a copy of the checkout
 - Model cost: none; no model is called
 - Network: package installs during setup only
-- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Node 22.18 or newer
+- Versions: core `98497f7eb046dcb0feb15f13fe29bc483dea3db0`, Node 22.18 or newer
 - Backend: fixture. No live Mem0 store is used.
 - Setup: [set up once](../../labs/_runner/README.md)
 
@@ -27,7 +27,7 @@ python3 scripts/run_lesson.py application-flows.mem0-ts.interrupted-scope
 ```
 
 The runner first runs the [Mem0 withholding
-example](https://github.com/withsay-ai/withsay-examples/tree/1dd3cd5743e81f93abcb779710300218b03a63fd/unlearn-mem0-typescript)
+example](https://github.com/withsay-ai/withsay-examples/tree/63568c22f4419c7c0e951211c7077b026c9ad319/unlearn-mem0-typescript)
 unchanged, then the [lab](lab.ts). Among its output lines, in this order:
 
 ```text

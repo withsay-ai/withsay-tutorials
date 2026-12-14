@@ -12,7 +12,7 @@ A pricing memo is withdrawn. A memory already restates it in other words and car
 - Runtime: under a minute, longer the first time
 - Model cost: none
 - Network: package installs during setup only
-- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12
+- Versions: core `98497f7eb046dcb0feb15f13fe29bc483dea3db0`, Python 3.12
 - Setup: [set up once](../../labs/_runner/README.md)
 - If the reply to an apply or restore is lost, the action is `unknown`: run `reconcile` before you act again. Restoring
   one of two holds on the same text puts nothing back while the other is active. Before core 6b53022 both were defects
@@ -25,7 +25,7 @@ python3 scripts/run_lesson.py memory.mem0.paraphrased-copy
 ```
 
 The runner first runs the [version recheck
-example](https://github.com/withsay-ai/withsay-examples/tree/1dd3cd5743e81f93abcb779710300218b03a63fd/version-recheck-python)
+example](https://github.com/withsay-ai/withsay-examples/tree/63568c22f4419c7c0e951211c7077b026c9ad319/version-recheck-python)
 unchanged, then the [lab](lab.py). Expected:
 
 ```text

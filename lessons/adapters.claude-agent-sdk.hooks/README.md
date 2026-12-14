@@ -16,7 +16,7 @@ retries run out.
 - Runtime: under a minute, longer the first time
 - Model cost: none; the lab plays the model's turns and calls the hooks as the Claude Code CLI would
 - Network: package installs during setup only
-- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12, `claude-agent-sdk` as locked by the example
+- Versions: core `98497f7eb046dcb0feb15f13fe29bc483dea3db0`, Python 3.12, `claude-agent-sdk` as locked by the example
 - Setup: [set up once](../../labs/_runner/README.md)
 
 ## Run it
@@ -26,7 +26,7 @@ python3 scripts/run_lesson.py adapters.claude-agent-sdk.hooks
 ```
 
 The runner first runs the [Claude Agent SDK
-example](https://github.com/withsay-ai/withsay-examples/tree/1dd3cd5743e81f93abcb779710300218b03a63fd/claude-agent-sdk-python)
+example](https://github.com/withsay-ai/withsay-examples/tree/63568c22f4419c7c0e951211c7077b026c9ad319/claude-agent-sdk-python)
 unchanged, then the [lab](lab.py). Each line is one hook: what it sees, the refunds made so far, and its answer.
 Expected:
 

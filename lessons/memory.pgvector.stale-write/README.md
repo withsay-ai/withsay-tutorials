@@ -14,7 +14,7 @@ change overwritten?
 - Runtime: under a minute, longer the first time
 - Model cost: none
 - Network: package installs during setup only; PostgreSQL listens on a unix socket only
-- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12; the server case was run with PostgreSQL 16
+- Versions: core `98497f7eb046dcb0feb15f13fe29bc483dea3db0`, Python 3.12; the server case was run with PostgreSQL 16
 - Setup: [set up once](../../labs/_runner/README.md). For the variant, put `initdb` on `PATH`
 
 ## Run it
@@ -24,7 +24,7 @@ python3 scripts/run_lesson.py memory.pgvector.stale-write
 ```
 
 The runner first runs the [pgvector
-example](https://github.com/withsay-ai/withsay-examples/tree/1dd3cd5743e81f93abcb779710300218b03a63fd/pgvector-python)
+example](https://github.com/withsay-ai/withsay-examples/tree/63568c22f4419c7c0e951211c7077b026c9ad319/pgvector-python)
 unchanged, then the [lab](lab.py). Expected:
 
 ```text

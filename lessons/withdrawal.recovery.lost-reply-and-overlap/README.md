@@ -12,7 +12,7 @@ second, the same text is under two withdrawals and one of them is restored.
 - Runtime: seconds after setup
 - Model cost: none
 - Network: package installs during setup only
-- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12, `langgraph` from the example's lock
+- Versions: core `98497f7eb046dcb0feb15f13fe29bc483dea3db0`, Python 3.12, `langgraph` from the example's lock
 - Setup: [set up once](../../labs/_runner/README.md)
 
 > Before core 6b53022 this lesson reproduced two recovery defects: a lost reply left a placeholder that restore could

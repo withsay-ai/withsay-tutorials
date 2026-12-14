@@ -13,7 +13,7 @@ words?
 - Runtime: under a minute
 - Model cost: none
 - Network: package installs during setup only
-- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Node 22
+- Versions: core `98497f7eb046dcb0feb15f13fe29bc483dea3db0`, Node 22
 - Setup: [set up once](../../labs/_runner/README.md)
 
 ## Run it

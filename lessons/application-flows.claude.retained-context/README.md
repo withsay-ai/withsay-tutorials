@@ -12,7 +12,7 @@ withdraw the claim, and the same session takes another turn.
 - Runtime: under a minute, longer the first time
 - Model cost: none; no model is called and the Claude Code CLI is not started
 - Network: package installs during setup only
-- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12, the Claude Agent SDK locked by the example
+- Versions: core `98497f7eb046dcb0feb15f13fe29bc483dea3db0`, Python 3.12, the Claude Agent SDK locked by the example
 - Setup: [set up once](../../labs/_runner/README.md)
 
 ## Run it
@@ -22,7 +22,7 @@ python3 scripts/run_lesson.py application-flows.claude.retained-context
 ```
 
 The runner first runs the [Claude Agent SDK withholding
-example](https://github.com/withsay-ai/withsay-examples/tree/1dd3cd5743e81f93abcb779710300218b03a63fd/unlearn-claude-agent-sdk-python)
+example](https://github.com/withsay-ai/withsay-examples/tree/63568c22f4419c7c0e951211c7077b026c9ad319/unlearn-claude-agent-sdk-python)
 unchanged, then the [lab](lab.py). The lab keeps the session's context as a list, loads `CLAUDE.md` once when the
 session starts, and calls the adapter's hooks as the CLI would. Expected:
 

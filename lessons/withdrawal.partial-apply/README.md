@@ -16,7 +16,7 @@ the ticket?
 - Runtime: under a minute
 - Model cost: none
 - Network: package installs during setup only
-- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12
+- Versions: core `98497f7eb046dcb0feb15f13fe29bc483dea3db0`, Python 3.12
 - Setup: [set up once](../../labs/_runner/README.md)
 
 ## Run it
@@ -51,7 +51,7 @@ Recovery has an owner in your records, not in Withsay. Write down the open desti
 withholding id. The affected scope is `t-001` in three destinations.
 
 Do not apply again under a new `operation_id` while an action is unknown
-([core runbook](https://github.com/withsay-ai/withsay-docs/blob/37f9ba81380376a4d85fc7a24018be66b53c9d23/ops/RUNBOOK.md)). A second hold over the same text also keeps a restore of the first from putting
+([core runbook](https://github.com/withsay-ai/withsay-docs/blob/d51c6684411e6b1264eead688dacb3e629a22e88/ops/RUNBOOK.md)). A second hold over the same text also keeps a restore of the first from putting
 it back while the second is active, as the
 [recovery lesson](../withdrawal.recovery.lost-reply-and-overlap/README.md) shows.
 

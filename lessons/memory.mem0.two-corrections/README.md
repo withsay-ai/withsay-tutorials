@@ -12,7 +12,7 @@ corrections. Then the agent really does one of the two. **Predict:** what is sti
 - Runtime: under a minute, longer the first time
 - Model cost: none
 - Network: package installs during setup only
-- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12
+- Versions: core `98497f7eb046dcb0feb15f13fe29bc483dea3db0`, Python 3.12
 - Setup: [set up once](../../labs/_runner/README.md)
 - Unlearn holds are a different mechanism, and this lesson uses corrections only. Restoring one of two holds on the same
   text puts nothing back while the other is active. Before core 6b53022 this was a defect (fixed).
@@ -24,7 +24,7 @@ python3 scripts/run_lesson.py memory.mem0.two-corrections
 ```
 
 The runner first runs the [two-corrections
-example](https://github.com/withsay-ai/withsay-examples/tree/1dd3cd5743e81f93abcb779710300218b03a63fd/multi-correction-python)
+example](https://github.com/withsay-ai/withsay-examples/tree/63568c22f4419c7c0e951211c7077b026c9ad319/multi-correction-python)
 unchanged, then the [lab](lab.py), which takes the two corrections back in both orders. Expected:
 
 ```text

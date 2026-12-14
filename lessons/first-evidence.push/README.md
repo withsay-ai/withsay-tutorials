@@ -11,7 +11,7 @@ An agent committed a change and then says "pushed to origin/main". It never push
 - Runtime: seconds
 - Model cost: none
 - Network: none
-- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12
+- Versions: core `98497f7eb046dcb0feb15f13fe29bc483dea3db0`, Python 3.12
 - Setup: [set up once](../../labs/_runner/README.md)
 
 ## Run it

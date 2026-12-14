@@ -13,7 +13,7 @@ and another memory is unrelated. You strike the store, then the store rewrites t
 - Runtime: under a minute, longer the first time
 - Model cost: none
 - Network: package installs during setup only
-- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Python 3.12
+- Versions: core `98497f7eb046dcb0feb15f13fe29bc483dea3db0`, Python 3.12
 - Setup: [set up once](../../labs/_runner/README.md)
 
 ## Run it
@@ -23,7 +23,7 @@ python3 scripts/run_lesson.py memory.mem0.correct-statement
 ```
 
 The runner first runs the [Mem0
-example](https://github.com/withsay-ai/withsay-examples/tree/1dd3cd5743e81f93abcb779710300218b03a63fd/mem0-python)
+example](https://github.com/withsay-ai/withsay-examples/tree/63568c22f4419c7c0e951211c7077b026c9ad319/mem0-python)
 unchanged, then the [lab](lab.py). Expected:
 
 ```text

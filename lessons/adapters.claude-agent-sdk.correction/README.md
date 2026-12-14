@@ -14,7 +14,7 @@ Enforcement point: `Stop` can send the answer back. It releases it when the retr
 - Runtime: under a minute, longer the first time
 - Model cost: none; the lab plays the model's turns and calls the hooks as the Claude Code CLI would
 - Network: package installs only; every run reinstalls the client and the example from their lockfiles
-- Versions: core `6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3`, Node 22.18 or later with npm, `claude-agent-sdk` 0.3.341
+- Versions: core `98497f7eb046dcb0feb15f13fe29bc483dea3db0`, Node 22.18 or later with npm, `claude-agent-sdk` 0.3.341
 - Setup: [set up once](../../labs/_runner/README.md), plus Node and npm
 
 ## Run it
@@ -24,7 +24,7 @@ python3 scripts/run_lesson.py adapters.claude-agent-sdk.correction
 ```
 
 The runner first runs the [Claude Agent SDK TypeScript
-example](https://github.com/withsay-ai/withsay-examples/tree/1dd3cd5743e81f93abcb779710300218b03a63fd/claude-agent-sdk-typescript)
+example](https://github.com/withsay-ai/withsay-examples/tree/63568c22f4419c7c0e951211c7077b026c9ad319/claude-agent-sdk-typescript)
 unchanged, then the [lab](lab.ts). Expected:
 
 ```text

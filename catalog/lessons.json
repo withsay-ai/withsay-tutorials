@@ -31,7 +31,7 @@
         "path": "clients/python/src/withsay/openai_agents.py"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -123,7 +123,7 @@
         "path": "clients/typescript/src/protected.ts"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -212,7 +212,7 @@
         "path": "clients/typescript/src/claude-agent-sdk.ts"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -291,7 +291,7 @@
         "path": "clients/python/src/withsay/claude_agent_sdk.py"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -380,7 +380,7 @@
         "path": "clients/python/src/withsay/adk.py"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -468,7 +468,7 @@
         "path": "clients/python/src/withsay/langchain.py"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -567,7 +567,7 @@
         "path": "clients/typescript/src/langchain.ts"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -668,7 +668,7 @@
         "path": "site/content/docs/frameworks/google-adk.mdx"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -754,7 +754,7 @@
         "path": "site/content/docs/frameworks/claude-agent-sdk.mdx"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -837,7 +837,7 @@
         "path": "site/content/docs/memory/index.mdx"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -911,7 +911,7 @@
         "path": "site/content/docs/memory/graphiti.mdx"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -993,7 +993,7 @@
         "path": "site/content/docs/memory/mem0.mdx"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -1072,7 +1072,7 @@
         "path": "site/content/docs/frameworks/openai-agents.mdx"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -1159,7 +1159,7 @@
         "path": "site/content/docs/guides/prompt-app.mdx"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -1238,7 +1238,7 @@
         "path": "site/content/docs/guides/rag.mdx"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -1318,7 +1318,7 @@
         "path": "design/lineage.md"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -1379,7 +1379,7 @@
         "path": "clients/python/src/withsay/mem0.py"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -1453,7 +1453,7 @@
         "path": "clients/typescript/src/strike.ts"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -1523,7 +1523,7 @@
         "path": "site/content/docs/first-receipt.mdx"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "none",
     "model_cost": "none",
@@ -1591,7 +1591,7 @@
         "path": "clients/typescript/src/index.ts"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -1659,7 +1659,7 @@
         "path": "clients/python/src/withsay/client.py"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -1737,7 +1737,7 @@
         "path": "crates/withsay-tier0/src/lib.rs"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -1811,7 +1811,7 @@
         "path": "clients/python/src/withsay/graphiti.py"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -1892,7 +1892,7 @@
         "path": "clients/python/src/withsay/langgraph_store.py"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -1962,7 +1962,7 @@
         "path": "clients/typescript/src/unlearn.ts"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -2035,7 +2035,7 @@
         "path": "clients/python/src/withsay/mem0.py"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -2115,7 +2115,7 @@
         "path": "clients/python/src/withsay/unlearn.py"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -2189,7 +2189,7 @@
         "path": "clients/python/src/withsay/mem0.py"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -2262,7 +2262,7 @@
         "path": "clients/python/src/withsay/pgvector.py"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -2338,7 +2338,7 @@
         "path": "README.md"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -2411,7 +2411,7 @@
         "path": "site/content/docs/managed.mdx"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "none",
     "model_cost": "none",
@@ -2464,7 +2464,7 @@
     ],
     "framework": "cli",
     "language": "shell",
-    "enforcement": "Nothing is enforced here. A preview writes no file, so no hook runs until a real init.",
+    "enforcement": "Nothing is enforced here. A preview writes no file, and no agent runs after the one real install.",
     "example": null,
     "source": [
       {
@@ -2484,7 +2484,7 @@
         "path": "site/content/docs/limitations.mdx"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "none",
     "model_cost": "none",
@@ -2497,19 +2497,21 @@
     },
     "expected": {
       "exit": 0,
-      "files_changed": 0,
+      "files_changed_by_previews": 0,
       "hook_files_previewed": [
         ".claude/settings.json",
         ".codex/hooks.json"
       ],
-      "opencode": "no hook file"
+      "opencode": "plugin file written; uninstall removes it",
+      "changed_plugin": "left in place; init and uninstall exit 1"
     },
     "variants": [
       {
         "name": "user-scope",
-        "change": "The previews use --scope user instead of the project.",
+        "change": "Every call uses --scope user instead of the project.",
         "expected": {
-          "hook_files_previewed": "both in the disposable home"
+          "hook_files_previewed": "both in the disposable home",
+          "opencode": "plugin under XDG_CONFIG_HOME"
         }
       }
     ],
@@ -2517,13 +2519,13 @@
     "next": "operate.probes.observed-state",
     "route": "/learn/operate/hooks/preview",
     "exclusions": [
-      "Every call is a dry run. Removing installed hooks is not shown here.",
-      "OpenCode has no install or uninstall command; its plugin file is copied and removed by hand.",
+      "The one real install is OpenCode's plugin. Installing Claude Code or Codex hooks is not shown here.",
+      "OpenCode is not run. Withsay.ai says 1.x loads the plugin and 2.x does not run it yet.",
       "The Codex and OpenCode event shapes are not confirmed against the vendors.",
       "A preview does not show that a harness will run the hooks."
     ],
     "owner": "tutorials maintainers",
-    "last_run": "2026-12-13"
+    "last_run": "2026-12-14"
   },
   {
     "id": "operate.independent-verification",
@@ -2559,7 +2561,7 @@
         "path": "site/content/docs/ledger.mdx"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "none",
     "model_cost": "none",
@@ -2634,7 +2636,7 @@
         "path": "site/content/docs/concepts/verdicts.mdx"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "none",
     "model_cost": "none",
@@ -2712,7 +2714,7 @@
         "path": "site/content/docs/concepts/verdicts.mdx"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "none",
     "model_cost": "none",
@@ -2788,7 +2790,7 @@
         "path": "clients/python/src/withsay/langchain.py"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -2870,7 +2872,7 @@
         "path": "mcp"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -2931,7 +2933,7 @@
         "path": "otel-python"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -2998,7 +3000,7 @@
         "path": "clients/python/src/withsay/client.py"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -3074,7 +3076,7 @@
         "path": "site/content/docs/concepts/unlearn.mdx"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -3161,7 +3163,7 @@
         "path": "clients/python/src/withsay/unlearn.py"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -3226,7 +3228,7 @@
         "path": "site/content/docs/concepts/unlearn.mdx"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -3301,7 +3303,7 @@
         "path": "site/content/docs/concepts/unlearn.mdx"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "none",
     "model_cost": "none",
@@ -3368,7 +3370,7 @@
         "path": "clients/python/src/withsay/unlearn.py"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -3442,7 +3444,7 @@
         "path": "site/content/docs/concepts/unlearn.mdx"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "fixture",
     "network": "setup-only",
     "model_cost": "none",
@@ -3519,7 +3521,7 @@
         "path": "site/content/docs/concepts/unlearn.mdx"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -3585,7 +3587,7 @@
         "path": "site/content/docs/concepts/revocation.mdx"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -3664,7 +3666,7 @@
         "path": "site/content/docs/concepts/revocation.mdx"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "none",
     "model_cost": "none",
@@ -3731,7 +3733,7 @@
         "path": "site/content/docs/concepts/revocation.mdx"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
@@ -3806,7 +3808,7 @@
         "path": "clients/python/src/withsay/unlearn.py"
       }
     ],
-    "core": "6b53022b1913af8ccffb2dc6ddc1a4aa6a53c5b3",
+    "core": "98497f7eb046dcb0feb15f13fe29bc483dea3db0",
     "backend": "scripted-local",
     "network": "setup-only",
     "model_cost": "none",
