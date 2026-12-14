@@ -43,9 +43,9 @@ routes returned at that time. `crm-export` was never checked.
 Keep the printed lines as the timeline: what was found, when it was checked, and which withholding followed which.
 `follows W-0000` is a line the lab writes; `apply` takes no such link. To declare a route resolved you need the scope
 (`larkspur`), the route, the time of its last check, a control found on it, a complete search and no newer write
-you know of. This lesson restores neither withholding, and each covers only the destinations its plan lists. For two
-withholdings over the same item, the [recovery lesson](../withdrawal.recovery.lost-reply-and-overlap/README.md) shows
-that restoring one puts nothing back while the other is active.
+you know of. This lesson restores neither withholding. Both cover the same discount text, so before you restore one, see
+what a restore does in that case in the
+[recovery lesson](../withdrawal.recovery.lost-reply-and-overlap/README.md).
 
 ## Change one thing
 
